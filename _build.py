@@ -17,7 +17,7 @@ CONTACT_EMAIL = "joshuaofisrael@gmail.com"
 GSC_TOKEN = "gtxJlcQd6hl6x20ZXICq7jrsH6cutKkniTG-J_7hrZM"          # Google Search Console HTML tag token (content="..."); empty = no tag
 CF_BEACON_TOKEN = "08276d2c8a2b42c9a5a0c936cc20ca7b"    # Cloudflare Web Analytics beacon token; empty = no beacon. NOTE: update privacy.html before enabling.
 INDEXNOW_KEY = "f82447b1414b64e38975376b34f684d7"
-GA4_ID = "G-GRC8LBNEX4"   # GA4 measurement ID; gtag.js loads only after the visitor accepts the analytics banner (consent.js)
+GA4_ID = "G-GRC8LBNEX4"   # GA4 measurement ID. gtag.js loads on every page; consent.js only stores the banner choice.
 TODAY = "2026-10-08"
 OG_IMAGE = "og-image.png"
 
@@ -64,28 +64,33 @@ VET_BLOCK = ('<aside class="card vetcall" id="vet-help"><h2>When to get veterina
              '<p><b>In the UK and elsewhere:</b> call your nearest vet or emergency vet.</p>'
              '<p class="gnote">SnoutsWise is educational and is not a substitute for professional veterinary advice.</p></aside>')
 
-# Consent Mode v2 defaults (28 Oct 2026). EEA, UK and CH: all four signals denied until Google's consent message (ads)
-# or our analytics banner updates them. Everyone: analytics_storage denied until the banner is accepted.
+# Consent Mode v2, advanced. gtag.js loads on every page, before any other head tags.
+# First default: EEA plus GB, CH, IS, LI and NO deny analytics until Accept (cookieless pings before that).
+# Second default: everywhere else, analytics is granted. Ads storage stays denied in both.
+# A stored Decline (mtm-analytics-consent=denied) is applied before config and always wins.
 EEA_UK_CH = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL",
              "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]
 CONSENT_HEAD = ('<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
                 'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:%s,wait_for_update:500});'
-                'gtag("consent","default",{analytics_storage:"denied"});window.swGA="%s";</script>' % (json.dumps(EEA_UK_CH, separators=(",", ":")), GA4_ID))
+                'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});'
+                'try{var swc=localStorage.getItem("mtm-analytics-consent");if(swc==="denied"){gtag("consent","update",{analytics_storage:"denied"});}else if(swc==="granted"){gtag("consent","update",{analytics_storage:"granted"});}}catch(e){}'
+                'gtag("js",new Date());gtag("config","%s");</script>'
+                '<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
+                % (json.dumps(EEA_UK_CH, separators=(",", ":")), GA4_ID, GA4_ID))
 
-# Analytics banner (same behaviour as the SnakeWise banner; /workspace/ga-test.py checks it). gtag.js loads only after Accept.
-CONSENT_JS = """(function(){var K='mtm-analytics-consent',G='GA4_ID',d=document,L=false;
-function load(){if(L)return;L=true;gtag('consent','update',{analytics_storage:'granted'});var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+G;d.head.appendChild(s);gtag('js',new Date());gtag('config',G);}
+# Banner stores the choice and updates consent. It does not inject gtag.js.
+CONSENT_JS = """(function(){var K='mtm-analytics-consent',d=document;
 function get(){try{return localStorage.getItem(K)}catch(e){return null}}
 function set(v){try{localStorage.setItem(K,v)}catch(e){}}
 function close(){var b=d.getElementById('mtm-consent');if(b)b.remove();}
 function show(){if(d.getElementById('mtm-consent'))return;var b=d.createElement('div');b.id='mtm-consent';b.setAttribute('role','dialog');b.setAttribute('aria-label','Analytics consent');
 b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-width:560px;margin:0 auto;background:#2A2BD1;color:#fff;padding:10px 12px;border-radius:10px;font:15px/1.4 Nunito,system-ui,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.3)';
 b.innerHTML='May we use Google Analytics cookies to see how SnoutsWise is used? <a href="/privacy.html#analytics" style="color:#FFE600">Details</a> <span style="white-space:nowrap"><button class="acc" type="button" style="margin-left:6px;padding:4px 12px;border-radius:6px;border:0;background:#FFE600;color:#111;font-weight:700">Accept</button> <button class="rej" type="button" style="padding:4px 12px;border-radius:6px;border:1px solid #fff;background:transparent;color:#fff">Decline</button></span>';
-b.querySelector('.acc').onclick=function(){set('granted');close();load();};
+b.querySelector('.acc').onclick=function(){set('granted');close();gtag('consent','update',{analytics_storage:'granted'});};
 b.querySelector('.rej').onclick=function(){set('denied');close();gtag('consent','update',{analytics_storage:'denied'});var x=d.cookie.split(';');for(var i=0;i<x.length;i++){var n=x[i].split('=')[0].trim();if(n.indexOf('_ga')===0){d.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.'+location.hostname.replace(/^www\\./,'');d.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';}}};
 d.body.appendChild(b);}
 d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-consent-open]');if(t){e.preventDefault();try{localStorage.removeItem(K)}catch(x){}show();}});
-var c=get();if(c==='granted')load();else if(c!=='denied')show();})();
+var c=get();if(c!=='granted'&&c!=='denied')show();})();
 """
 
 PAGES = []      # filled by _content.py: dicts
