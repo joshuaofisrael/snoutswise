@@ -130,5 +130,29 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "checked": "2026-10-27",
   "changes": "cropped to 3:2, resized, converted to WebP"
+ },
+ {
+  "slug": "kibble-measuring-cup",
+  "alt": "A steel measuring cup filled with dry dog kibble",
+  "page": "blog/how-to-read-a-dog-food-label.html",
+  "title": "Kibbles How Others See Me.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Kibbles_How_Others_See_Me.jpg",
+  "author": "carterse",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "checked": "2026-10-27",
+  "changes": "cropped to 3:2, resized, converted to WebP"
+ },
+ {
+  "slug": "golden-retriever-puppy",
+  "alt": "A fluffy golden retriever puppy resting its chin and paws on a green wooden step",
+  "page": "blog/first-weeks-with-a-new-dog.html",
+  "title": "Callie the golden retriever puppy.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Callie_the_golden_retriever_puppy.jpg",
+  "author": "MichaelMcPhee",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "checked": "2026-10-09",
+  "changes": "cropped to 3:2, resized, converted to WebP"
  }
 ]
