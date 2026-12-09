@@ -163,6 +163,13 @@ def home(page):
 <a class="tile" href="{R}glossary.html"><h3>Glossary</h3><p>Plain English definitions of dog and veterinary terms.</p></a>
 <a class="tile" href="{R}blog/"><h3>Blog</h3><p>Answer first articles on one question at a time.</p></a>
 </div>
+
+<h2>Long guides</h2>
+<div class="grid">
+<a class="tile" href="{R}blog/how-to-read-a-dog-food-label.html"><h3>How to read a dog food label</h3><p>The AAFCO statement, the 95, 25, and 3 percent naming rules, and how to compare canned and dry protein without the water fooling you.</p></a>
+<a class="tile" href="{R}blog/how-to-brush-a-dogs-teeth.html"><h3>How to brush a dog's teeth</h3><p>What the AVMA brochure says to do at home, how to start without a fight, and why your toothpaste stays in your drawer.</p></a>
+<a class="tile" href="{R}blog/first-weeks-with-a-new-dog.html"><h3>First weeks with a new dog</h3><p>The ASPCA's three day, three week, and three month sketch, plus how to set up the house when a dog already lives there.</p></a>
+</div>
 <section class="card"><h2>Quick facts</h2><ul>
 <li>A healthy adult dog's average body temperature is about 101 to 102.5&deg;F (38.3 to 39.2&deg;C), and its resting breathing rate is about 18 to 34 breaths a minute (<a href="{R}health.html#vitals">more on normal vital signs</a>).</li>
 <li>Grapes, raisins, onions, garlic, chocolate, macadamia nuts and the sweetener xylitol are all on the ASPCA's list of foods to keep away from dogs (<a href="{R}can-dogs-eat.html">see the full table</a>).</li>
@@ -209,11 +216,14 @@ def home(page):
                   lambda m: '<li><a href="{R}blog/%s.html">%s' % (m.group(1), thumb(m.group(1), "{R}", 96, 54)), body)
     page("index.html", "SnoutsWise: Sourced Dog Care Tips for New Owners",
          "Vet sourced dog care tips for new and experienced owners: feeding calculator, foods dogs can and can't eat, normal vital signs, dog age calculator and training.",
-         body, kind="home", updated="2026-10-27")
+         body, kind="home", updated="2026-12-09")
 
 # ------------------------------------------------------------------ BREEDS
 def breeds(page):
     body = """
+
+<p>Use this page when you are trying to translate a kennel club label into a life, not when you want a ranked list of best breeds. The American Kennel Club and The Royal Kennel Club do not sort breeds by how easy they are. They sort them by the work people developed them to do. A sporting dog, a sighthound, and a livestock guardian can look similarly "dog shaped" on a sofa and still need completely different days. The tables below are the clubs' own groupings, with the examples those clubs publish, not a private ranking.</p>
+<p>Two limits matter before you fall for a group. First, a group is a tendency. The clubs say so in their own way, and any one dog can sit outside it. Second, a mixed breed dog, or a dog whose papers are a guess, is not helped by forcing them into the nearest group. The notes from a foster, about this dog with people, children, other dogs, and time alone, beat a theory about a grandparent. If you are about to bring a dog home, the practical sequence is on <a href="{R}blog/first-weeks-with-a-new-dog.html">the first weeks with a newly adopted dog</a>, and the daily care that follows is on the <a href="{R}care.html">care guide</a>. Read the group pages to set your expectations for exercise and company. Read the dog in front of you to decide.</p>
 <nav class="jump" aria-label="On this page"><b>Jump to:</b> <a href="#akc">AKC groups</a> &middot; <a href="#rkc">Royal Kennel Club groups</a> &middot; <a href="#compare">Side by side</a> &middot; <a href="#choosing">Choosing a breed</a> &middot; <a href="#mixed">Mixed breeds and rescue dogs</a></nav>
 <section id="akc"><h2>The seven AKC breed groups</h2>
 <p>The American Kennel Club (AKC) shows its recognized breeds in seven groups, and each group is organized by the original work its breeds were developed to do. The best dog in each group goes on to compete for Best in Show.</p>
@@ -258,11 +268,15 @@ def breeds(page):
          lead="Kennel clubs sort dog breeds into groups based on the work they were originally bred to do. The American Kennel Club uses seven groups (Sporting, Hound, Working, Terrier, Toy, Non-Sporting and Herding) and The Royal Kennel Club in the UK also uses seven (Gundog, Hound, Pastoral, Terrier, Toy, Utility and Working). A breed's original job is one of the best clues to how much exercise, training and company it will need.",
          sources=src("akc_groups", "rkc_groups", "rspca_heat"),
          related=[("care.html", "Everyday dog care"), ("training.html", "Reward based training"), ("behavior.html", "Dog behavior"), ("faq.html", "Dog FAQ"), ("glossary.html", "Glossary")],
-         crumbs=[("index.html", "Home"), ("breeds.html", "Breeds")])
+         crumbs=[("index.html", "Home"), ("breeds.html", "Breeds")], updated="2026-12-09")
 
 # ------------------------------------------------------------------ CARE
 def care(page):
     body = """
+
+<p>This is the daily practice page: food, weight, exercise, teeth, coat, identification, heat, and the things in a house that hurt dogs. It is written as general guidance from veterinary and welfare sources, not as a plan for a dog with a disease. If your dog is ill, the clinic wins every argument with this page.</p>
+<p>Two jobs on this list now have their own long guides, because a paragraph was not enough. Reading the bag, including which words are regulated and which words are advertising, is <a href="{R}blog/how-to-read-a-dog-food-label.html">how to read a dog food label</a>. The cup you then pour is the <a href="{R}how-much-to-feed-a-dog.html">feeding calculator</a>, checked against body condition rather than against the photograph of a fit dog on the sack. Teeth are the other job people postpone. The AVMA's home care advice, the step by step start, and the reasons not to use human toothpaste are in <a href="{R}blog/how-to-brush-a-dogs-teeth.html">how to brush a dog's teeth</a>. The short version remains in the teeth section below so you can see it beside the rest of the day.</p>
+<p>Heat and household poisons are the sections to read before a holiday weekend, not after. The food table linked from the hazards section is the lookup when someone is holding a grape. The first weeks after adoption, which are a different problem from routine care, are covered in <a href="{R}blog/first-weeks-with-a-new-dog.html">the new dog guide</a>.</p>
 <nav class="jump" aria-label="On this page"><b>Jump to:</b> <a href="#feeding">Feeding</a> &middot; <a href="#weight">Weight</a> &middot; <a href="#exercise">Exercise and enrichment</a> &middot; <a href="#teeth">Teeth</a> &middot; <a href="#grooming">Grooming</a> &middot; <a href="#id">ID and microchips</a> &middot; <a href="#heat">Hot weather</a> &middot; <a href="#home">Home hazards</a></nav>
 <section id="feeding"><h2>Feeding</h2>
 <p>Most dogs do best on a complete and balanced dog food as their main diet; the American Kennel Club advises that people food should only ever be an occasional, plain treat and never a replacement for it. Introduce any new food slowly, one at a time, in small amounts. Fresh water should always be available.</p>
@@ -297,11 +311,15 @@ def care(page):
          lead="Good everyday care comes down to a complete and balanced diet, keeping your dog lean, daily exercise and mental stimulation, regular tooth brushing, grooming suited to the coat, permanent ID, and protecting your dog from heat and household toxins. The sections below explain each one and link to the veterinary sources behind the advice.",
          sources=src("akc_food", "aspca_foods", "wsava_bcs", "penn_kealy", "avsab_puppy", "avma_dental", "gov_chip", "rspca_heat"),
          related=[("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("health.html", "Dog health basics"), ("blog/how-do-dogs-drink-water.html", "How dogs drink water"), ("can-dogs-eat.html", "Can dogs eat this? food table"), ("blog/is-my-dog-overweight.html", "Is my dog overweight?"), ("breeds.html", "Breed groups"), ("training.html", "Training")],
-         crumbs=[("index.html", "Home"), ("care.html", "Care")], updated="2026-10-27")
+         crumbs=[("index.html", "Home"), ("care.html", "Care")], updated="2026-12-09")
 
 # ------------------------------------------------------------------ HEALTH
 def health(page):
     body = """
+
+<p>Start here when you want a number you can compare with the dog asleep on the rug. Resting temperature, heart rate, and breathing rate on this page come from the Merck Veterinary Manual's table of normal values, and the page says so next to the figures. They are population ranges. A sighthound and a toy dog do not share one pulse. Learn your own dog's resting numbers on a dull afternoon, and you will notice a change faster than any chart will.</p>
+<p>The emergency list is the other reason this page exists. Trouble breathing, collapse, a seizure, repeated vomiting, a swollen hard belly, heavy bleeding, or a possible poison are not "watch and wait" items. The United States poison line is on the page. Outside the United States, the instruction is your own emergency vet, not a website. Vaccine timing is summarized from AAHA and then sent to the <a href="{R}blog/dog-vaccine-schedule.html">vaccine article</a> so this page does not pretend one schedule fits every county.</p>
+<p>Teeth sit on both the care page and this one because periodontal disease is a health problem, not a grooming preference. The longer how to, including where the AVMA brochure and a VCA dental page do not ask for the same brushing frequency, is <a href="{R}blog/how-to-brush-a-dogs-teeth.html">how to brush a dog's teeth</a>. Weight, the other slow problem, uses the body condition score rather than the scale alone.</p>
 <nav class="jump" aria-label="On this page"><b>Jump to:</b> <a href="#vitals">Normal vital signs</a> &middot; <a href="#emergency">When to call a vet now</a> &middot; <a href="#vaccines">Vaccines</a> &middot; <a href="#poisoning">Poisoning</a> &middot; <a href="#heatstroke">Heatstroke</a> &middot; <a href="#teeth">Teeth</a> &middot; <a href="#weight">Weight</a> &middot; <a href="#checkups">Checkups</a></nav>
 <section id="vitals" class="card"><h2>Normal vital signs for dogs</h2>
 <div class="tablewrap"><table><thead><tr><th>Measure</th><th>Normal range (Merck Veterinary Manual)</th></tr></thead><tbody>
@@ -344,11 +362,15 @@ def health(page):
          lead="A healthy adult dog has an average body temperature of 101 to 102.5&deg;F (38.3 to 39.2&deg;C), a heart rate of 70 to 120 beats per minute and a resting breathing rate of 18 to 34 breaths per minute, according to the Merck Veterinary Manual. The basics of keeping a dog healthy are core vaccines, a lean body weight, dental care, regular checkups and knowing which warning signs mean you should call a vet immediately.",
          sources=src("merck_vitals", "aaha_vax", "aaha_table", "aspca_foods", "merck_foodpet", "rspca_heat", "avma_dental", "penn_kealy"),
          related=[("care.html", "Everyday care"), ("blog/dog-vaccine-schedule.html", "Dog vaccine schedule"), ("can-dogs-eat.html", "Can dogs eat this?"), ("blog/dog-ate-chocolate.html", "Dog ate chocolate"), ("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("blog/why-do-dogs-eat-grass.html", "Why do dogs eat grass?"), ("blog/do-dogs-dream.html", "Do dogs dream?"), ("dog-age-calculator.html", "Dog age calculator")],
-         crumbs=[("index.html", "Home"), ("health.html", "Health")], updated="2026-10-27")
+         crumbs=[("index.html", "Home"), ("health.html", "Health")], updated="2026-12-09")
 
 # ------------------------------------------------------------------ TRAINING
 def training(page):
     body = """
+
+<p>This page is about reward based training as veterinary behavior specialists describe it, not about a set of tricks to show visitors. The American Veterinary Society of Animal Behavior's 2021 statement is the spine. Reward based methods come out ahead of aversive ones on effectiveness in the studies they review, and aversive methods are linked with stress during the session and with later behavior problems in owner surveys. Surveys do not prove that the collar caused the bite. AVSAB's point is that the pattern does not look like a method that fixes problems.</p>
+<p>The skills section is deliberately small. A dog who can sit, come when it matters, settle on a mat, and be alone for a short time is safer than a dog with a long list of party tricks. If the dog arrived this month, do not start with a boot camp. The <a href="{R}blog/first-weeks-with-a-new-dog.html">first weeks guide</a> follows the ASPCA's adoption clock, and it puts short reward based sessions in the three week window, after the dog is eating and sleeping. Punishment in the first frightened days teaches the dog that you are one more unpredictable thing.</p>
+<p>If you are choosing a trainer, ask what they do when the dog gets it wrong. If the answer is a shock, a yank, or an "alpha" rollover, that is the method AVSAB is arguing against, whatever the website calls it. The <a href="{R}blog/alpha-dog-myth.html">dominance explainer</a> is the history of that idea. The <a href="{R}behavior.html">behavior page</a> is where to go when the problem is fear, guarding, or aggression rather than a missed sit.</p>
 <nav class="jump" aria-label="On this page"><b>Jump to:</b> <a href="#why">Why reward based</a> &middot; <a href="#how">How it works</a> &middot; <a href="#first">First skills</a> &middot; <a href="#avoid">What to avoid</a> &middot; <a href="#trainer">Choosing a trainer</a></nav>
 <section id="why"><h2>Why reward based training</h2>
 <p>The American Veterinary Society of Animal Behavior's 2021 position statement summarizes the research this way:</p>
@@ -391,11 +413,15 @@ def training(page):
          lead="Veterinary behavior experts recommend reward based training for all dogs: you teach the behavior you want and reward it, instead of punishing mistakes. The American Veterinary Society of Animal Behavior says the evidence shows reward based methods are more effective than aversive ones and better for welfare and the dog and owner relationship, and that there is no evidence aversive training is ever necessary.",
          sources=src("avsab_train", "avsab_puppy", "mech", "kis2017", "bray2021"),
          related=[("behavior.html", "Dog behavior"), ("blog/do-dogs-prefer-praise-or-food.html", "Do dogs prefer praise or food?"), ("blog/do-dogs-understand-pointing.html", "Do dogs understand pointing?"), ("blog/alpha-dog-myth.html", "The alpha dog myth"), ("blog/puppy-socialization-window.html", "Puppy socialization window"), ("blog/do-dogs-dream.html", "Do dogs dream? Sleep and learning"), ("breeds.html", "Breed groups"), ("faq.html", "Dog FAQ")],
-         crumbs=[("index.html", "Home"), ("training.html", "Training")], updated="2026-10-18")
+         crumbs=[("index.html", "Home"), ("training.html", "Training")], updated="2026-12-09")
 
 # ------------------------------------------------------------------ BEHAVIOR
 def behavior(page):
     body = """
+
+<p>Most of what people call a dog being stubborn is a dog being readable, if you look at the whole body. This page collects the stress signals researchers have actually recorded, the early socialization window from AVSAB, the reasons the dominance model fails, and a cautious approach to problems such as guarding and separation distress. It will not diagnose your dog. Aggression, bites, and panic when left alone need a veterinarian and, often, a qualified behavior professional. A website that promises a fix in a weekend is selling you a story.</p>
+<p>The stress table is the part to learn before you need it. A yawn, a lip lick, and a raised paw mean one thing in a training session and another thing at the dinner table. Context is the job. The <a href="{R}games/wag-signals/">Wag Signals game</a> drills the pieces with cartoons. Come back here for the live animal, because a cartoon cannot show a play bow that turns into a freeze.</p>
+<p>If the dog is new to the house, read <a href="{R}blog/first-weeks-with-a-new-dog.html">the first weeks guide</a> before you decide the dog "has issues." The ASPCA's adoption clock expects nervousness in the first days and a clearer personality over the first weeks. A stiff greeting with a resident dog is not something to let them sort out. Separate them. Fear of being alone has its own article, <a href="{R}blog/dog-separation-anxiety-what-helps.html">what helps with separation distress</a>, and it is not the same problem as a puppy who has not been taught to settle.</p>
 <nav class="jump" aria-label="On this page"><b>Jump to:</b> <a href="#stress">Stress signals</a> &middot; <a href="#socialization">Socialization</a> &middot; <a href="#dominance">The dominance myth</a> &middot; <a href="#problems">Problem behaviors</a> &middot; <a href="#help">Getting help</a></nav>
 <section id="stress"><h2>Reading stress and fear</h2>
 <p>Dogs communicate mostly through posture and movement, and the whole body tells you more than any one part. The AVSAB position statement on training lists behaviors that researchers recorded as stress related in dogs:</p>
@@ -436,7 +462,7 @@ def behavior(page):
          lead="Most dog behavior makes sense once you ask what the dog is feeling and what the behavior gets it. Learn to spot stress signals such as lip licking, yawning, a lowered body and tucked tail; socialize puppies carefully during their first three months; and set aside the old dominance or alpha model, which wolf research and veterinary behaviorists no longer support.",
          sources=src("avsab_train", "avsab_puppy", "mech", "sueda2008", "sommese2022", "kis2014", "kis2017", "harris2014", "abdai2018", "joly2008", "romero2013"),
          related=[("training.html", "Reward based training"), ("blog/why-do-dogs-circle-before-lying-down.html", "Why do dogs circle before lying down?"), ("blog/why-do-dogs-wag-their-tails.html", "Why do dogs wag their tails?"), ("blog/alpha-dog-myth.html", "Is the alpha dog idea true?"), ("blog/puppy-socialization-window.html", "Puppy socialization window"), ("blog/why-do-dogs-eat-grass.html", "Why do dogs eat grass?"), ("blog/why-do-dogs-tilt-their-heads.html", "Why do dogs tilt their heads?"), ("blog/do-dogs-dream.html", "Do dogs dream?"), ("blog/do-dogs-feel-jealousy.html", "Do dogs feel jealousy?"), ("blog/do-dogs-know-when-you-are-sad.html", "Do dogs know when you are sad?"), ("blog/why-do-dogs-yawn.html", "Why do dogs yawn?"), ("blog/can-dogs-smell-fear.html", "Can dogs smell fear?"), ("blog/can-dogs-see-color.html", "Can dogs see color?"), ("health.html", "Health basics"), ("glossary.html", "Glossary")],
-         crumbs=[("index.html", "Home"), ("behavior.html", "Behavior")], updated="2026-11-02")
+         crumbs=[("index.html", "Home"), ("behavior.html", "Behavior")], updated="2026-12-09")
 
 # ------------------------------------------------------------------ CAN DOGS EAT
 FOODS = [
@@ -816,6 +842,25 @@ def trust(page):
     page("about.html", "About SnoutsWise: Who We Are & How We Write | SnoutsWise",
          "Who runs SnoutsWise, what it covers, how the content is researched and sourced, and how to report a correction.",
          """
+
+<figure class="photo"><img src="{R}img/golden-retriever-puppy-900.webp" srcset="{R}img/golden-retriever-puppy-450.webp 450w, {R}img/golden-retriever-puppy-900.webp 900w" sizes="(max-width: 820px) 92vw, 720px" width="900" height="600" alt="A fluffy golden retriever puppy resting its chin and paws on a green wooden step" loading="lazy" decoding="async"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Callie_the_golden_retriever_puppy.jpg" rel="noopener">MichaelMcPhee</a>, <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener license">CC BY 3.0</a>, via Wikimedia Commons (cropped). <a href="{R}image-policy/">Image policy</a> &middot; <a href="{R}credits/">All photo credits</a></figcaption></figure>
+<p class="meta">Updated 9 December 2026.</p>
+<h2>Who this is for</h2>
+<p>SnoutsWise is for people who live with a dog and want the document behind the advice. That includes someone bringing a dog home for the first time, someone who has had dogs for years and wants a specific claim checked, and a teacher who needs a sourced fact sheet rather than a cartoon worksheet with no references. It is not a veterinary clinic, and it is not a kennel club. We do not examine your dog, sell you a food, or place a breed.</p>
+<p>If you need a decision today about a sick dog, call a veterinarian. The pages can tell you what a guideline says in general, and they can tell you the phone number for poison control in the United States. They cannot tell you whether the vomiting on your kitchen floor is the grape or the garbage or something else.</p>
+<h2>How a claim gets onto a page</h2>
+<p>A sentence with a number does not go up until someone on the editorial team has opened the document. For a peer reviewed paper that means the DOI resolves and the abstract, or the open full text, has been read. For a guideline it means the PDF or the association's own web page, not a retelling on another blog. The page then names that document and links it. We would rather drop a vivid detail than print a figure we cannot point to.</p>
+<p>When two solid sources do not say the same thing, the page says so. The tooth brushing guide is the current example. The AVMA brochure says daily brushing is best and that several times a week can still help. A VCA page reviewed by veterinary dentists aims at twice a day. Both are linked. We do not average them into a fake compromise like "brush 1.5 times a day."</p>
+<p>Drafting often starts with an AI writing tool. That draft is not the published page. A person checks the claims against the sources, cuts anything that arrived without a document, and rewrites the parts that sound like a template. We do not invent writers, clinic jobs, or a review board of veterinarians. The byline is the SnoutsWise editorial team, which is the site. The <a href="{R}editorial/">editorial policy</a> is the longer version of these rules, including what we refuse to cite.</p>
+<h2>When pages change</h2>
+<p>The date on a page moves when the words or the sources change. It does not move because the site was rebuilt, and it does not move because we wanted a fresher number in the sitemap. We do not promise a calendar such as "every page is reviewed each January." That would be a schedule we do not keep. We do revisit a page when the organization that wrote the guideline publishes a replacement, and when a reader sends a correction that names the page and a better source.</p>
+<p>Health and behavior pages are the ones we watch most closely, because a stale vaccine interval or a stale poisoning warning can send someone the wrong way. A behavior study from 2014 can stay, with its date, if nobody has overturned it. Old is not the same as wrong. Undated is the problem.</p>
+<h2>How to ask for a correction</h2>
+<p>Email <a href="mailto:joshuaofisrael@gmail.com">joshuaofisrael@gmail.com</a> or use the <a href="{R}contact.html">contact form</a>. The note that gets checked fastest includes three things: the page address, the sentence you think is wrong, and the document you want us to read instead. "This page is bad" does not give us anything to open. We read correction notes against the source. If you are right, we change the page and move the date. We do not publish your name. We also do not promise a personal reply to every note. The <a href="{R}contact.html">contact page</a> explains what we can and cannot answer.</p>
+<h2>What the advertising does not do</h2>
+<p>The site is free to read. It may show Google AdSense advertising. An ad for a food, a toy, or an insurance brand is not a SnoutsWise recommendation, and it does not change the sentence next to it. We do not take payment to mention a product, and we do not use affiliate links. If that ever changes, the <a href="{R}disclaimer.html">disclaimer</a> and the <a href="{R}privacy.html">privacy policy</a> will say so before the links go up. The <a href="{R}terms.html">terms</a> are the legal terms of use.</p>
+<h2>Pictures</h2>
+<p>Some pictures are licensed photographs, credited under the image and on the <a href="{R}credits/">credits page</a>. Most pictures on the blog are AI generated illustrations in a photo style, and the caption says so. An AI image is not evidence that a study happened, and it is not a photograph of a particular dog. The <a href="{R}image-policy/">image policy</a> is the full distinction.</p>
 <h2>Who runs this site</h2>
 <p>SnoutsWise is an independent publication. It is not affiliated with any kennel club, veterinary organization, pet food company or retailer named on the site.</p>
 <h2>What we cover</h2>
@@ -833,13 +878,24 @@ def trust(page):
 """, h1="About SnoutsWise", kind="webpage",
          related=[("editorial/", "Editorial and sourcing policy"), ("contact.html", "Contact us"), ("image-policy/", "Image policy"), ("disclaimer.html", "Disclaimer")],
          lead="SnoutsWise is a free, independent reference for dog owners. We turn veterinary and kennel club guidance into clear, practical pages and show the sources behind every claim.",
-         crumbs=[("index.html", "Home"), ("about.html", "About")], updated="2026-11-20")
+         crumbs=[("index.html", "Home"), ("about.html", "About")], updated="2026-12-09")
 
     page("contact.html", "Contact SnoutsWise | SnoutsWise",
          "Contact SnoutsWise by email or form with questions, corrections or suggestions.",
          """
 <p>Email us at <a href="mailto:joshuaofisrael@gmail.com">joshuaofisrael@gmail.com</a>, or send a message with the form below. We read every message, although we cannot always reply individually.</p>
 <p class="note" style="font-style:normal"><b>We cannot give veterinary advice for individual dogs.</b> If your dog is unwell, injured or may have eaten something toxic, contact your vet or an emergency vet now.</p>
+
+<figure class="photo ai"><img src="{R}img/ai-dog-living-room.webp" width="1280" height="720" alt="A shaggy terrier mix lying on a woven rug in a sunlit living room and looking at the camera" loading="lazy" decoding="async"><figcaption>AI generated image, made for SnoutsWise. It is an illustration in a photo style, not a real photograph of a real event. <a href="{R}image-policy/">Image policy</a></figcaption></figure>
+<p class="meta">Updated 9 December 2026.</p>
+<h2>What we can help with</h2>
+<p>We read notes about the site. The useful ones are corrections, broken source links, a missing credit on a photograph, and suggestions for a question we have not answered yet. A correction lands faster when you include the page address, the sentence, and the document you want us to open. That is the whole assignment. You do not need to write an essay.</p>
+<p>We cannot tell you what is wrong with your dog, which dose to give, or whether the food in your cupboard is right for a dog with a disease. Those questions need a veterinarian who can examine the animal. If the dog may have been poisoned, or is struggling to breathe, collapsing, or in severe pain, call your vet or an emergency clinic now. In the United States the ASPCA Animal Poison Control Center is (888) 426-4435. Do not wait for an email back from a website.</p>
+<h2>What happens to the message</h2>
+<p>The form below is delivered by FormSubmit to the SnoutsWise inbox. We use your name, email, and message to read the note and, when we can, to reply or to fix the page. We do not add you to a mailing list, and we do not sell the address. The <a href="{R}privacy.html">privacy policy</a> is the full account of that form, of analytics, and of advertising cookies.</p>
+<p>We do not promise a personal reply to every note. Corrections that name a page and a source get checked against the document. A general "love the site" note may not get an answer, and that is not a slight. If we change a page because of your note, the date on that page moves. We will not print your name unless you ask us to.</p>
+<h2>Where to look before you write</h2>
+<p>Food questions usually start at the <a href="{R}can-dogs-eat.html">Can my dog eat this?</a> table. A bag of dog food is the <a href="{R}blog/how-to-read-a-dog-food-label.html">label guide</a>. A new dog in the house is the <a href="{R}blog/first-weeks-with-a-new-dog.html">first weeks guide</a>. If you are writing about a picture, the <a href="{R}image-policy/">image policy</a> and the <a href="{R}credits/">credits</a> show how we separate AI illustrations from licensed photographs. The rules for sources are on the <a href="{R}editorial/">editorial policy</a>.</p>
 <form class="card" action="https://formsubmit.co/joshuaofisrael@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="[Contact: SnoutsWise]">
 <input type="hidden" name="_template" value="table">
@@ -864,8 +920,13 @@ def trust(page):
     page("privacy.html", "Privacy Policy | SnoutsWise",
          "How Joshua Israel Ventures LLC handles data on SnoutsWise: hosting logs, Google Fonts, the contact form, cookieless Cloudflare Web Analytics, opt in Google Analytics 4, and Google AdSense advertising and cookies.",
          """
-<p class="meta">Last updated 28 October 2026</p>
+<p class="meta">Last updated 9 December 2026</p>
 <p class="op">&copy; 2026 Joshua Israel Ventures LLC. All rights reserved. SnoutsWise is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company.</p>
+
+<figure class="photo"><img src="{R}img/beagle-sleeping-900.webp" srcset="{R}img/beagle-sleeping-450.webp 450w, {R}img/beagle-sleeping-900.webp 900w" sizes="(max-width: 820px) 92vw, 720px" width="900" height="600" alt="A tricolor beagle fast asleep on a blanket" loading="lazy" decoding="async"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Beagle_sleeping_in_Hautmont_(DSC07212).jpg" rel="noopener">Trougnouf (Benoit Brummer)</a>, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener license">CC BY 4.0</a>, via Wikimedia Commons (cropped). <a href="{R}image-policy/">Image policy</a> &middot; <a href="{R}credits/">All photo credits</a></figcaption></figure>
+<h2>In plain language</h2>
+<p>You can read SnoutsWise without an account. We do not ask you to register, and we do not run a shop. If you send the contact form, we receive your name, email, the topic you picked, and the message, through FormSubmit, and we use them to read what you sent. If you only browse, the main things that happen are technical. GitHub Pages, which hosts the site, may log the usual server data. The fonts load from Google. Cloudflare Web Analytics counts visits without cookies.</p>
+<p>Google Analytics does not load unless you click Accept on the banner. If you decline, or if you ignore the banner, it stays off. Advertising, if it is showing, is Google AdSense. The sections below say what those cookies are and how to opt out. This plain language box does not replace the detail under it. If the two ever seem to disagree, the longer sections govern, and we should fix the box. Email us if you spot that.</p>
 <h2>Who we are</h2><p>SnoutsWise is a brand of Joshua Israel Ventures LLC. Joshua Israel Ventures LLC owns and operates snoutswise.com and is the data controller for personal information collected through it ("we", "us"). Contact: <a href="mailto:joshuaofisrael@gmail.com">joshuaofisrael@gmail.com</a>.</p>
 <h2>What we collect today</h2>
 <ul><li><b>Hosting server logs.</b> The site is hosted on GitHub Pages, run by GitHub, Inc. When you visit, GitHub's servers may automatically log technical information such as your IP address, browser type, the page requested and the time, for security and to keep the service running. We do not receive these logs. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>.</li>
@@ -911,8 +972,15 @@ def trust(page):
     page("disclaimer.html", "Disclaimer | SnoutsWise",
          "SnoutsWise disclaimer: general information only, no vet relationship, what to do in an emergency, and our advertising and affiliate disclosure.",
          """
-<p class="meta">Last updated 27 October 2026</p>
+<p class="meta">Last updated 9 December 2026</p>
 <p class="call"><b>Emergency? Call your vet, an emergency vet, or the ASPCA Animal Poison Control Center: <a href="tel:+18884264435">(888) 426-4435</a></b>. Outside the US, call your vet or local emergency vet.</p>
+
+<figure class="photo"><img src="{R}img/puppy-recovery-collar-900.webp" srcset="{R}img/puppy-recovery-collar-450.webp 450w, {R}img/puppy-recovery-collar-900.webp 900w" sizes="(max-width: 820px) 92vw, 720px" width="900" height="600" alt="A small fluffy white puppy wearing a blue inflatable recovery collar after surgery" loading="lazy" decoding="async"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Puppy_with_a_blow-up_collar_(53254).jpg" rel="noopener">Rhododendrites</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons (cropped). <a href="{R}image-policy/">Image policy</a> &middot; <a href="{R}credits/">All photo credits</a></figcaption></figure>
+<h2>How to use the tools without fooling yourself</h2>
+<p>The food table, the age calculator, the feeding calculator, and the chocolate estimator are general arithmetic plus a published reference. They do not know your dog. The chocolate page uses methylxanthine figures from the Merck Veterinary Manual so you can give a vet a type, an amount, and a weight. It still wants you to call. A "mild" result on a calculator is not an all clear, because the wrapper can be wrong and some dogs react earlier than the textbook range.</p>
+<p>The food table sorts items into Safe, Caution, and Toxic from the sources named on each row. A Caution row is not permission to feed a large amount. A Safe row is not a meal plan. If your dog has a disease, a food allergy, or a surgery coming up, the table is the wrong tool. The clinic that knows the dog is the right one.</p>
+<p>Breed pages describe what kennel clubs say a group was developed to do. They are not a guarantee about the dog you are about to adopt. The <a href="{R}blog/first-weeks-with-a-new-dog.html">first weeks guide</a> is about settling a dog into a house. It is not a diagnosis of behavior problems, and it tells you to get help if dogs in the same home are stiff, growling, or unable to disengage.</p>
+<p>Nothing on the site is a substitute for a license. We are not your veterinarian, your trainer of record, or your lawyer. If a sentence and your vet disagree about your dog, follow your vet. Then tell us if you think we misread a guideline, and include the source. That is a correction, and the <a href="{R}contact.html">contact page</a> is where it goes.</p>
 <h2>Accuracy</h2><p>We research every page and link the veterinary, welfare and kennel club sources it relies on, and we review pages when guidance changes. Even so, information can be incomplete, out of date or wrong, guidelines differ between organizations and countries, and every dog is different. Joshua Israel Ventures LLC makes no guarantee that the content is accurate, complete or suitable for your dog. Please check the linked sources and ask your vet before acting on anything you read here. If you spot an error, <a href="{R}contact.html">tell us</a>.</p>
 <h2>No vet or professional relationship</h2><p>We are not veterinarians. Reading the site, using its tools or contacting us does not create a veterinarian, client and patient relationship or any other professional relationship. Do not delay getting veterinary care, or ignore advice from your vet, because of something you read on SnoutsWise. For behavior problems such as aggression, ask your vet or a qualified veterinary behaviorist.</p>
 <h2>Tools and calculators</h2><p>The food table, dog age calculator, feeding calculator and chocolate dose estimator give general estimates for information only. They cannot account for your dog's health, the exact product eaten or other factors a vet would consider.</p>
@@ -926,7 +994,15 @@ def trust(page):
     page("image-policy/index.html", "Image Policy | SnoutsWise",
          "How SnoutsWise pictures are made: AI generated illustrations labelled as such in every caption, and licensed real photographs credited on our photo credits page.",
          """
-<p class="meta">Last updated 18 November 2026</p>
+<p class="meta">Last updated 9 December 2026</p>
+
+<figure class="photo ai"><img src="{R}img/ai-dog-color-field.webp" width="1280" height="720" alt="A golden retriever standing in a wildflower meadow full of blue and yellow flowers" loading="lazy" decoding="async"><figcaption>AI generated image, made for SnoutsWise. It is an illustration in a photo style, not a real photograph of a real event. <a href="{R}image-policy/">Image policy</a></figcaption></figure>
+<p>The picture above is the first kind. The caption says it is an AI generated image, made for SnoutsWise, and that it is an illustration in a photo style rather than a photograph of a real event. If a caption does not say that, you are looking at the second kind: a licensed photograph with the photographer, the licence, and a Wikimedia Commons link. Both kinds are easy to tell apart if you read the line under the picture. We put that line there so a reader in a hurry does not treat a generated retriever as evidence.</p>
+<h2>What an AI image is not allowed to do</h2>
+<p>It cannot prove that a study happened. It cannot stand in for a dog who was in a paper. It cannot show a real person, a real brand, a real clinic, or any text. We do not use one as a "photo of the experiment." When a post needs the reader to see a real animal, we use a Commons photograph that passed the licence check, or we use no photograph.</p>
+<p>The food label guide uses a Commons photo of a measuring cup of kibble, credited to carterse under CC BY-SA 2.0. The tooth brushing guide uses an AI image of a dog with its mouth open, and the caption says so, because we do not have a licensed close up of someone brushing a dog's teeth that met our licence rules. The illustration shows an open mouth. It does not show a dental procedure, and it should not be read as one.</p>
+<h2>If a credit looks wrong</h2>
+<p>The <a href="{R}credits/">credits page</a> lists every licensed photograph with the file we opened on Wikimedia Commons, the author, and the licence. We checked those file pages before use, and we only take CC BY, CC BY-SA, or public domain. If you are the photographer and the credit is wrong, or if a file's licence has changed, write through the <a href="{R}contact.html">contact page</a> with the page address and the Commons file. We will correct the caption or remove the picture. We do not argue with the person who holds the rights.</p>
 <h2>Two kinds of pictures</h2>
 <p>SnoutsWise uses two kinds of pictures, and the caption under every one says which kind it is.</p>
 <h2>AI generated images</h2>
@@ -941,11 +1017,23 @@ def trust(page):
          lead="How SnoutsWise pictures are made: AI generated illustrations that say so in their own caption, and licensed real photographs credited on our photo credits page.",
          related=[("credits/", "Photo credits"), ("about.html", "About SnoutsWise"), ("disclaimer.html", "Disclaimer")],
          crumbs=[("index.html", "Home"), ("image-policy/", "Image policy")],
-         published="2026-11-18", updated="2026-11-18")
+         published="2026-11-18", updated="2026-12-09")
 
     page("editorial/index.html", "Editorial and Sourcing Policy | SnoutsWise",
          "How SnoutsWise chooses sources, checks a claim against the document, labels images and corrects a mistake.",
          """
+
+<figure class="photo ai"><img src="{R}img/ai-dog-study.webp" width="1280" height="720" alt="A focused border collie sitting calmly on a plain mat in a bright room" loading="lazy" decoding="async"><figcaption>AI generated image, made for SnoutsWise. It is an illustration in a photo style, not a real photograph of a real event. <a href="{R}image-policy/">Image policy</a></figcaption></figure>
+<p>Updated 9 December 2026. This page is the working rulebook. The <a href="{R}about.html">about page</a> is the shorter account of who the site is for.</p>
+<h2>A claim, from document to sentence</h2>
+<p>Here is the path a sentence has to survive. Someone opens the document. They write down what it counted, what it found, and what it refused to conclude. The published sentence uses those limits. If the document is a position statement, we say it is a position statement. If it is one study of 12 dogs of one breed, we do not promote it to "dogs do this."</p>
+<p>The dog food label guide is a recent example of the kind of detail we want. The 95 percent, 25 percent, and 3 percent naming rules are in the FDA's label explainer and on AAFCO's current reading labels page, so the guide states them and links both. The dry matter arithmetic uses the FDA's own sample, 8 percent protein in a can at 75 percent moisture, rather than a round number we picked because it looked tidy. Where the FDA page we used is an archived copy, the guide says so, and it checks the same percentages against AAFCO's live consumer page.</p>
+<p>The tooth brushing guide is the example we use when sources disagree. The AVMA brochure and a VCA page do not ask for the same number of brushings per day. Both stay in the article, with the wording each one actually used. We do not invent a middle number and attribute it to "experts."</p>
+<h2>What a correction looks like when it works</h2>
+<p>Write to the <a href="{R}contact.html">contact page</a> with the URL, the sentence, and the source. A note that says a link rotted, and includes the new address on the same organization's site, is enough. A note that says we misquoted a dose is urgent, and we pull the sentence until we have reread the manual. We do not publish the writer's name. We do not promise a reply the same day. We do change the page, and the date, when the document shows we were wrong.</p>
+<p>We will not add a claim because it is popular, because an AI draft sounded confident, or because a company sent a fact sheet. A company page can be a source for what that company says about its own product. It is not a source for "this diet prevents disease" unless a real study is attached and we have read it.</p>
+<h2>Updates</h2>
+<p>The reviewed date moves when the words or the sources change. Rebuilding the site does not refresh it. We do not run a fake schedule that claims every URL was reread this morning. Health pages move first when a named organization replaces a guideline. A behavior paper stays, dated, until a better study overturns it or we find we overstated the one we have.</p>
 <h2>Who the byline is</h2>
 <p>Articles are signed <a href="{R}about.html">SnoutsWise Editorial Team</a>. That is the site, not a named person with a veterinary degree. We do not invent writers, clinic jobs or a review board. Reading a page is not a vet visit.</p>
 <h2>What we will cite</h2>
@@ -965,12 +1053,12 @@ def trust(page):
 <p>A picture is either an AI generated illustration, labelled as such and linked to the <a href="{R}image-policy/">image policy</a>, or a licensed photograph credited on <a href="{R}credits/">photo credits</a>. We do not present a picture of a real person as a news photo of an event.</p>
 <h2>Corrections and ads</h2>
 <p>If a source has moved or a sentence is wrong, use the <a href="{R}contact.html">contact form</a> and name the page and the source. We check it and correct the page. The site may show Google AdSense advertising. The ads are separate from the article and do not change the words. There are no affiliate links. See the <a href="{R}disclaimer.html">disclaimer</a> and the <a href="{R}privacy.html">privacy policy</a>.</p>
-<p class="meta">Last updated 20 November 2026.</p>
+<p class="meta">Last updated 9 December 2026.</p>
 """, h1="Editorial and sourcing policy", kind="webpage",
          lead="How SnoutsWise decides what to publish, which documents count as a source, and how to ask for a correction.",
          related=[("about.html", "About SnoutsWise"), ("contact.html", "Contact us"), ("image-policy/", "Image policy"), ("research/", "Research behind the site")],
          crumbs=[("index.html", "Home"), ("editorial/", "Editorial policy")],
-         published="2026-11-20", updated="2026-11-20")
+         published="2026-11-20", updated="2026-12-09")
 
     page("404.html", "Page Not Found | SnoutsWise", "That page could not be found.",
          '<p>We could not find that page. Try the <a href="{R}index.html">home page</a>, the <a href="{R}can-dogs-eat.html">Can dogs eat this?</a> table or the <a href="{R}faq.html">dog FAQ</a>.</p>',
@@ -997,6 +1085,8 @@ o.innerHTML='Estimated dose: <b>'+Math.round(d)+' mg of methylxanthines per kg</
 [w,wu,t,pc,a,au].forEach(function(e){e.addEventListener('input',run);e.addEventListener('change',run)});run()})();"""
 
 def blog(page):
+    import _longform
+    _longform.add_posts(post, page)
     # 1 chocolate
     post(page, "dog-ate-chocolate", "My Dog Ate Chocolate: How Much Is Dangerous? | SnoutsWise",
          "Dog ate chocolate? Estimate the theobromine dose from chocolate type and your dog's weight with Merck Veterinary Manual figures, plus warning signs.",
@@ -2211,9 +2301,10 @@ def blog(page):
          published="2026-11-18")
 
     # blog index
-    items = "".join('<article class="card blogcard">%s<h2><a href="{R}blog/%s.html">%s</a></h2><p>%s</p><p class="meta">Published %s</p></article>' % (thumb(s, "{R}"), s, h, d, nice(pd)) for s, h, d, pd in sorted(POSTS, key=lambda x: x[3], reverse=True))
+    import _longform as _lf
+    items = _lf.BLOG_INTRO + "".join('<article class="card blogcard">%s<h2><a href="{R}blog/%s.html">%s</a></h2><p>%s</p><p class="meta">Published %s</p></article>' % (thumb(s, "{R}"), s, h, d, nice(pd)) for s, h, d, pd in sorted(POSTS, key=lambda x: x[3], reverse=True))
     page("blog/index.html", "Dog Facts Explained by Research | SnoutsWise Blog",
          "Dog facts explained by research: why dogs tilt their heads, eat grass, yawn and dream, and whether they like baby talk or see color, answered with sources.",
          items, h1="SnoutsWise blog", kind="webpage",
          lead="Each article answers one dog question directly at the top, then explains the detail and the sources behind it.",
-         crumbs=[("index.html", "Home"), ("blog/index.html", "Blog")], nav="blog/", updated="2026-11-09")
+         crumbs=[("index.html", "Home"), ("blog/index.html", "Blog")], nav="blog/", updated="2026-12-09")

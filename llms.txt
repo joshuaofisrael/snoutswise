@@ -34,6 +34,10 @@ The content is general education, not veterinary advice; readers are told to con
 - [Research behind SnoutsWise](https://snoutswise.com/research/): peer reviewed papers with DOIs and veterinary guidelines used across the site
 
 ## Blog
+- [How to read a dog food label](https://snoutswise.com/blog/how-to-read-a-dog-food-label.html): the AAFCO nutritional adequacy statement, the 95, 25, and 3 percent product name rules, dry matter protein, and what premium does not mean (FDA, AAFCO, WSAVA)
+- [How to brush a dog's teeth](https://snoutswise.com/blog/how-to-brush-a-dogs-teeth.html): AVMA home care advice, periodontal disease stages, and why human toothpaste is unsafe (AVMA brochure, VCA)
+- [The first weeks with a newly adopted dog](https://snoutswise.com/blog/first-weeks-with-a-new-dog.html): the ASPCA 3-3-3 guideline, setup before arrival, and introducing a dog who already lives in the home
+
 - [Why do dogs circle before lying down? What studies show](https://snoutswise.com/blog/why-do-dogs-circle-before-lying-down.html)
 - [Do dogs prefer praise or food? Most work harder for treats](https://snoutswise.com/blog/do-dogs-prefer-praise-or-food.html)
 - [Do dogs know when you are sad? They respond to crying](https://snoutswise.com/blog/do-dogs-know-when-you-are-sad.html)
