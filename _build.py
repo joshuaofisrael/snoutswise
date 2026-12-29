@@ -285,15 +285,17 @@ def render(p):
     if p["kind"] in ("article", "post"):
         d = datetime.date.fromisoformat(p["updated"])
         t = esc(p["headline"]) if p["kind"] == "post" else esc(p["h1"] or p["headline"])
+        # Question and exclamation titles already end a sentence; do not add a second stop.
+        t_stop = "" if t.endswith(("?", "!")) else "."
         u = url_of(p["path"])
         out.append('<aside class="card cite" id="cite"><h2>Cite this page</h2>'
-                   '<p><b>APA:</b> %s. (%d, %s %d). <i>%s</i>. %s. %s</p>'
-                   '<p><b>MLA:</b> &ldquo;%s.&rdquo; <i>%s</i>, %s, %d %s %d, %s.</p>'
-                   '<p><b>Chicago:</b> %s. &ldquo;%s.&rdquo; %s. Last modified %s %d, %d. %s.</p>'
+                   '<p><b>APA:</b> %s. (%d, %s %d). <i>%s</i>%s %s. %s</p>'
+                   '<p><b>MLA:</b> &ldquo;%s%s&rdquo; <i>%s</i>, %s, %d %s %d, %s.</p>'
+                   '<p><b>Chicago:</b> %s. &ldquo;%s%s&rdquo; %s. Last modified %s %d, %d. %s.</p>'
                    '<p class="gnote">Add the date you accessed the page if your teacher or style guide asks for it.</p></aside>' % (
-                       SITE_NAME, d.year, d.strftime("%B"), d.day, t, SITE_NAME, u,
-                       t, SITE_NAME, SITE_NAME, d.day, (d.strftime("%b") + "." if d.month not in (5, 6, 7) else d.strftime("%B")) if d.month != 9 else "Sept.", d.year, u.replace("https://", ""),
-                       SITE_NAME, t, SITE_NAME, d.strftime("%B"), d.day, d.year, u))
+                       SITE_NAME, d.year, d.strftime("%B"), d.day, t, t_stop, SITE_NAME, u,
+                       t, t_stop, SITE_NAME, SITE_NAME, d.day, (d.strftime("%b") + "." if d.month not in (5, 6, 7) else d.strftime("%B")) if d.month != 9 else "Sept.", d.year, u.replace("https://", ""),
+                       SITE_NAME, t, t_stop, SITE_NAME, d.strftime("%B"), d.day, d.year, u))
     if p["kind"] in ("article", "post") and p["path"] not in ("about.html",):
         out.append('<p class="note">General education only, not veterinary advice. If you are worried about your dog, contact your vet; in an emergency, contact an emergency vet straight away.</p>')
     out.append("</main>")

@@ -126,6 +126,16 @@ S = {
  "aspca_guard": ("Food guarding", "ASPCA", "https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/food-guarding"),
  "vca_seizures": ("Seizures in dogs", "VCA Animal Hospitals", "https://vcahospitals.com/know-your-pet/seizures-general-for-dogs"),
  "vca_cds": ("Treating CDS in cats and dogs", "VCA Animal Hospitals", "https://vcahospitals.com/vca-voice/brain-awareness-month"),
+ "akc_breeds_group": ("AKC breeds broken out by group (205 recognized breeds; revised 10 March 2026)", "American Kennel Club", "https://www.akc.org/akc-breeds-by-group/"),
+ "akc_new_2026": ("The pack is expanding: AKC welcomes three new breeds (30 December 2025)", "American Kennel Club", "https://www.akc.org/press-releases/the-pack-is-expanding-the-american-kennel-club-welcomes-three-new-breeds-to-the-registry/"),
+ "rkc_230": ("Braque du Bourbonnais granted recognition; Royal Kennel Club to recognise 230 breeds from 1 October 2026", "The Royal Kennel Club", "https://www.royalkennelclub.com/about-us/resources/media-centre/2026/august/braque-du-bourbonnais-granted-recognition-by-the-royal-kennel-club/"),
+ "merck_repro": ("Management of Reproduction in Dogs (pet owner version, updated June 2026)", "Merck Veterinary Manual", "https://www.merckvetmanual.com/dog-owners/reproductive-disorders-of-dogs/management-of-reproduction-in-dogs"),
+ "merck_gest": ("Approximate gestation periods", "Merck Veterinary Manual", "https://www.merckvetmanual.com/multimedia/table/approximate-gestation-periods"),
+ "merck_whelp": ("Whelping and Queening in Bitches and Queens (updated July 2026)", "Merck Veterinary Manual", "https://www.merckvetmanual.com/management-and-nutrition/management-of-reproduction-dogs-and-cats/whelping-and-queening-in-bitches-and-queens"),
+ "akc_repro": ("The Reproductive Cycle in Dogs: From Breeding to Birthing (updated 18 December 2025)", "American Kennel Club", "https://www.akc.org/expert-advice/health/dog-reproductive-cycle/"),
+ "akc_poop": ("Why Dogs Eat Poop and How to Stop It (updated 28 October 2026)", "American Kennel Club", "https://www.akc.org/expert-advice/health/why-dogs-eat-poop/"),
+ "vca_poop": ("Dog Behavior Problems: Coprophagia", "VCA Animal Hospitals", "https://vcahospitals.com/know-your-pet/dog-behavior-problems-coprophagia"),
+ "pdsa_poop": ("Coprophagia in dogs: dogs eating poo", "PDSA", "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/coprophagia-in-dogs-dogs-eating-poo"),
 }
 import datetime
 def nice(d):
@@ -170,6 +180,8 @@ def home(page):
 <li>In a 14 year study of Labrador retrievers, dogs fed 25 percent less than their littermates lived a median 1.8 years longer (<a href="{R}blog/is-my-dog-overweight.html">how to check your dog's weight</a>).</li>
 </ul></section>
 <section class="card"><h2>Latest from the blog</h2><ul class="thumblist">
+<li><a href="{R}blog/how-long-are-dogs-pregnant.html">How long are dogs pregnant? About 63 days from ovulation</a></li>
+<li><a href="{R}blog/why-do-dogs-eat-poop.html">Why do dogs eat poop? Common, and sometimes a reason to see a vet</a></li>
 <li><a href="{R}blog/why-does-my-dog-stare-at-me.html">Why does my dog stare at me? A request, a bond, or a warning</a></li>
 <li><a href="{R}blog/dog-separation-anxiety-what-helps.html">Dog separation anxiety: what helps? Look for a pattern, then go slowly</a></li>
 <li><a href="{R}blog/why-do-dogs-eyes-glow-in-the-dark.html">Why do dogs' eyes glow in the dark? It is a mirror layer called the tapetum</a></li>
@@ -209,25 +221,26 @@ def home(page):
                   lambda m: '<li><a href="{R}blog/%s.html">%s' % (m.group(1), thumb(m.group(1), "{R}", 96, 54)), body)
     page("index.html", "SnoutsWise: Sourced Dog Care Tips for New Owners",
          "Vet sourced dog care tips for new and experienced owners: feeding calculator, foods dogs can and can't eat, normal vital signs, dog age calculator and training.",
-         body, kind="home", updated="2026-10-27")
+         body, kind="home", updated="2026-12-29")
 
 # ------------------------------------------------------------------ BREEDS
 def breeds(page):
     body = """
-<nav class="jump" aria-label="On this page"><b>Jump to:</b> <a href="#akc">AKC groups</a> &middot; <a href="#rkc">Royal Kennel Club groups</a> &middot; <a href="#compare">Side by side</a> &middot; <a href="#choosing">Choosing a breed</a> &middot; <a href="#mixed">Mixed breeds and rescue dogs</a></nav>
+<nav class="jump" aria-label="On this page"><b>Jump to:</b> <a href="#akc">AKC groups</a> &middot; <a href="#rkc">Royal Kennel Club groups</a> &middot; <a href="#compare">Side by side</a> &middot; <a href="#mismatch">Breeds that sit in different groups</a> &middot; <a href="#choosing">Choosing a breed</a> &middot; <a href="#mixed">Mixed breeds and rescue dogs</a></nav>
 <section id="akc"><h2>The seven AKC breed groups</h2>
-<p>The American Kennel Club (AKC) shows its recognized breeds in seven groups, and each group is organized by the original work its breeds were developed to do. The best dog in each group goes on to compete for Best in Show.</p>
-<div class="tablewrap"><table><thead><tr><th>AKC group</th><th>Original purpose</th><th>Examples the AKC gives</th></tr></thead><tbody>
-<tr><td>Sporting</td><td>Helping hunters find and retrieve feathered game; retrievers for waterfowl, setters, spaniels and pointers for upland birds</td><td>Labrador Retriever, German Shorthaired Pointer, Cocker Spaniel</td></tr>
-<tr><td>Hound</td><td>Pursuing warm blooded quarry, either by sight and speed (sighthounds) or by scent (scenthounds)</td><td>Bloodhound, Dachshund, Greyhound</td></tr>
-<tr><td>Working</td><td>Pulling sleds and carts, guarding flocks and homes, protecting families</td><td>Boxer, Great Dane, Rottweiler</td></tr>
-<tr><td>Terrier</td><td>Going to ground after rodents and other vermin, or digging them out</td><td>Bull Terrier, Scottish Terrier, West Highland White Terrier</td></tr>
-<tr><td>Toy</td><td>Companionship; small enough to sit in a lap</td><td>Chihuahua, Pug, Shih Tzu</td></tr>
-<tr><td>Non-Sporting</td><td>A mixed group of breeds whose jobs do not fit the other six</td><td>Varied; most are kept today as companions</td></tr>
-<tr><td>Herding</td><td>Moving livestock such as sheep, cattle and even reindeer</td><td>German Shepherd Dog</td></tr>
-</tbody></table></div></section>
+<p>The American Kennel Club (AKC) currently recognizes 205 breeds, a total it reached on 1 January 2026 when the Basset Fauve de Bretagne, Russian Tsvetnaya Bolonka and Teddy Roosevelt Terrier joined the registry. Its breeds-by-group list, revised 10 March 2026, places those 205 breeds in seven groups. Each group is organized by the original work its breeds were developed to do. The best dog in each group goes on to compete for Best in Show.</p>
+<div class="tablewrap"><table><thead><tr><th>AKC group</th><th>Breeds (AKC, March 2026)</th><th>Original purpose</th><th>What that often means at home</th><th>Examples the AKC gives</th></tr></thead><tbody>
+<tr><td>Sporting</td><td>33</td><td>Helping hunters find and retrieve feathered game; retrievers for waterfowl, setters, spaniels and pointers for upland birds</td><td>The AKC says most need regular, invigorating exercise. Many have water-repellent coats built for harsh hunting conditions.</td><td>Labrador Retriever, German Shorthaired Pointer, Cocker Spaniel</td></tr>
+<tr><td>Hound</td><td>33</td><td>Pursuing warm blooded quarry, either by sight and speed (sighthounds) or by scent (scenthounds)</td><td>The AKC says hounds often have a strong prey drive. Some scenthounds bay, and the club advises hearing that sound before choosing one.</td><td>Bloodhound, Dachshund, Greyhound</td></tr>
+<tr><td>Working</td><td>32</td><td>Pulling sleds and carts, guarding flocks and homes, protecting families</td><td>Often large and protective. The AKC says some Working breeds are not a first-dog choice and need training and socialization.</td><td>Boxer, Great Dane, Rottweiler</td></tr>
+<tr><td>Terrier</td><td>32</td><td>Going to ground after rodents and other vermin, or digging them out</td><td>The AKC describes terriers as energetic and often stubborn. Some need hand stripping rather than clipping to keep the coat.</td><td>Bull Terrier, Scottish Terrier, West Highland White Terrier</td></tr>
+<tr><td>Toy</td><td>22</td><td>Companionship; small enough to sit in a lap</td><td>Popular with city owners. Small size does not mean low energy: the AKC says many are lively and some are protective.</td><td>Chihuahua, Pug, Shih Tzu</td></tr>
+<tr><td>Non-Sporting</td><td>20</td><td>A mixed group of breeds whose jobs do not fit the other six</td><td>Hard to generalize. The AKC says most are good watchdogs and house dogs, from the French Bulldog to the Poodle.</td><td>Bulldog, Dalmatian, Poodle</td></tr>
+<tr><td>Herding</td><td>33</td><td>Moving livestock such as sheep, cattle and even reindeer. The group was split from Working in 1983.</td><td>High energy and highly trainable. The AKC says finding a job is recommended so they do not start herding children at home.</td><td>Border Collie, German Shepherd Dog, Pembroke Welsh Corgi</td></tr>
+</tbody></table></div>
+<p>Those seven counts add up to 205. A few names appear in more than one group because the AKC registers size or coat varieties separately: the Manchester Terrier is listed in both Terrier and Toy, and the Poodle in both Non-Sporting and Toy.</p></section>
 <section id="rkc"><h2>The seven Royal Kennel Club groups (UK)</h2>
-<p>In the UK, The Royal Kennel Club places each of its 223 recognized breeds in one of seven groups. It says purebred dogs make up around 75 percent of the UK's roughly 9 million dogs.</p>
+<p>In the UK, The Royal Kennel Club places each recognized breed in one of seven groups. Its "What is a pedigree dog?" page still says there are 223 breeds to choose from, and that purebred dogs make up around 75 percent of the UK's roughly 9 million dogs. Club media notices in 2026 give a later count: 227 breeds from 1 July 2026, then 230 breeds from 1 October 2026 after the Braque du Bourbonnais, Epagneul Francais and Silken Windhound were recognised. Use the club's Breeds A to Z for the current list of a given breed.</p>
 <div class="tablewrap"><table><thead><tr><th>RKC group</th><th>What the Royal Kennel Club says it covers</th><th>Examples it names</th></tr></thead><tbody>
 <tr><td>Gundog</td><td>Dogs originally trained to find and/or retrieve game; split into retrievers, spaniels, hunt point retrieve breeds, and pointers and setters</td><td>(retrievers, spaniels, pointers, setters)</td></tr>
 <tr><td>Hound</td><td>Breeds used for hunting by scent or by sight</td><td>Beagle and Bloodhound (scent); Whippet and Greyhound (sight)</td></tr>
@@ -239,6 +252,8 @@ def breeds(page):
 </tbody></table></div></section>
 <section id="compare" class="card"><h2>AKC and Royal Kennel Club groups side by side</h2>
 <p>The two systems line up closely but use different names. Roughly: AKC Sporting is the RKC Gundog group, AKC Herding is the RKC Pastoral group, and AKC Non-Sporting is closest to the RKC Utility group. Hound, Terrier, Toy and Working exist in both. Individual breeds can sit in different groups in different countries, so check the breed on the relevant kennel club's own site.</p></section>
+<section id="mismatch"><h2>Breeds that sit in different groups</h2>
+<p>The names Working and Herding do not mean the same thing in both clubs. The AKC Working Group includes sled dogs and livestock guardians such as the Siberian Husky, Alaskan Malamute, Samoyed and Great Pyrenees. The Royal Kennel Club Working Group is described as guards and search and rescue dogs, and it places the Samoyed in Pastoral. The Akita is in the AKC Working Group and in the Royal Kennel Club Utility group. A breed's original job is still the useful clue; the group label is a filing system that differs by country.</p></section>
 <section id="choosing"><h2>How to choose a breed (a practical checklist)</h2>
 <p>The Royal Kennel Club's advice is to learn what job a breed was developed to do, because that explains much of its natural behavior. A breed made to work all day will usually need more to do than one bred as a lap companion. Use the group tables above as a starting point, then ask:</p>
 <ol>
@@ -255,10 +270,10 @@ def breeds(page):
     page("breeds.html", "Dog Breed Groups Explained: AKC vs Kennel Club | SnoutsWise",
          "Dog breed groups explained: the seven AKC and seven Royal Kennel Club groups side by side, what each group was bred for, and a checklist for choosing a breed.",
          body, h1="Dog breeds and breed groups explained",
-         lead="Kennel clubs sort dog breeds into groups based on the work they were originally bred to do. The American Kennel Club uses seven groups (Sporting, Hound, Working, Terrier, Toy, Non-Sporting and Herding) and The Royal Kennel Club in the UK also uses seven (Gundog, Hound, Pastoral, Terrier, Toy, Utility and Working). A breed's original job is one of the best clues to how much exercise, training and company it will need.",
-         sources=src("akc_groups", "rkc_groups", "rspca_heat"),
+         lead="Kennel clubs sort dog breeds into groups based on the work they were originally bred to do. The American Kennel Club recognizes 205 breeds in seven groups (Sporting, Hound, Working, Terrier, Toy, Non-Sporting and Herding). The Royal Kennel Club in the UK also uses seven (Gundog, Hound, Pastoral, Terrier, Toy, Utility and Working) and said it would recognize 230 breeds from 1 October 2026. A breed's original job is one of the best clues to how much exercise, training and company it will need.",
+         sources=src("akc_groups", "akc_breeds_group", "akc_new_2026", "rkc_groups", "rkc_230", "rspca_heat"),
          related=[("care.html", "Everyday dog care"), ("training.html", "Reward based training"), ("behavior.html", "Dog behavior"), ("faq.html", "Dog FAQ"), ("glossary.html", "Glossary")],
-         crumbs=[("index.html", "Home"), ("breeds.html", "Breeds")])
+         crumbs=[("index.html", "Home"), ("breeds.html", "Breeds")], updated="2026-12-29")
 
 # ------------------------------------------------------------------ CARE
 def care(page):
@@ -267,7 +282,7 @@ def care(page):
 <section id="feeding"><h2>Feeding</h2>
 <p>Most dogs do best on a complete and balanced dog food as their main diet; the American Kennel Club advises that people food should only ever be an occasional, plain treat and never a replacement for it. Introduce any new food slowly, one at a time, in small amounts. Fresh water should always be available.</p>
 <p>How much to feed depends on your dog's weight, life stage and activity rather than the bag alone. Vets estimate daily calories from the resting energy requirement and a life stage factor; our <a href="{R}how-much-to-feed-a-dog.html">dog feeding calculator and calorie chart</a> does the sums and converts them into cups or grams, then you fine tune by body condition.</p>
-<p>Some common foods are dangerous to dogs: chocolate, grapes and raisins, onions, garlic and chives, macadamia nuts, alcohol, raw yeast dough and anything sweetened with xylitol all appear on the ASPCA's list of foods to avoid. Our <a href="{R}can-dogs-eat.html">Can dogs eat this?</a> table covers more than 50 foods.</p></section>
+<p>Some common foods are dangerous to dogs: chocolate, grapes and raisins, onions, garlic and chives, macadamia nuts, alcohol, raw yeast dough and anything sweetened with xylitol all appear on the ASPCA's list of foods to avoid. Our <a href="{R}can-dogs-eat.html">Can dogs eat this?</a> table covers 70 foods.</p></section>
 <section id="weight"><h2>Keeping a healthy weight</h2>
 <p>Vets assess weight with a body condition score rather than the scale alone. On the 9 point scale used on the WSAVA chart, an ideal dog (score 4 to 5) has ribs you can feel without excess fat, a waist visible from above and a tucked up belly seen from the side. Keeping dogs lean matters: in a 14 year study of 48 Labrador retrievers, the dogs fed 25 percent less than their littermates lived a median of 13 years compared with 11.2 years, and developed hip osteoarthritis later. See <a href="{R}blog/is-my-dog-overweight.html">how to body condition score your dog</a>.</p></section>
 <section id="exercise"><h2>Exercise and enrichment</h2>
@@ -296,8 +311,8 @@ def care(page):
          body, h1="Dog care basics",
          lead="Good everyday care comes down to a complete and balanced diet, keeping your dog lean, daily exercise and mental stimulation, regular tooth brushing, grooming suited to the coat, permanent ID, and protecting your dog from heat and household toxins. The sections below explain each one and link to the veterinary sources behind the advice.",
          sources=src("akc_food", "aspca_foods", "wsava_bcs", "penn_kealy", "avsab_puppy", "avma_dental", "gov_chip", "rspca_heat"),
-         related=[("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("health.html", "Dog health basics"), ("blog/how-do-dogs-drink-water.html", "How dogs drink water"), ("can-dogs-eat.html", "Can dogs eat this? food table"), ("blog/is-my-dog-overweight.html", "Is my dog overweight?"), ("breeds.html", "Breed groups"), ("training.html", "Training")],
-         crumbs=[("index.html", "Home"), ("care.html", "Care")], updated="2026-10-27")
+         related=[("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("health.html", "Dog health basics"), ("blog/how-do-dogs-drink-water.html", "How dogs drink water"), ("can-dogs-eat.html", "Can dogs eat this? food table"), ("blog/is-my-dog-overweight.html", "Is my dog overweight?"), ("breeds.html", "Breed groups"), ("training.html", "Training"), ("blog/how-long-are-dogs-pregnant.html", "How long are dogs pregnant?")],
+         crumbs=[("index.html", "Home"), ("care.html", "Care")], updated="2026-12-29")
 
 # ------------------------------------------------------------------ HEALTH
 def health(page):
@@ -343,8 +358,8 @@ def health(page):
          body, h1="Dog health basics",
          lead="A healthy adult dog has an average body temperature of 101 to 102.5&deg;F (38.3 to 39.2&deg;C), a heart rate of 70 to 120 beats per minute and a resting breathing rate of 18 to 34 breaths per minute, according to the Merck Veterinary Manual. The basics of keeping a dog healthy are core vaccines, a lean body weight, dental care, regular checkups and knowing which warning signs mean you should call a vet immediately.",
          sources=src("merck_vitals", "aaha_vax", "aaha_table", "aspca_foods", "merck_foodpet", "rspca_heat", "avma_dental", "penn_kealy"),
-         related=[("care.html", "Everyday care"), ("blog/dog-vaccine-schedule.html", "Dog vaccine schedule"), ("can-dogs-eat.html", "Can dogs eat this?"), ("blog/dog-ate-chocolate.html", "Dog ate chocolate"), ("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("blog/why-do-dogs-eat-grass.html", "Why do dogs eat grass?"), ("blog/do-dogs-dream.html", "Do dogs dream?"), ("dog-age-calculator.html", "Dog age calculator")],
-         crumbs=[("index.html", "Home"), ("health.html", "Health")], updated="2026-10-27")
+         related=[("care.html", "Everyday care"), ("blog/dog-vaccine-schedule.html", "Dog vaccine schedule"), ("can-dogs-eat.html", "Can dogs eat this?"), ("blog/dog-ate-chocolate.html", "Dog ate chocolate"), ("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("blog/how-long-are-dogs-pregnant.html", "How long are dogs pregnant?"), ("blog/why-do-dogs-eat-grass.html", "Why do dogs eat grass?"), ("blog/do-dogs-dream.html", "Do dogs dream?"), ("dog-age-calculator.html", "Dog age calculator")],
+         crumbs=[("index.html", "Home"), ("health.html", "Health")], updated="2026-12-29")
 
 # ------------------------------------------------------------------ TRAINING
 def training(page):
@@ -435,8 +450,8 @@ def behavior(page):
          body, h1="Dog behavior explained",
          lead="Most dog behavior makes sense once you ask what the dog is feeling and what the behavior gets it. Learn to spot stress signals such as lip licking, yawning, a lowered body and tucked tail; socialize puppies carefully during their first three months; and set aside the old dominance or alpha model, which wolf research and veterinary behaviorists no longer support.",
          sources=src("avsab_train", "avsab_puppy", "mech", "sueda2008", "sommese2022", "kis2014", "kis2017", "harris2014", "abdai2018", "joly2008", "romero2013"),
-         related=[("training.html", "Reward based training"), ("blog/why-do-dogs-circle-before-lying-down.html", "Why do dogs circle before lying down?"), ("blog/why-do-dogs-wag-their-tails.html", "Why do dogs wag their tails?"), ("blog/alpha-dog-myth.html", "Is the alpha dog idea true?"), ("blog/puppy-socialization-window.html", "Puppy socialization window"), ("blog/why-do-dogs-eat-grass.html", "Why do dogs eat grass?"), ("blog/why-do-dogs-tilt-their-heads.html", "Why do dogs tilt their heads?"), ("blog/do-dogs-dream.html", "Do dogs dream?"), ("blog/do-dogs-feel-jealousy.html", "Do dogs feel jealousy?"), ("blog/do-dogs-know-when-you-are-sad.html", "Do dogs know when you are sad?"), ("blog/why-do-dogs-yawn.html", "Why do dogs yawn?"), ("blog/can-dogs-smell-fear.html", "Can dogs smell fear?"), ("blog/can-dogs-see-color.html", "Can dogs see color?"), ("health.html", "Health basics"), ("glossary.html", "Glossary")],
-         crumbs=[("index.html", "Home"), ("behavior.html", "Behavior")], updated="2026-11-02")
+         related=[("training.html", "Reward based training"), ("blog/why-do-dogs-eat-poop.html", "Why do dogs eat poop?"), ("blog/why-do-dogs-circle-before-lying-down.html", "Why do dogs circle before lying down?"), ("blog/why-do-dogs-wag-their-tails.html", "Why do dogs wag their tails?"), ("blog/alpha-dog-myth.html", "Is the alpha dog idea true?"), ("blog/puppy-socialization-window.html", "Puppy socialization window"), ("blog/why-do-dogs-eat-grass.html", "Why do dogs eat grass?"), ("blog/why-do-dogs-tilt-their-heads.html", "Why do dogs tilt their heads?"), ("blog/do-dogs-dream.html", "Do dogs dream?"), ("blog/do-dogs-feel-jealousy.html", "Do dogs feel jealousy?"), ("blog/do-dogs-know-when-you-are-sad.html", "Do dogs know when you are sad?"), ("blog/why-do-dogs-yawn.html", "Why do dogs yawn?"), ("blog/can-dogs-smell-fear.html", "Can dogs smell fear?"), ("blog/can-dogs-see-color.html", "Can dogs see color?"), ("health.html", "Health basics"), ("glossary.html", "Glossary")],
+         crumbs=[("index.html", "Home"), ("behavior.html", "Behavior")], updated="2026-12-29")
 
 # ------------------------------------------------------------------ CAN DOGS EAT
 FOODS = [
@@ -455,7 +470,7 @@ FOODS = [
  ("Fruit", "Grapes", "no", "Can cause kidney damage, and the AKC warns of sudden kidney failure. No amount has been proven safe. Call your vet even if only a few were eaten.", "aspca_foods akc_fruit"),
  ("Fruit", "Raisins (and raisin bread or cakes)", "no", "Dried grapes carry the same kidney risk as grapes.", "aspca_foods akc_food"),
  ("Fruit", "Cherries (whole, pits, stems)", "no", "The AKC warns that apart from the flesh, cherry plants contain cyanide. Watch for dilated pupils, difficulty breathing and red gums after pits are eaten; that is an emergency.", "akc_fruit"),
- ("Fruit", "Avocado", "caution", "The AKC says not to feed it: the pit, skin and leaves contain persin, which can cause vomiting and diarrhea, and the flesh is high in fat. (The ASPCA notes avocado is most dangerous to birds, rabbits, horses and ruminants.) The large pit is also a choking and blockage risk.", "akc_fruit aspca_foods"),
+ ("Fruit", "Avocado", "caution", "The AKC (updated 21 December 2026) says avocado flesh is not toxic to dogs, who are less sensitive to persin than birds or livestock, but the flesh is high in fat and too much can upset the stomach. The pit is a choking and blockage hazard. The ASPCA notes avocado is most dangerous to birds, rabbits, horses and ruminants.", "akc_food aspca_foods"),
  ("Fruit", "Tomatoes", "caution", "Ripe tomato flesh is generally safe, but the green parts of the plant contain solanine; the AKC suggests skipping tomatoes and keeping dogs out of tomato plants.", "akc_fruit"),
  ("Fruit", "Citrus and oranges", "yes", "Small amounts of the flesh are unlikely to cause more than minor stomach upset (ASPCA). Remove peel and seeds; peels, stems and leaves contain irritating oils.", "aspca_foods akc_fruit"),
  ("Fruit", "Apples", "yes", "Fine as a treat with the core and seeds removed (AKC).", "akc_fruit"),
@@ -499,7 +514,7 @@ FOODS = [
  ("Meat, fish and eggs", "Cooked eggs", "yes", "Fully cooked eggs are safe and a good protein source (AKC).", "akc_food"),
  ("Meat, fish and eggs", "Raw or undercooked fish and salmon", "no", "Can carry parasites that make dogs seriously ill; always cook fish thoroughly (AKC).", "akc_food"),
  ("Meat, fish and eggs", "Cooked fish and salmon (boneless)", "yes", "Fully cooked and cooled, with small bones removed (sardines' soft bones are the exception), no more than about twice a week according to the AKC.", "akc_food"),
- ("Meat, fish and eggs", "Tuna", "caution", "Small amounts only; canned tuna contains some mercury and sodium. Choose tuna in water, unseasoned (AKC).", "akc_food"),
+ ("Meat, fish and eggs", "Tuna", "caution", "Small amounts only. The AKC says to avoid albacore, yellowfin, bluefin, bigeye and canned white tuna because those fish collect more mercury, and to use skipjack or light tuna packed in water, unsalted and unseasoned.", "akc_food"),
  ("Meat, fish and eggs", "Shrimp (cooked, shelled)", "yes", "A few now and then, fully cooked with the shell, tail, head and legs removed (AKC).", "akc_food"),
  ("Meat, fish and eggs", "Turkey (plain, cooked, no skin or bones)", "yes", "Safe without excess fat, skin, seasoning or bones; poultry bones splinter (AKC).", "akc_food"),
  ("Meat, fish and eggs", "Pork (plain, cooked)", "yes", "Plain, in small amounts, with fat trimmed and no seasoning (AKC).", "akc_food"),
@@ -544,7 +559,8 @@ def can_dogs_eat(page):
                 continue
             refs = "; ".join('<a href="%s" rel="noopener">%s, %s</a>' % (S[k][2], S[k][1], S[k][0]) for k in keys.split())
             call = '<p class="call"><b>Call your vet or ASPCA Animal Poison Control now: <a href="tel:+18884264435">(888) 426-4435</a></b>. Outside the US, call your vet or emergency vet.</p>' if v != "yes" else ""
-            rows.append('<tr id="%s" data-v="%s"><td><b>%s</b></td><td class="%s"><span class="%s">%s</span></td><td>%s<p>%s</p><p><b>If eaten:</b> %s</p><p class="note">Last reviewed 8 Oct 2026 &middot; Sources: %s</p></td></tr>' % (slug(food), v, food, v, v, SHORT[v], call, why, IF_EATEN_OVERRIDE.get(food, IF_EATEN[v]), refs))
+            reviewed = "29 Dec 2026" if food in ("Avocado", "Tuna") else "8 Oct 2026"
+            rows.append('<tr id="%s" data-v="%s"><td><b>%s</b></td><td class="%s"><span class="%s">%s</span></td><td>%s<p>%s</p><p><b>If eaten:</b> %s</p><p class="note">Last reviewed %s &middot; Sources: %s</p></td></tr>' % (slug(food), v, food, v, v, SHORT[v], call, why, IF_EATEN_OVERRIDE.get(food, IF_EATEN[v]), reviewed, refs))
     counts = {k: sum(1 for f in FOODS if f[2] == k) for k in LABEL}
     body = """
 <p class="note" style="font-style:normal"><b>Emergency?</b> If your dog has eaten something marked <span class="no">Toxic</span>, call your vet or emergency vet now, with the food, amount and your dog's weight to hand. In the US you can also call the ASPCA Animal Poison Control Center on (888) 426-4435.</p>
@@ -566,19 +582,19 @@ var h=location.hash.slice(1);if(h){var e=document.getElementById(h);if(e&&!e.cla
         ("Can dogs eat grapes or raisins?", "No. The ASPCA says grapes and raisins can cause kidney damage in dogs, and the AKC says no amount has been proven safe. Call your vet if your dog eats any, even a few."),
         ("Can dogs eat peanut butter?", "Yes, in small amounts, as long as the label shows it does not contain xylitol. Xylitol can cause a dangerous drop in blood sugar in dogs."),
         ("Can dogs eat cheese?", "Most dogs can have small amounts of cheese. The AKC suggests lower fat types such as mozzarella or cottage cheese, and some dogs do not digest dairy well."),
-        ("Can dogs eat avocado?", "The AKC advises against it: the pit, skin and leaves contain persin, which can cause vomiting and diarrhea, the flesh is high in fat, and the pit can cause a blockage. The ASPCA notes avocado is most dangerous to birds, rabbits, horses and ruminants."),
+        ("Can dogs eat avocado?", "A little plain flesh is unlikely to poison a healthy dog. The AKC says the flesh is not toxic to dogs but is high in fat, and the pit can choke a dog or cause a blockage. The ASPCA notes avocado is most dangerous to birds, rabbits, horses and ruminants."),
         ("Can dogs eat bones?", "Bones are best avoided. The ASPCA warns that bones can injure or block the digestive tract, sometimes needing surgery, and the AKC notes cooked poultry bones splinter."),
         ("Can dogs eat bananas, apples and blueberries?", "Yes. The AKC lists all three as safe treats in moderation. Remove apple cores and seeds, and remember bananas are high in sugar."),
         ("Is a little garlic or onion OK for dogs?", "No. Onions, garlic, chives and leeks belong to the Allium family, which can damage a dog's red blood cells. The AKC says garlic is significantly more toxic to dogs than the other Alliums and that signs can be delayed for days."),
         ("What should I do if my dog ate something toxic?", "Call your vet, an emergency vet or a pet poison line straight away, even if your dog seems well. Note what was eaten, how much and when, and your dog's weight. Do not try to make your dog vomit unless a vet tells you to."),
     ]
-    page("can-dogs-eat.html", "Foods Dogs Can and Can't Eat: %d Foods Checked | SnoutsWise" % n,
+    page("can-dogs-eat.html", "Foods Dogs Can and Can't Eat | SnoutsWise",
          "Look up %d foods: which are toxic to dogs (grapes, chocolate, xylitol, onions), which need caution and which are safe, with sources and what to do if eaten." % n,
          body, h1="Can my dog eat this? %d foods rated Safe, Caution or Toxic" % n,
          lead="The foods most dangerous to dogs are chocolate and cocoa, grapes and raisins, onions, garlic and other Alliums, xylitol (in sugar free products), macadamia nuts, alcohol, raw yeast dough and caffeine. Many plain fruits and vegetables, such as apples, blueberries, carrots and green beans, are fine as occasional treats. Search the table below for a verdict and the veterinary or kennel club source behind it.",
          faq=faq, sources=src("aspca_foods", "akc_food", "akc_fruit", "merck_choc", "merck_xyl", "merck_foodpet", "cornell_xyl"),
          related=[("blog/dog-ate-chocolate.html", "Dog ate chocolate? Dose estimator"), ("health.html#poisoning", "Poisoning: first steps"), ("care.html#feeding", "Feeding your dog"), ("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("blog/is-my-dog-overweight.html", "Is my dog overweight?"), ("faq.html", "Dog FAQ")],
-         crumbs=[("index.html", "Home"), ("can-dogs-eat.html", "Can dogs eat this?")], script=script)
+         crumbs=[("index.html", "Home"), ("can-dogs-eat.html", "Can dogs eat this?")], script=script, updated="2026-12-29")
 
 # ------------------------------------------------------------------ AGE CALCULATOR
 def human_age(d):
@@ -766,14 +782,16 @@ def faq(page):
         ("How often should I brush my dog's teeth?", "The AVMA says daily brushing is best, but several times a week can be effective, alongside a dental check by your vet at least once a year."),
         ("Does my dog legally need a microchip?", "In the UK, yes: all dogs must be microchipped and registered by 8 weeks old, and must wear a collar and tag with the owner's name and address in public. Other countries have their own rules."),
         ("What should I do if my dog has heatstroke?", "Cool first, transport second, says the RSPCA: stop activity, move to shade, pour water cooler than the dog over its body (not the head), fan it, then go to a vet in a cool car. Do not cover the dog with wet towels."),
+        ("How long are dogs pregnant?", "About 62 to 64 days from ovulation, or 58 to 72 days from a breeding date if the stage of the cycle was unknown. A mating date is only a rough due date. <a href=\"{R}blog/how-long-are-dogs-pregnant.html\">How the count works</a>."),
+        ("Why do dogs eat poop?", "It is common: the AKC cites surveys in which 24 percent of dogs had eaten poop at least once. Puppies often grow out of it. An adult dog that starts suddenly should see a vet. <a href=\"{R}blog/why-do-dogs-eat-poop.html\">Causes and what helps</a>."),
     ]
     page("faq.html", "Dog Questions and Answers: Quick Sourced FAQ | SnoutsWise",
          "Dog questions and answers with sources: how much to feed, normal temperature, tail wagging, yawning, dreaming, eating grass, color vision, vaccines and heat.",
          '<p>Each answer links to a fuller page with the sources.</p>', h1="Dog FAQ",
          lead="Quick answers to the questions dog owners ask most, drawn from veterinary and welfare sources such as the Merck Veterinary Manual, AAHA, AVSAB, AVMA, the ASPCA and the RSPCA.",
-         faq=qs, sources=src("merck_vitals", "aspca_foods", "merck_choc", "aaha_table", "avsab_puppy", "avsab_train", "wsava_bcs", "aaha_box1", "sueda2008", "neitz1989", "sommese2022", "kis2014", "kis2017", "harris2014", "abdai2018", "joly2008", "romero2013", "wang2020", "avma_dental", "gov_chip", "rspca_heat", "coren2016", "coren2026"),
-         related=[("health.html", "Health basics"), ("care.html", "Everyday care"), ("training.html", "Training"), ("behavior.html", "Behavior"), ("blog/why-do-dogs-circle-before-lying-down.html", "Why do dogs circle before lying down?"), ("blog/why-do-dogs-yawn.html", "Why do dogs yawn?"), ("blog/do-dogs-feel-jealousy.html", "Do dogs feel jealousy?"), ("glossary.html", "Glossary")],
-         crumbs=[("index.html", "Home"), ("faq.html", "FAQ")], updated="2026-11-02")
+         faq=qs, sources=src("merck_vitals", "aspca_foods", "merck_choc", "aaha_table", "avsab_puppy", "avsab_train", "wsava_bcs", "aaha_box1", "sueda2008", "neitz1989", "sommese2022", "kis2014", "kis2017", "harris2014", "abdai2018", "joly2008", "romero2013", "wang2020", "avma_dental", "gov_chip", "rspca_heat", "coren2016", "coren2026", "merck_repro", "akc_poop"),
+         related=[("health.html", "Health basics"), ("care.html", "Everyday care"), ("training.html", "Training"), ("behavior.html", "Behavior"), ("blog/how-long-are-dogs-pregnant.html", "How long are dogs pregnant?"), ("blog/why-do-dogs-eat-poop.html", "Why do dogs eat poop?"), ("blog/why-do-dogs-circle-before-lying-down.html", "Why do dogs circle before lying down?"), ("blog/why-do-dogs-yawn.html", "Why do dogs yawn?"), ("blog/do-dogs-feel-jealousy.html", "Do dogs feel jealousy?"), ("glossary.html", "Glossary")],
+         crumbs=[("index.html", "Home"), ("faq.html", "FAQ")], updated="2026-12-29")
 
 # ------------------------------------------------------------------ GLOSSARY
 def glossary(page):
@@ -1173,7 +1191,7 @@ def blog(page):
          updated="2026-11-20")
 
     # 5 weight
-    post(page, "is-my-dog-overweight", "Is My Dog Overweight? Body Condition Score Guide | SnoutsWise",
+    post(page, "is-my-dog-overweight", "Is My Dog Overweight? BCS Guide | SnoutsWise",
          "Is your dog overweight? Use the WSAVA 9 point body condition score at home: ribs, waist and tuck explained, plus why lean dogs lived longer.",
          "Is my dog overweight? How to use the 9 point body condition score",
          "Your dog is probably at a healthy weight if you can easily feel its ribs under a thin layer of fat, see a waist behind the ribs when you look down from above, and see the belly tuck up when you look from the side. That is a score of 4 to 5 on the 9 point body condition score used on the World Small Animal Veterinary Association (WSAVA) chart; 6 and above is over ideal. It matters: in a 14 year study, Labradors kept lean lived a median 1.8 years longer than their heavier littermates.",
@@ -1218,7 +1236,7 @@ def blog(page):
          related=[("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("care.html#weight", "Care: healthy weight"), ("health.html#weight", "Health: weight"), ("can-dogs-eat.html", "Low calorie treat ideas"), ("dog-age-calculator.html", "Dog age calculator")])
 
     # 6 daily fact: color vision (8 Oct 2026)
-    post(page, "can-dogs-see-color", "Can Dogs See Color? Yes, Mostly Blues and Yellows | SnoutsWise",
+    post(page, "can-dogs-see-color", "Can Dogs See Color? Blues and Yellows | SnoutsWise",
          "Can dogs see color? Yes. Dogs have two cone types and see mainly blues and yellows, like red green color blind people. What it means for toys.",
          "Can dogs see color? Yes, mostly blues and yellows",
          "Yes. Dogs do not see the world in black and white. Their eyes have two types of color sensing cone cells instead of the three most people have, so they see mainly blues and yellows, much like a person with red green color blindness. Reds, oranges and greens are hard for them to tell apart, which is why a yellow or blue ball is easier for a dog to spot on grass than a red one.",
@@ -1439,7 +1457,7 @@ def blog(page):
 
 
     # news 15 Oct 2026: big dogs age faster (Science, Dog Aging Project)
-    post(page, "big-dogs-age-faster-dna-study", "Why Big Dogs Age Faster: New DNA Study in Science | SnoutsWise",
+    post(page, "big-dogs-age-faster-dna-study", "Why Big Dogs Age Faster: DNA Study | SnoutsWise",
          "News: a Dog Aging Project study in Science finds large dogs show faster DNA aging, with the biggest changes in jumping genes. What it means for owners.",
          "News: big dogs show faster DNA aging, a Science study finds",
          "A study of 894 pet dogs in the Dog Aging Project, published in Science on 8 October 2026, found that larger dogs, males and younger dogs carry DNA methylation patterns that look older than their age, and that dogs whose epigenetic age ran ahead of their real age had a higher risk of death. The biggest size difference was in transposable elements, sometimes called jumping genes: large dogs lost methylation there 31% faster with age than small dogs. Whether this causes faster aging or is a side effect is still unknown.",
@@ -1522,7 +1540,7 @@ def blog(page):
          published="2026-10-20")
 
     # 21 daily fact: dogs and human sadness (30 Oct 2026)
-    post(page, "do-dogs-know-when-you-are-sad", "Do Dogs Know When You Are Sad? What Studies Show | SnoutsWise",
+    post(page, "do-dogs-know-when-you-are-sad", "Do Dogs Know When You Are Sad? | SnoutsWise",
          "Do dogs know when you are sad? Studies found dogs approach and nuzzle people who pretend to cry, and match happy or angry voices to the right human face.",
          "Do dogs know when you are sad? They respond to crying",
          "Many owners say their dog comes over when they are upset. Research backs part of that up. A 2012 study found dogs approached people who were pretending to cry more than people who were talking or humming, and a 2016 study found dogs can match a happy or angry human voice to the matching face. Whether dogs feel sympathy the way people do is still an open question.",
@@ -1548,7 +1566,7 @@ def blog(page):
          published="2026-10-30")
 
     # 22 daily fact: praise vs food (1 Nov 2026)
-    post(page, "do-dogs-prefer-praise-or-food", "Do Dogs Prefer Praise or Food? What Studies Show | SnoutsWise",
+    post(page, "do-dogs-prefer-praise-or-food", "Do Dogs Prefer Praise or Food? | SnoutsWise",
          "Do dogs prefer praise or food? A brain scan study found some dogs value praise as much as food, but in training tests most dogs worked harder for treats.",
          "Do dogs prefer praise or food? Most work harder for treats",
          "It depends on the dog, and on what you measure. A 2016 brain scan study found that in most of the 15 dogs tested, the brain's reward area responded about as strongly, or more strongly, to a signal for praise as to a signal for food. But in a 2012 training study, brief petting and praise were a much weaker reward than a small piece of food for most shelter dogs, pet dogs and hand-reared wolves.",
@@ -1883,7 +1901,7 @@ def blog(page):
 
 
     # evergreen 5 Nov 2026: why do dogs lick people
-    post(page, "why-do-dogs-lick-people", "Why Do Dogs Lick People? Affection, Taste and Stress | SnoutsWise",
+    post(page, "why-do-dogs-lick-people", "Why Do Dogs Lick People? | SnoutsWise",
          "Why do dogs lick people? Licking can mean greeting, taste, attention seeking or stress. When licking turns obsessive, check with a vet.",
          "Why do dogs lick people? Greeting, taste and sometimes stress",
          "Dogs lick people for several overlapping reasons: as a friendly greeting learned from puppyhood, because skin tastes of salt and lotion, to get attention, and sometimes as a stress or appeasement signal. Soft face or hand licks when you come home are usually social. Constant licking of floors, carpets or walls is different and has been linked to gastrointestinal disease in veterinary research.",
@@ -1916,7 +1934,7 @@ def blog(page):
 
 
     # evergreen 6 Nov 2026: why do dogs howl at sirens
-    post(page, "why-do-dogs-howl-at-sirens", "Why Do Dogs Howl at Sirens? Instinct, Sound and When to Worry | SnoutsWise",
+    post(page, "why-do-dogs-howl-at-sirens", "Why Do Dogs Howl at Sirens? | SnoutsWise",
          "Why do dogs howl at sirens? Canine instincts and sound sensitivity may explain this behaviour, and when to worry.",
          "Why do dogs howl at sirens?",
          "Dogs howl at sirens because their natural communication instincts may be triggered by the loud, sustained, changing tones. Sirens share some acoustic characteristics with canine howls, potentially encouraging dogs to respond vocally. However, scientists have not proven that dogs mistake sirens for other animals. Some dogs may howl from excitement, curiosity or sensitivity to unusual sounds. Howling alone does not mean a dog is frightened or experiencing pain.",
@@ -1997,7 +2015,7 @@ def blog(page):
 
 
     # evergreen 9 Nov 2026: why do dogs sniff each other's butts
-    post(page, "why-do-dogs-sniff-each-others-butts", "Why Do Dogs Sniff Each Other's Butts? Scent Greetings Explained | SnoutsWise",
+    post(page, "why-do-dogs-sniff-each-others-butts", "Why Dogs Sniff Each Other's Butts | SnoutsWise",
          "Dogs sniff under one another's tails to gather scent information during greetings. Relaxed body language tells you when to let them.",
          "Why do dogs sniff each other's butts?",
          "Dogs sniff each other's rear ends because scent is an important part of canine communication. Anal-sac secretions carry odor cues, and a brief, relaxed sniff can be a normal greeting.",
@@ -2031,7 +2049,7 @@ def blog(page):
 
 
     # evergreen 13 Nov 2026: why do dogs eyes glow in the dark
-    post(page, 'why-do-dogs-eyes-glow-in-the-dark', "Why Do Dogs' Eyes Glow in the Dark? The Tapetum Explained | SnoutsWise",
+    post(page, 'why-do-dogs-eyes-glow-in-the-dark', "Why Dogs' Eyes Glow in the Dark | SnoutsWise",
          'Dog eyes glow because a mirror like layer called the tapetum lucidum reflects light. Why color varies, why some dogs get red eye, and when to see a vet.',
          "Why do dogs' eyes glow in the dark?",
          "Dogs' eyes glow because of the tapetum lucidum, a mirror like layer at the back of the eye that bounces light back through the retina for a second chance to be detected. It helps dogs see in dim light, and it is what lights up when a flashlight or camera flash hits their eyes in the dark.",
@@ -2111,7 +2129,7 @@ def blog(page):
 
 
     # evergreen 11 Nov 2026: why do dogs sniff so much on walks
-    post(page, 'why-do-dogs-sniff-so-much-on-walks', 'Why Do Dogs Sniff So Much on Walks? Let Them, Here Is Why | SnoutsWise',
+    post(page, 'why-do-dogs-sniff-so-much-on-walks', 'Why Dogs Sniff So Much on Walks | SnoutsWise',
          'Dogs sniff on walks because scent is how they read the world. What the science says about their noses and why sniff breaks help.',
          'Why do dogs sniff so much on walks?',
          'Dogs sniff on walks because smell is their main way of reading the world. With roughly 125 to 300 million scent receptors, against about 5 to 6 million in people, a lamppost can tell a dog who passed by and when.',
@@ -2141,7 +2159,7 @@ def blog(page):
 
 
     # evergreen 16 Nov 2026: dog separation anxiety
-    post(page, 'dog-separation-anxiety-what-helps', 'Dog Separation Anxiety: Signs, Safe Training and When to Get Help' + ' | SnoutsWise',
+    post(page, 'dog-separation-anxiety-what-helps', 'Dog Separation Anxiety: What Helps | SnoutsWise',
          'Understand dog separation anxiety, how to distinguish it from boredom and how to build calm alone-time with professional guidance.',
          'Dog separation anxiety: what helps?',
          'Separation anxiety is a distress response to being apart from a person, not spite or poor training. Look for a pattern of distress soon after you leave, rule out medical causes with your vet, and build tolerable absences very gradually with professional help for moderate or severe cases.',
@@ -2210,10 +2228,83 @@ def blog(page):
          related=[("behavior.html", "Dog behavior"), ("training.html", "Reward based training"), ("health.html", "Dog health basics"), ("blog/why-do-dogs-make-puppy-dog-eyes.html", "Why do dogs make puppy dog eyes?"), ("blog/do-dogs-know-when-you-are-sad.html", "Do dogs know when you are sad?"), ("blog/dog-dementia-brain-study.html", "Senior dogs and dementia-like brain changes")],
          published="2026-11-18")
 
+    # evergreen 29 Dec 2026: how long are dogs pregnant
+    post(page, "how-long-are-dogs-pregnant",
+         "How Long Are Dogs Pregnant? 63 Days | SnoutsWise",
+         "Dogs are pregnant about 63 days from ovulation, or 58 to 72 days from a breeding date. How due dates are counted, how pregnancy is confirmed, and when to call a vet.",
+         "How long are dogs pregnant?",
+         "A dog is usually pregnant for about 62 to 64 days if you count from ovulation, and about 63 days is the figure the American Kennel Club uses. Counted from the first day the female allowed breeding, the Merck Veterinary Manual gives a wider range of 58 to 72 days, because breeding and conception are often not the same day. A due date based only on a mating date is therefore a rough guide. Your vet can time ovulation and confirm the pregnancy.",
+         """
+<h2>Why the count depends on the starting day</h2>
+<p>The Merck Veterinary Manual's gestation table lists the dog at 62 to 64 days from the day of ovulation. The same note says gestation is 58 to 72 days when the dog was bred at an unknown stage of estrus. Merck's owner guide says pregnancy lasts about 62 to 64 days, and that predicting delivery from the breeding date is hard because that date does not always match conception.</p>
+<p>Merck's whelping chapter is more precise about the clocks vets use. Normal gestation is 56 to 58 days from the first day of diestrus, 64 to 66 days from the first rise in progesterone or the luteinizing hormone (LH) surge, or 58 to 72 days from the first time the female allowed breeding. The AKC gives the same three windows: about 63 days from ovulation, 65 to 66 days from the LH surge, 64 to 66 days from the progesterone rise, and 58 to 72 days from the first accepted mating.</p>
+<p>The reason the mating date is a poor clock is sperm and eggs. Merck says dogs ovulate even if they are not bred, about 2 to 3 days after the LH peak. The AKC says eggs still need 24 to 72 hours after ovulation before they can be fertilized, and that healthy sperm can live 5 to 11 days in the female tract. Merck's whelping chapter says semen can remain viable for often 7 days or more. A dog can therefore mate several days before the eggs are ready, which stretches the calendar without making the pregnancy itself unusually long.</p>
+
+<h2>How vets confirm pregnancy and count puppies</h2>
+<p>Merck's owner guide lists the usual checks. A vet may feel the uterus at about day 21. Ultrasound can reliably detect pregnancy by day 25 to 35 and show that the fetuses are alive. A relaxin blood test can detect pregnancy by day 30 to 35. Fetuses can be seen on x-rays after about day 45, and x-rays taken more than 55 days into pregnancy are the best way to count the litter. The AKC notes that commercial home pregnancy tests do not give the ovulation date or a reliable due date.</p>
+<p>Breed, litter size and the individual dog can all shift the length a little, Merck says. That is another reason a single "day 63" rule is an average, not a deadline.</p>
+
+<h2>Signs that labor is close</h2>
+<p>Merck says a drop in rectal temperature usually comes 8 to 24 hours before delivery. Its whelping chapter gives the usual range of that drop as 36.7 to 37.8 C (98.1 to 100 F), with a mean of 37.1 C (98.8 F), linked to the fall in progesterone. The AKC describes nesting, restlessness, pacing, panting and a drop in appetite around day 61 or 62.</p>
+<p>Labor has three stages in Merck's owner guide. Stage I lasts 12 to 24 hours: contractions start, the cervix opens, and the dog may nest, hide, refuse food, vomit, pant or tremble, with a clear watery discharge. Stage II is the delivery of the puppies, usually less than 1 to 2 hours apart, though that varies. Stage III is delivery of the placenta. Dogs typically alternate between stages II and III until the litter is finished. A placenta should follow each puppy, but not always at the same moment.</p>
+
+<h2>When to call the vet during labor</h2>
+<p>Merck calls labor abnormal (dystocia) when contractions are too weak or too far apart to deliver the puppies. Its owner guide lists prolonged labor as more than 24 hours of stage I, more than 12 to 24 hours of stage II, or more than 1 to 4 hours between puppies. Other warning signs are puppies born dead or very weak, or a mother in obvious distress. The AKC advises calling if labor lasts more than 24 hours or if more than 2 hours pass between puppies, and notes that difficult birth is more common in some flat-faced and small breeds, including the Chihuahua, Pug, Boston Terrier and French Bulldog.</p>
+<p>Do not give calcium or oxytocin unless a vet tells you to. Merck says those drugs are used to strengthen contractions, and that a cesarean is the next step if they fail. Have the clinic's number ready before the due window, especially if the breeding date is the only date you have.</p>
+
+<h2>After the puppies arrive</h2>
+<p>Merck says the mother should whelp in a familiar place without strangers. Afterward, watch her temperature, the vaginal discharge and her milk. A dark red to black discharge is normal and heavy for the first few days. Puppies should be weighed once they are dry and then twice a day for the first week; any weight loss after the first 24 hours needs prompt attention. Low blood calcium after birth is most common in dogs under 20 kg (45 lb), especially with a large litter. Fever, continued straining, a foul discharge or a hot, painful mammary gland needs a vet.</p>
+<p>This page is for owners waiting on a planned litter and for anyone whose dog may have been mated by accident. Merck notes that about 60 percent of misbred dogs do not become pregnant, so a vet should confirm pregnancy before any decision about ending it. Spaying is the reliable way to prevent pregnancy.</p>
+""",
+         faq=[("How long are dogs pregnant in weeks?", "About nine weeks. Merck puts pregnancy at about 62 to 64 days from ovulation."),
+              ("Can I count 63 days from the mating?", "Only as a rough guide. Merck says delivery can fall 58 to 72 days after a breeding at an unknown stage of the cycle, because sperm can outlive the wait for the eggs to mature."),
+              ("When can a vet confirm pregnancy?", "Ultrasound can reliably show pregnancy by day 25 to 35, and a relaxin blood test by day 30 to 35, according to Merck."),
+              ("What temperature drop means labor is near?", "Merck says most dogs drop to about 36.7 to 37.8 C (98.1 to 100 F) 8 to 24 hours before whelping."),
+              ("When is slow labor an emergency?", "Call the vet if stage I passes 24 hours, if hard straining produces no puppy, or if the gaps between puppies stretch beyond the ranges Merck and the AKC give.")],
+         sources=src("merck_gest", "merck_repro", "merck_whelp", "akc_repro"),
+         related=[("health.html", "Dog health basics"), ("care.html", "Everyday care"), ("blog/puppy-socialization-window.html", "Puppy socialization window"), ("blog/dog-vaccine-schedule.html", "Dog vaccine schedule"), ("faq.html", "Dog FAQ")],
+         published="2026-12-29")
+
+    # evergreen 29 Dec 2026: why do dogs eat poop
+    post(page, "why-do-dogs-eat-poop",
+         "Why Do Dogs Eat Poop? Causes and What Helps | SnoutsWise",
+         "About one in four dogs has eaten poop. Why it happens, when a vet should check for illness, and the cleanup and training steps kennel clubs and vets recommend.",
+         "Why do dogs eat poop?",
+         "Dogs eat poop, a habit called coprophagia, more often than most owners expect. The American Kennel Club, citing surveys led by Dr. Benjamin Hart of about 3,000 owners, says 24 percent of dogs had been seen eating poop at least once and 16 percent were caught at it five or more times. Puppies often grow out of it. An adult dog that starts suddenly should see a vet, because parasites, poor digestion and diseases that increase appetite can play a part. Punishment does not fix it.",
+         """
+<h2>How common it is</h2>
+<p>The AKC describes Hart's study as two surveys of about 3,000 dog owners, presented at an American Veterinary Society of Animal Behavior conference. One in four dogs had eaten poop at least once. One in six were classed as serious, meaning they had been caught five times. The same summary says the habit was more common in homes with several dogs, that females were more likely to do it than intact males, and that 85 percent of poop eaters went for another dog's stool rather than their own. Fresh stool, one or two days old, was the usual target.</p>
+<p>Hart's own conclusion, quoted by the AKC, is that eating fresh stools may be an inherited tendency from wild ancestors, keeping a den clear of parasite eggs that have not yet become infective. That is a hypothesis about origins, not a reason to ignore a new habit in a pet dog.</p>
+
+<h2>Mothers, puppies and other animals</h2>
+<p>The AKC says mother dogs eat their puppies' poop for about the first three weeks after birth, as part of keeping the nest clean. Puppies also eat their own stool, other dogs' stool, and the droppings of cats, horses and geese. The AKC says a puppy eating its own stool is not usually dangerous, but stool from other animals can carry parasites, viruses or toxins. In most cases the habit fades before about nine months. PDSA likewise says mother dogs eating puppy poop is normal and should not be discouraged, and that puppies often stop with age.</p>
+<p>VCA describes stool eating in other species as scavenging. Cat feces can be appealing in odor, texture and taste, and dogs that eat the droppings of plant eaters may be after the digested vegetation. A covered litter box, or a box behind a gate the dog cannot pass, does more than shouting.</p>
+
+<h2>When it can be medical</h2>
+<p>VCA says most cases look purely behavioral, but medical causes have to be ruled out first. For puppies that includes parasites, a poorly digestible diet and underfeeding. In adult dogs VCA lists malabsorption and dietary deficiency, plus conditions that increase appetite such as diabetes, Cushing's disease and thyroid disease, and treatment with drugs such as steroids. Extreme calorie restriction can contribute. If a dog seeks out one other dog's stool, VCA says that other dog should be checked for poor digestion.</p>
+<p>The AKC advises a vet visit if an adult dog starts eating poop, to rule out parasites, steroids, malabsorption, diabetes, Cushing's disease, thyroid disease and diets short of nutrients or calories. PDSA says a sudden start, especially with weight loss, diarrhea, vomiting or a change in coat, is a reason to contact the vet. See <a href="{R}health.html">health basics</a> for other warning signs.</p>
+
+<h2>Stress, confinement and punishment</h2>
+<p>The AKC says dogs kept alone in kennels or basements are more likely to eat poop than dogs living close to their people, and that the habit is not unusual in dogs rescued from crowded shelters. It also describes a house-training cycle: harsh punishment leads some dogs to eat the mess to hide it, which brings more punishment. VCA calls rubbing a dog's nose in its stool an outmoded, inhumane and useless technique that may encourage the habit. PDSA says punishing an already anxious dog can make matters worse. Attention can also keep the habit going: a shocked reaction is still a reaction.</p>
+
+<h2>What actually helps</h2>
+<p>VCA says the reliable approach is to prevent access, clean the yard thoroughly and supervise the dog outdoors. Its routine is to go out with the dog, wait for it to go, call it over and reward a sit, then pick up before leaving the dog alone. Teaching the dog to come to you for a treat right after it poops is the same idea the AKC recommends, alongside "leave it" and "come." The AKC also says to keep food and water bowls away from the toilet area, because dogs fed near their poop may link the two smells.</p>
+<p>Taste deterrents are a weaker tool. VCA says unpleasant tastes rarely work unless the product is truly noxious, and that many dogs get used to the taste or learn to skip treated stools. Do not add garlic, onion or other toxic foods to a deterrent; those belong on the <a href="{R}can-dogs-eat.html">foods to avoid</a> list. Diet changes, enzyme supplements or a more digestible food are decisions for a vet, especially if the stool looks poorly digested.</p>
+<p>Use <a href="{R}training.html">reward based training</a>. This site does not recommend leash jerks, spray collars or other aversive tools for this habit; the useful parts of the veterinary advice are supervision, cleanup and rewarding the dog for coming away.</p>
+""",
+         faq=[("Is it normal for a puppy to eat poop?", "It is common. The AKC says it usually fades before about nine months, and VCA says it usually clears by adulthood with supervision and good nutrition."),
+              ("Should I punish my dog for eating poop?", "No. VCA calls nose-rubbing inhumane and says it may encourage the habit. PDSA says punishment can increase stress."),
+              ("Can eating poop mean my dog is ill?", "Sometimes. VCA says medical causes such as parasites, poor absorption and diseases that increase appetite should be ruled out first, especially if an adult dog starts suddenly."),
+              ("What is the best way to stop it?", "Pick up promptly, supervise outdoor time, and reward the dog for coming to you after it goes. Ask a vet before using supplements or changing the diet."),
+              ("Is cat poop a problem?", "Dogs often find it appealing. Keep the litter box out of reach, because other animals' stool can carry parasites.")],
+         sources=src("akc_poop", "vca_poop", "pdsa_poop"),
+         related=[("behavior.html", "Dog behavior"), ("training.html", "Reward based training"), ("health.html", "Dog health basics"), ("blog/why-do-dogs-eat-grass.html", "Why do dogs eat grass?"), ("blog/why-do-dogs-sniff-each-others-butts.html", "Why do dogs sniff each other's butts?")],
+         published="2026-12-29")
+
     # blog index
     items = "".join('<article class="card blogcard">%s<h2><a href="{R}blog/%s.html">%s</a></h2><p>%s</p><p class="meta">Published %s</p></article>' % (thumb(s, "{R}"), s, h, d, nice(pd)) for s, h, d, pd in sorted(POSTS, key=lambda x: x[3], reverse=True))
     page("blog/index.html", "Dog Facts Explained by Research | SnoutsWise Blog",
          "Dog facts explained by research: why dogs tilt their heads, eat grass, yawn and dream, and whether they like baby talk or see color, answered with sources.",
          items, h1="SnoutsWise blog", kind="webpage",
          lead="Each article answers one dog question directly at the top, then explains the detail and the sources behind it.",
-         crumbs=[("index.html", "Home"), ("blog/index.html", "Blog")], nav="blog/", updated="2026-11-09")
+         crumbs=[("index.html", "Home"), ("blog/index.html", "Blog")], nav="blog/", updated="2026-12-29")
