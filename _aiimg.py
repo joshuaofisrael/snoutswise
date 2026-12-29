@@ -50,6 +50,8 @@ AI = {
     "blog/why-do-dogs-sniff-each-others-butts.html": ("ai-dogs-greeting-sniff", "Two relaxed dogs greeting nose to tail on a grassy park path"),
     # registration only (mid-body trail image for the sniffing post)
     "blog/why-do-dogs-sniff-each-others-butts.html#trail": ("ai-dogs-trail-sniff", "Two friendly dogs calmly sniffing near each other on a shaded trail"),
+    "blog/how-long-are-dogs-pregnant.html": ("ai-puppy-socialization", "A litter of young puppies exploring a colorful ball toy together in a bright puppy playpen"),
+    "blog/why-do-dogs-eat-poop.html": ("ai-dogs-trail-sniff", "Two friendly dogs calmly sniffing near each other on a shaded trail"),
 }
 
 def has(path):

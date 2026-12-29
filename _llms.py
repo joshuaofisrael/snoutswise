@@ -44,6 +44,8 @@ The content is general education, not veterinary advice; readers are told to con
 - [Fetch Spotter]({u}games/fetch-spotter/): fetch timing game teaching which ball colors dogs see best (AKC)
 
 ## Blog
+- [How long are dogs pregnant? About 63 days from ovulation]({u}blog/how-long-are-dogs-pregnant.html): Merck gestation windows, why a mating date is a rough due date, pregnancy checks and when labor needs a vet
+- [Why do dogs eat poop? Causes and what helps]({u}blog/why-do-dogs-eat-poop.html): coprophagia survey figures, medical checks, and cleanup plus reward based training (AKC, VCA, PDSA)
 - [Why do dogs circle before lying down? What studies show]({u}blog/why-do-dogs-circle-before-lying-down.html)
 - [Do dogs prefer praise or food? Most work harder for treats]({u}blog/do-dogs-prefer-praise-or-food.html)
 - [Do dogs know when you are sad? They respond to crying]({u}blog/do-dogs-know-when-you-are-sad.html)
