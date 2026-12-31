@@ -1,0 +1,310 @@
+[
+  {
+    "slug": "french-bulldog",
+    "akc_slug": "french-bulldog",
+    "name": "French Bulldog",
+    "akc_url": "https://www.akc.org/dog-breeds/french-bulldog/",
+    "height": "11-13 inches",
+    "weight": "under 28 pounds",
+    "life_expectancy": "10-12 years",
+    "popularity": "Ranks 1 of 210",
+    "rank": [
+      1,
+      210
+    ],
+    "retrieved": "2026-12-31"
+  },
+  {
+    "slug": "labrador-retriever",
+    "akc_slug": "labrador-retriever",
+    "name": "Labrador Retriever",
+    "akc_url": "https://www.akc.org/dog-breeds/labrador-retriever/",
+    "height": "22.5-24.5 inches (male), 21.5-23.5 inches (female)",
+    "weight": "65-80 pounds (male), 55-70 pounds (female)",
+    "life_expectancy": "11-13 years",
+    "popularity": "Ranks 2 of 210",
+    "rank": [
+      2,
+      210
+    ],
+    "retrieved": "2026-12-31",
+    "group": "Sporting Group"
+  },
+  {
+    "slug": "golden-retriever",
+    "akc_slug": "golden-retriever",
+    "name": "Golden Retriever",
+    "akc_url": "https://www.akc.org/dog-breeds/golden-retriever/",
+    "height": "23-24 inches (male), 21.5-22.5 inches (female)",
+    "weight": "65-75 pounds (male), 55-65 pounds (female)",
+    "life_expectancy": "10-12 years",
+    "popularity": "Ranks 3 of 210",
+    "rank": [
+      3,
+      210
+    ],
+    "retrieved": "2026-12-31"
+  },
+  {
+    "slug": "german-shepherd-dog",
+    "akc_slug": "german-shepherd-dog",
+    "name": "German Shepherd Dog",
+    "akc_url": "https://www.akc.org/dog-breeds/german-shepherd-dog/",
+    "height": "24-26 inches (male), 22-24 inches (female)",
+    "weight": "65-90 pounds (male), 50-70 pounds (female)",
+    "life_expectancy": "12-14 years",
+    "popularity": "Ranks 4 of 210",
+    "rank": [
+      4,
+      210
+    ],
+    "retrieved": "2026-12-31",
+    "group": "Herding Group"
+  },
+  {
+    "slug": "dachshund",
+    "akc_slug": "dachshund",
+    "name": "Dachshund",
+    "akc_url": "https://www.akc.org/dog-breeds/dachshund/",
+    "height": "8-9 inches (standard), 5-6 inches (miniature)",
+    "weight": "16-32 pounds (standard), 11 pounds & under (miniature)",
+    "life_expectancy": "12-16 years",
+    "popularity": "Ranks 6 of 210",
+    "rank": [
+      6,
+      210
+    ],
+    "retrieved": "2026-12-31",
+    "group": "Hound Group"
+  },
+  {
+    "slug": "beagle",
+    "akc_slug": "beagle",
+    "name": "Beagle",
+    "akc_url": "https://www.akc.org/dog-breeds/beagle/",
+    "height": "13 inches & under, 13-15 inches",
+    "weight": "under 20 pounds (13 inches & under), 20-30 pounds (13-15 inches)",
+    "life_expectancy": "10-15 years",
+    "popularity": "Ranks 7 of 210",
+    "rank": [
+      7,
+      210
+    ],
+    "retrieved": "2026-12-31"
+  },
+  {
+    "slug": "poodle",
+    "akc_slug": "poodle-standard",
+    "name": "Poodle",
+    "akc_url": "https://www.akc.org/dog-breeds/poodle-standard/",
+    "height": "10-15 inches (miniature), over 15 inches (standard)",
+    "weight": "10-15 pounds (miniature), 60-70 pounds (male standard), 40-50 pounds (female standard)",
+    "life_expectancy": "10-18 years",
+    "popularity": "Ranks 7 of 210",
+    "rank": [
+      7,
+      210
+    ],
+    "retrieved": "2026-12-31"
+  },
+  {
+    "slug": "rottweiler",
+    "akc_slug": "rottweiler",
+    "name": "Rottweiler",
+    "akc_url": "https://www.akc.org/dog-breeds/rottweiler/",
+    "height": "24-27 inches (male), 22-25 inches (female)",
+    "weight": "95-135 pounds (male), 80-100 pounds (female)",
+    "life_expectancy": "9-10 years",
+    "popularity": "Ranks 8 of 210",
+    "rank": [
+      8,
+      210
+    ],
+    "retrieved": "2026-12-31",
+    "group": "Working Group"
+  },
+  {
+    "slug": "bulldog",
+    "akc_slug": "bulldog",
+    "name": "Bulldog",
+    "akc_url": "https://www.akc.org/dog-breeds/bulldog/",
+    "height": "14-15 inches",
+    "weight": "50 pounds (male), 40 pounds (female)",
+    "life_expectancy": "8-10 years",
+    "popularity": "Ranks 9 of 210",
+    "rank": [
+      9,
+      210
+    ],
+    "retrieved": "2026-12-31"
+  },
+  {
+    "slug": "yorkshire-terrier",
+    "akc_slug": "yorkshire-terrier",
+    "name": "Yorkshire Terrier",
+    "akc_url": "https://www.akc.org/dog-breeds/yorkshire-terrier/",
+    "height": "7-8 inches",
+    "weight": "7 pounds",
+    "life_expectancy": "11-15 years",
+    "popularity": "Ranks 11 of 210",
+    "rank": [
+      11,
+      210
+    ],
+    "retrieved": "2026-12-31"
+  },
+  {
+    "slug": "australian-shepherd",
+    "akc_slug": "australian-shepherd",
+    "name": "Australian Shepherd",
+    "akc_url": "https://www.akc.org/dog-breeds/australian-shepherd/",
+    "height": "20-23 inches (male), 18-21 inches (female)",
+    "weight": "50-65 pounds (male), 40-55 pounds (female)",
+    "life_expectancy": "12-15 years",
+    "popularity": "Ranks 12 of 210",
+    "rank": [
+      12,
+      210
+    ],
+    "retrieved": "2026-12-31"
+  },
+  {
+    "slug": "cavalier-king-charles-spaniel",
+    "akc_slug": "cavalier-king-charles-spaniel",
+    "name": "Cavalier King Charles Spaniel",
+    "akc_url": "https://www.akc.org/dog-breeds/cavalier-king-charles-spaniel/",
+    "height": "12-13 inches",
+    "weight": "13-18 pounds",
+    "life_expectancy": "12-15 years",
+    "popularity": "Ranks 13 of 210",
+    "rank": [
+      13,
+      210
+    ],
+    "retrieved": "2026-12-31"
+  },
+  {
+    "slug": "pembroke-welsh-corgi",
+    "akc_slug": "pembroke-welsh-corgi",
+    "name": "Pembroke Welsh Corgi",
+    "akc_url": "https://www.akc.org/dog-breeds/pembroke-welsh-corgi/",
+    "height": "10-12 inches",
+    "weight": "up to 30 pounds (male), up to 28 pounds (female)",
+    "life_expectancy": "12-13 years",
+    "popularity": "Ranks 15 of 210",
+    "rank": [
+      15,
+      210
+    ],
+    "retrieved": "2026-12-31"
+  },
+  {
+    "slug": "boxer",
+    "akc_slug": "boxer",
+    "name": "Boxer",
+    "akc_url": "https://www.akc.org/dog-breeds/boxer/",
+    "height": "23-25 inches (male), 21.5-23.5 inches (female)",
+    "weight": "65-80 pounds (male), females are about 15 pounds less than male",
+    "life_expectancy": "10-12 years",
+    "popularity": "Ranks 17 of 210",
+    "rank": [
+      17,
+      210
+    ],
+    "retrieved": "2026-12-31",
+    "group": "Working Group"
+  },
+  {
+    "slug": "shih-tzu",
+    "akc_slug": "shih-tzu",
+    "name": "Shih Tzu",
+    "akc_url": "https://www.akc.org/dog-breeds/shih-tzu/",
+    "height": "9-10.5 inches",
+    "weight": "9-16 pounds",
+    "life_expectancy": "10-18 years",
+    "popularity": "Ranks 20 of 210",
+    "rank": [
+      20,
+      210
+    ],
+    "retrieved": "2026-12-31",
+    "group": "Toy Group"
+  },
+  {
+    "slug": "great-dane",
+    "akc_slug": "great-dane",
+    "name": "Great Dane",
+    "akc_url": "https://www.akc.org/dog-breeds/great-dane/",
+    "height": "30-32 inches (male), 28-30 inches (female)",
+    "weight": "140-175 pounds (male), 110-140 pounds (female)",
+    "life_expectancy": "7-10 years",
+    "popularity": "Ranks 21 of 210",
+    "rank": [
+      21,
+      210
+    ],
+    "retrieved": "2026-12-31",
+    "group": "Working Group"
+  },
+  {
+    "slug": "boston-terrier",
+    "akc_slug": "boston-terrier",
+    "name": "Boston Terrier",
+    "akc_url": "https://www.akc.org/dog-breeds/boston-terrier/",
+    "height": "10-12 inches",
+    "weight": "12-25 pounds",
+    "life_expectancy": "11-13 years",
+    "popularity": "Ranks 23 of 210",
+    "rank": [
+      23,
+      210
+    ],
+    "retrieved": "2026-12-31"
+  },
+  {
+    "slug": "siberian-husky",
+    "akc_slug": "siberian-husky",
+    "name": "Siberian Husky",
+    "akc_url": "https://www.akc.org/dog-breeds/siberian-husky/",
+    "height": "21-23.5 inches (male), 20-22 inches (female)",
+    "weight": "45-60 pounds (male), 35-50 pounds (female)",
+    "life_expectancy": "12-14 years",
+    "popularity": "Ranks 26 of 210",
+    "rank": [
+      26,
+      210
+    ],
+    "retrieved": "2026-12-31"
+  },
+  {
+    "slug": "chihuahua",
+    "akc_slug": "chihuahua",
+    "name": "Chihuahua",
+    "akc_url": "https://www.akc.org/dog-breeds/chihuahua/",
+    "height": "5-8 inches",
+    "weight": "not exceeding 6 pounds",
+    "life_expectancy": "14-16 years",
+    "popularity": "Ranks 27 of 210",
+    "rank": [
+      27,
+      210
+    ],
+    "retrieved": "2026-12-31",
+    "group": "Toy Group"
+  },
+  {
+    "slug": "border-collie",
+    "akc_slug": "border-collie",
+    "name": "Border Collie",
+    "akc_url": "https://www.akc.org/dog-breeds/border-collie/",
+    "height": "19-22 inches (male), 18-21 inches (female)",
+    "weight": "30-55 pounds",
+    "life_expectancy": "12-15 years",
+    "popularity": "Ranks 30 of 210",
+    "rank": [
+      30,
+      210
+    ],
+    "retrieved": "2026-12-31"
+  }
+]

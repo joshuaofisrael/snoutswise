@@ -17,9 +17,17 @@ def text(u, name, legal):
 def _text(u, name, legal):
     return f"""# {name}
 
-> {name} is a free, independent, sourced guide for dog owners. It explains dog breed groups (AKC and Royal Kennel Club), everyday care, health basics such as normal vital signs and vaccine schedules, reward based training and dog behavior, and offers a searchable table of foods dogs can and cannot eat, a science based dog age calculator and a chocolate dose estimator. Every page lists its veterinary, welfare or kennel club sources. Ownership and legal details are on the terms and privacy pages.
+> {name} is a free, independent, sourced dog lookup site. It answers narrow questions with one structured page per entity: breed fact tables from AKC Attributes, can-dogs-eat food pages cited to the ASPCA and veterinary sources, and dog-years-by-age pages from Wang et al. 2020, plus care, health, training and behavior guides. Every page lists its sources. Ownership and legal details are on the terms and privacy pages.
 
 The content is general education, not veterinary advice; readers are told to contact a vet for individual dogs and emergencies.
+
+## Lookups
+- [Breed fact lookups]({u}breeds/): one page per breed with a consistent AKC Attribute table (height, weight, life expectancy, popularity)
+- [Can dogs eat this? hub]({u}can-dogs-eat.html): searchable verdicts for about 70 foods; each food also has its own /can-dogs-eat/ page with ASPCA or veterinary sources and a vet disclaimer
+- [Dog years by age]({u}dog-years/): one page per age 1 to 16 using human age = 16 ln(dog age) + 31 (Wang et al., 2020)
+- [Dog age calculator]({u}dog-age-calculator.html): interactive converter with months, same formula
+- [How much to feed a dog]({u}how-much-to-feed-a-dog.html): RER calorie calculator and charts
+- [Chocolate dose estimator]({u}blog/dog-ate-chocolate.html): methylxanthine dose by chocolate type and dog weight (Merck)
 
 ## Guides
 - [Dog breeds and breed groups]({u}breeds.html): the seven AKC groups and seven Royal Kennel Club groups compared, and a checklist for choosing a breed
@@ -29,13 +37,6 @@ The content is general education, not veterinary advice; readers are told to con
 - [Dog behavior]({u}behavior.html): stress signals, puppy socialization, the dominance myth and a general approach to problem behavior
 - [Dog FAQ]({u}faq.html): short sourced answers to common dog questions
 - [Dog glossary]({u}glossary.html): plain English definitions of dog care, health and training terms
-
-## Tools
-- [Can dogs eat this? food table]({u}can-dogs-eat.html): searchable verdicts (toxic, caution, safe in moderation) with reasons, sources and what to do if eaten for about 70 foods
-  - Categories: [Sweets and snacks]({u}can-dogs-eat.html#sweets-and-snacks), [Drinks]({u}can-dogs-eat.html#drinks), [Fruit]({u}can-dogs-eat.html#fruit), [Vegetables]({u}can-dogs-eat.html#vegetables), [Nuts and seeds]({u}can-dogs-eat.html#nuts-and-seeds), [Meat, fish and eggs]({u}can-dogs-eat.html#meat-fish-and-eggs), [Dairy]({u}can-dogs-eat.html#dairy), [Grains and baking]({u}can-dogs-eat.html#grains-and-baking)
-- [Dog age calculator]({u}dog-age-calculator.html): dog years to human years using human age = 16 ln(dog age) + 31 (Wang et al., Cell Systems 2020), with a table and limitations
-- [How much to feed a dog: calorie calculator]({u}how-much-to-feed-a-dog.html): daily calories by weight using RER = 70 x kg^0.75 and AAHA 2021 life stage factors, with charts in lb and kg, cups or grams from the label, a 10 percent treat budget and an NRC cross check
-- [Chocolate dose estimator]({u}blog/dog-ate-chocolate.html): methylxanthine dose by chocolate type and dog weight, using Merck Veterinary Manual figures
 
 ## Games
 - [Dog games hub]({u}games/): three free original games, no sign up
@@ -58,10 +59,7 @@ The content is general education, not veterinary advice; readers are told to con
 - [Why do dogs' eyes glow in the dark? The tapetum explained]({u}blog/why-do-dogs-eyes-glow-in-the-dark.html): the tapetum lucidum reflects light behind the retina, causing eyeshine; colors vary; dogs without a tapetum show red eye; see a vet if the glow changes. (VCA, ACVO, South Texas Veterinary Ophthalmology, UW Madison)
 - [Why do dogs get the zoomies? FRAPs explained]({u}blog/why-do-dogs-get-the-zoomies.html): normal bursts of running that release pent up energy or stress; common triggers and safe footing (Cornell CVM, PetMD)
 - [How do dogs drink water? A fast tongue pulls up a column of water]({u}blog/how-do-dogs-drink-water.html)
-- [News: senior dogs with dementia show early Alzheimer's-like brain changes]({u}blog/dog-dementia-brain-study.html)
 - [Do dogs understand pointing? Yes, and puppies can do it from about 8 weeks]({u}blog/do-dogs-understand-pointing.html)
-- [News: big dogs show faster DNA aging, a Science study finds]({u}blog/big-dogs-age-faster-dna-study.html)
-- [News: dogs match bouba to round shapes and kiki to spiky ones]({u}blog/dogs-bouba-kiki-effect-study.html)
 - [Can dogs smell fear? The evidence says they can pick up on it]({u}blog/can-dogs-smell-fear.html)
 - [Why do dogs yawn? Sometimes stress, sometimes they catch yours]({u}blog/why-do-dogs-yawn.html)
 - [Do dogs feel jealousy? They show jealousy-like behaviour in experiments]({u}blog/do-dogs-feel-jealousy.html)
