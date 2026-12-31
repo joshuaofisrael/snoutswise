@@ -54,9 +54,13 @@ EDITORIAL = {"@type": "Organization", "name": SITE_NAME + " Editorial Team", "ur
              "parentOrganization": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL}}
 
 VET_PAGES = {"blog/dog-ate-chocolate.html", "blog/dog-vaccine-schedule.html", "blog/is-my-dog-overweight.html",
-             "blog/why-do-dogs-eat-grass.html", "blog/dog-dementia-brain-study.html", "blog/puppy-socialization-window.html",
+             "blog/why-do-dogs-eat-grass.html", "blog/puppy-socialization-window.html",
              "blog/why-do-dogs-circle-before-lying-down.html",
              "health.html", "care.html", "can-dogs-eat.html", "how-much-to-feed-a-dog.html"}
+
+
+def needs_vet_block(path):
+    return path in VET_PAGES or path.startswith("can-dogs-eat/")
 # Numbers checked on the official sites 24 Oct 2026 (aspca.org/pet-care/animal-poison-control, petpoisonhelpline.com)
 VET_BLOCK = ('<aside class="card vetcall" id="vet-help"><h2>When to get veterinary help</h2>'
              '<p><b>Call your vet or an emergency vet right away</b> if your dog may have eaten something toxic, has trouble breathing, collapses, has a seizure, is bleeding heavily, has a swollen or hard belly, keeps vomiting, or seems in severe pain. Call your vet for any change that worries you.</p>'
@@ -277,7 +281,7 @@ def render(p):
     if text_related:
         out.append('<aside class="card related"><h2>%s</h2><ul>' % ("More on this site" if len(reads) >= 3 else "Keep exploring") + "".join(
             '<li><a href="{R}%s">%s</a></li>' % (u, esc(n)) for u, n in text_related) + "</ul></aside>")
-    if p["path"] in VET_PAGES:
+    if needs_vet_block(p["path"]):
         out.append(VET_BLOCK)
     if p["sources"]:
         out.append('<section class="sources"><h2>Sources</h2><ol>' + "".join(
@@ -360,6 +364,10 @@ cat /tmp/indexnow.out; echo
 if __name__ == "__main__":
     import _content
     _content.register(page)
+    import _lookups
+    _lookups.register(page, PAGES, _content.POSTS)
+    # Rebuild blog index after thin posts were removed from POSTS
+    _content.rebuild_blog_index(page, PAGES)
     import _games
     _games.register(page, ORG, SITE_URL, _content.FOODS, _content.S)
     if not os.environ.get("SW_NO_EDU"):

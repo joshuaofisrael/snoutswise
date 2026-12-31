@@ -1,0 +1,7 @@
+# SnoutsWise thin-post redirects (Cloudflare Pages). Listed in REDIRECTS.md.
+/blog/big-dogs-age-faster-dna-study.html /dog-age-calculator.html 301
+/blog/big-dogs-age-faster-dna-study /dog-age-calculator.html 301
+/blog/dogs-bouba-kiki-effect-study.html /behavior.html 301
+/blog/dogs-bouba-kiki-effect-study /behavior.html 301
+/blog/dog-dementia-brain-study.html /health.html 301
+/blog/dog-dementia-brain-study /health.html 301

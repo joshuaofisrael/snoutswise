@@ -215,6 +215,15 @@ Built as a sibling of SnakeWise (same plain static HTML approach, relative links
 - Refreshed /blog/alpha-dog-myth.html and /blog/puppy-socialization-window.html. Sources re-opened 20 November 2026: USGS abstract of Mech 1999 (DOI 10.1139/z99-099), AVSAB 2021 humane training PDF, AVSAB 2008 dominance PDF, AVSAB 2008 puppy socialization PDF, and the AVSAB position statements page (board note labelled 2025). Last reviewed and sitemap lastmod move only on those two posts plus the new editorial page.
 - AdSense head tag, ads.txt, GA4 consent.js and the Cloudflare beacon were left in place.
 
+## 2026-12-31 — Lookup rebrand (PR, not deployed from this agent)
+- Pivot from blog-first to evergreen lookups (same pattern as top Which* sites: narrow questions, one structured page per entity).
+- Breed lookups at `/breeds/` (20 breeds): consistent table from AKC PageMap `<Attribute>` fields that contain values (height, weight, life expectancy, popularity). Empty Attribute fields (including group) are not invented; group shown only when our breeds hub already names the breed as an AKC group example.
+- Food lookups at `/can-dogs-eat/<food>.html` for each of the 70 hub foods, citing ASPCA / AKC / Merck / Cornell as on the hub, with a veterinary disclaimer.
+- Dog-years pages at `/dog-years/1.html`…`/16.html` plus index, using Wang et al. 2020 only; calculator URL kept.
+- Ranking URLs kept (breeds hub, can-dogs-eat hub, age calculator, evergreen why/do posts with GSC traction).
+- Thin news posts 301 via Cloudflare Pages `_redirects` (listed in REDIRECTS.md): big-dogs-age-faster-dna-study → dog-age-calculator; dogs-bouba-kiki-effect-study → behavior; dog-dementia-brain-study → health. Stubs are noindex + meta refresh.
+- Analytics, AdSense/ads.txt and consent.js left alone.
+
 ## 2026-11-18 — Image policy page (global rule, JI Ventures priority move)
 - Published /image-policy/ (new): explains the two kinds of pictures on the site, AI generated images made with an AI image tool (no real people, places or events, captioned as such) and licensed real photographs from Wikimedia Commons credited on /credits/ (CC BY, CC BY-SA or public domain only, licence checked on the file's own Wikimedia Commons page). No new images generated or added; wording adapted for SnoutsWise from an existing JI Ventures site's image-policy page.
 - Footer on every page (all 65 built HTML files) now links Image policy next to Photo credits. Every photo and AI image caption site-wide now links to /image-policy/ (licensed photos keep the existing "All photo credits" link to /credits/ as well; /credits/ page unchanged and still live, now cross-links back to /image-policy/). Removed the inconsistent per-page caption link text (`SOURCE_LABEL`/`SOURCE_LINK_TEXT` in _aiimg.py, including one hyphenated "AI-generated" label) in favour of one consistent "Image policy" link.

@@ -45,6 +45,7 @@ figure.photo figcaption{font-size:.82rem;color:var(--muted);padding:.4rem .5rem 
 .hero figure.photo{float:right;width:340px;margin:.2rem 0 .8rem 1.2rem;box-shadow:var(--glow-b)}
 .tablewrap{overflow-x:auto;background:var(--card);border-radius:20px;box-shadow:var(--glow-b)}
 table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;padding:.55rem .65rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--head);background:#EEF2FF}
+table.lookup th[scope=row]{width:38%;white-space:nowrap}
 thead th{background:#E3E9FF}tr.cat th{background:#FFF7B8;color:var(--ink)}
 /* verdict badges: shape + icon + word + colour, AA */
 .no,.caution,.yes{font-weight:700}td.no{color:#B3001E}td.caution{color:#6B4A00}td.yes{color:#0A7A3A}

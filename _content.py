@@ -138,17 +138,33 @@ def register(page):
     home(page); breeds(page); care(page); health(page); training(page); behavior(page)
     can_dogs_eat(page); age_calc(page); feed_calc(page); faq(page); glossary(page); trust(page); blog(page)
 
+
+def rebuild_blog_index(page, pages_list):
+    """Refresh blog/index.html after thin posts were dropped from POSTS."""
+    pages_list[:] = [p for p in pages_list if p["path"] != "blog/index.html"]
+    items = "".join(
+        '<article class="card blogcard">%s<h2><a href="{R}blog/%s.html">%s</a></h2><p>%s</p><p class="meta">Published %s</p></article>'
+        % (thumb(s, "{R}"), s, h, d, nice(pd))
+        for s, h, d, pd in sorted(POSTS, key=lambda x: x[3], reverse=True)
+    )
+    page("blog/index.html", "Dog Facts Explained by Research | SnoutsWise Blog",
+         "Dog facts explained by research: why dogs tilt their heads, eat grass, yawn and dream, and whether they like baby talk or see color, answered with sources.",
+         items, h1="SnoutsWise blog", kind="webpage",
+         lead="Each article answers one dog question directly at the top, then explains the detail and the sources behind it. Thin news posts redirect to evergreen lookups.",
+         crumbs=[("index.html", "Home"), ("blog/index.html", "Blog")], nav="blog/", updated="2026-12-31")
+
 # ------------------------------------------------------------------ HOME
 def home(page):
     body = """
-<section class="hero"><h1>SnoutsWise: plain answers about breeds, care, health, training and behavior</h1>
-<p class="lead">SnoutsWise is a free, independent guide for dog owners. It explains breed groups, everyday care, health basics such as vaccines and normal vital signs, reward based training and dog behavior, and every page lists the veterinary and kennel club sources it relies on. Start with the tools below if you have an urgent question.</p>
-<a class="btn" href="{R}can-dogs-eat.html">Can my dog eat this? Food lookup</a> <a class="btn alt" href="{R}how-much-to-feed-a-dog.html">How much to feed a dog</a> <a class="btn alt" href="{R}dog-age-calculator.html">Dog age calculator</a></section>
-<h2>Tools</h2>
+<section class="hero"><h1>SnoutsWise: dog lookups for breeds, foods and dog years</h1>
+<p class="lead">Narrow questions, one structured page per answer. Look up a breed table, whether dogs can eat a food (cited to the ASPCA and veterinary sources), or dog years by age. Every fact page lists its sources.</p>
+<a class="btn" href="{R}can-dogs-eat.html">Can my dog eat this?</a> <a class="btn alt" href="{R}breeds/">Breed fact lookups</a> <a class="btn alt" href="{R}dog-years/">Dog years by age</a></section>
+<h2>Lookups</h2>
 <div class="grid">
-<a class="tile" href="{R}can-dogs-eat.html"><h3>Can my dog eat this?</h3><p>Our signature lookup: about 70 foods rated Safe, Caution or Toxic, with the reason, the source and what to do if eaten.</p></a>
-<a class="tile" href="{R}how-much-to-feed-a-dog.html"><h3>How much to feed a dog</h3><p>Daily calorie calculator and chart by weight, using the RER formula and AAHA life stage factors, with cups or grams from your food label.</p></a>
-<a class="tile" href="{R}dog-age-calculator.html"><h3>Dog age in human years</h3><p>Calculator based on the 2020 epigenetic clock study, not the old "times seven" rule.</p></a>
+<a class="tile" href="{R}can-dogs-eat.html"><h3>Can my dog eat this?</h3><p>About 70 foods rated Safe, Caution or Toxic, each with its own page, ASPCA or veterinary sources, and a vet disclaimer.</p></a>
+<a class="tile" href="{R}breeds/"><h3>Breed fact lookups</h3><p>One page per breed with a consistent AKC Attribute table: height, weight, life expectancy and popularity.</p></a>
+<a class="tile" href="{R}dog-years/"><h3>Dog years by age</h3><p>One page per age (1 to 16) using the Wang et al. 2020 epigenetic clock, plus the calculator.</p></a>
+<a class="tile" href="{R}how-much-to-feed-a-dog.html"><h3>How much to feed a dog</h3><p>Daily calorie calculator and chart by weight, using the RER formula and AAHA life stage factors.</p></a>
 <a class="tile" href="{R}blog/dog-ate-chocolate.html"><h3>Dog ate chocolate?</h3><p>Estimate the dose from the type and amount, then call your vet.</p></a>
 <a class="tile" href="{R}games/"><h3>Dog games</h3><p>Three free, original games: sort safe and toxic snacks, read dog body language and play fetch.</p></a>""" + ("" if __import__("os").environ.get("SW_NO_EDU") else "<a class=\"tile\" href=\"{R}teachers/\"><h3>For teachers</h3><p>Free printable dog worksheets and fact sheets with answer keys, lesson ideas and classroom games.</p></a>") + """
 </div>
@@ -186,11 +202,8 @@ def home(page):
 <li><a href="{R}blog/do-dogs-recognize-themselves-in-mirror.html">Do dogs recognize themselves in a mirror? Not by sight, but maybe by smell</a></li>
 <li><a href="{R}blog/why-do-dogs-wag-their-tails.html">Why do dogs wag their tails? It signals arousal, not just happiness</a></li>
 <li><a href="{R}blog/how-do-dogs-drink-water.html">How do dogs drink water? A fast tongue pulls up a column of water</a></li>
-<li><a href="{R}blog/dog-dementia-brain-study.html">News: senior dogs with dementia show early Alzheimer's-like brain changes</a></li>
 <li><a href="{R}blog/do-dogs-understand-pointing.html">Do dogs understand pointing? Yes, and puppies can do it from about 8 weeks</a></li>
-<li><a href="{R}blog/dogs-bouba-kiki-effect-study.html">News: dogs match "bouba" to round shapes and "kiki" to spiky ones</a></li>
 <li><a href="{R}blog/can-dogs-smell-fear.html">Can dogs smell fear? The evidence says they can pick up on it</a></li>
-<li><a href="{R}blog/big-dogs-age-faster-dna-study.html">News: big dogs show faster DNA aging, a Science study finds</a></li>
 <li><a href="{R}blog/why-do-dogs-yawn.html">Why do dogs yawn? Sometimes stress, sometimes they catch yours</a></li>
 <li><a href="{R}blog/do-dogs-feel-jealousy.html">Do dogs feel jealousy? They show jealousy-like behaviour in experiments</a></li>
 <li><a href="{R}blog/do-dogs-dream.html">Do dogs dream? They have REM sleep, but dreams are still unproven</a></li>
@@ -207,14 +220,15 @@ def home(page):
 """
     body = re.sub(r'<li><a href="\{R\}blog/([a-z0-9-]+)\.html">',
                   lambda m: '<li><a href="{R}blog/%s.html">%s' % (m.group(1), thumb(m.group(1), "{R}", 96, 54)), body)
-    page("index.html", "SnoutsWise: Sourced Dog Care Tips for New Owners",
-         "Vet sourced dog care tips for new and experienced owners: feeding calculator, foods dogs can and can't eat, normal vital signs, dog age calculator and training.",
-         body, kind="home", updated="2026-10-27")
+    page("index.html", "SnoutsWise: Breed, Food and Dog Years Lookups",
+         "Look up dog breed facts, can dogs eat this food (ASPCA cited), and dog years by age. One structured page per question, with sources.",
+         body, kind="home", updated="2026-12-31")
 
 # ------------------------------------------------------------------ BREEDS
 def breeds(page):
     body = """
-<nav class="jump" aria-label="On this page"><b>Jump to:</b> <a href="#akc">AKC groups</a> &middot; <a href="#rkc">Royal Kennel Club groups</a> &middot; <a href="#compare">Side by side</a> &middot; <a href="#choosing">Choosing a breed</a> &middot; <a href="#mixed">Mixed breeds and rescue dogs</a></nav>
+<p class="note" style="font-style:normal"><b>New:</b> <a href="{R}breeds/">Breed fact lookups</a> give one page per breed with a consistent AKC Attribute table (height, weight, life expectancy, popularity).</p>
+<nav class="jump" aria-label="On this page"><b>Jump to:</b> <a href="#akc">AKC groups</a> &middot; <a href="#rkc">Royal Kennel Club groups</a> &middot; <a href="#compare">Side by side</a> &middot; <a href="#choosing">Choosing a breed</a> &middot; <a href="#mixed">Mixed breeds and rescue dogs</a> &middot; <a href="{R}breeds/">Breed lookups</a></nav>
 <section id="akc"><h2>The seven AKC breed groups</h2>
 <p>The American Kennel Club (AKC) shows its recognized breeds in seven groups, and each group is organized by the original work its breeds were developed to do. The best dog in each group goes on to compete for Best in Show.</p>
 <div class="tablewrap"><table><thead><tr><th>AKC group</th><th>Original purpose</th><th>Examples the AKC gives</th></tr></thead><tbody>
@@ -257,8 +271,8 @@ def breeds(page):
          body, h1="Dog breeds and breed groups explained",
          lead="Kennel clubs sort dog breeds into groups based on the work they were originally bred to do. The American Kennel Club uses seven groups (Sporting, Hound, Working, Terrier, Toy, Non-Sporting and Herding) and The Royal Kennel Club in the UK also uses seven (Gundog, Hound, Pastoral, Terrier, Toy, Utility and Working). A breed's original job is one of the best clues to how much exercise, training and company it will need.",
          sources=src("akc_groups", "rkc_groups", "rspca_heat"),
-         related=[("care.html", "Everyday dog care"), ("training.html", "Reward based training"), ("behavior.html", "Dog behavior"), ("faq.html", "Dog FAQ"), ("glossary.html", "Glossary")],
-         crumbs=[("index.html", "Home"), ("breeds.html", "Breeds")])
+         related=[("breeds/index.html", "Breed fact lookups"), ("care.html", "Everyday dog care"), ("training.html", "Reward based training"), ("behavior.html", "Dog behavior"), ("faq.html", "Dog FAQ"), ("glossary.html", "Glossary")],
+         crumbs=[("index.html", "Home"), ("breeds.html", "Breeds")], updated="2026-12-31")
 
 # ------------------------------------------------------------------ CARE
 def care(page):
@@ -544,7 +558,7 @@ def can_dogs_eat(page):
                 continue
             refs = "; ".join('<a href="%s" rel="noopener">%s, %s</a>' % (S[k][2], S[k][1], S[k][0]) for k in keys.split())
             call = '<p class="call"><b>Call your vet or ASPCA Animal Poison Control now: <a href="tel:+18884264435">(888) 426-4435</a></b>. Outside the US, call your vet or emergency vet.</p>' if v != "yes" else ""
-            rows.append('<tr id="%s" data-v="%s"><td><b>%s</b></td><td class="%s"><span class="%s">%s</span></td><td>%s<p>%s</p><p><b>If eaten:</b> %s</p><p class="note">Last reviewed 8 Oct 2026 &middot; Sources: %s</p></td></tr>' % (slug(food), v, food, v, v, SHORT[v], call, why, IF_EATEN_OVERRIDE.get(food, IF_EATEN[v]), refs))
+            rows.append('<tr id="%s" data-v="%s"><td><b><a href="{R}can-dogs-eat/%s.html">%s</a></b></td><td class="%s"><span class="%s">%s</span></td><td>%s<p>%s</p><p><b>If eaten:</b> %s</p><p class="note">Last reviewed 31 Dec 2026 &middot; Sources: %s &middot; <a href="{R}can-dogs-eat/%s.html">Full lookup page</a></p></td></tr>' % (slug(food), v, slug(food), food, v, v, SHORT[v], call, why, IF_EATEN_OVERRIDE.get(food, IF_EATEN[v]), refs, slug(food)))
     counts = {k: sum(1 for f in FOODS if f[2] == k) for k in LABEL}
     body = """
 <p class="note" style="font-style:normal"><b>Emergency?</b> If your dog has eaten something marked <span class="no">Toxic</span>, call your vet or emergency vet now, with the food, amount and your dog's weight to hand. In the US you can also call the ASPCA Animal Poison Control Center on (888) 426-4435.</p>
@@ -575,17 +589,21 @@ var h=location.hash.slice(1);if(h){var e=document.getElementById(h);if(e&&!e.cla
     page("can-dogs-eat.html", "Foods Dogs Can and Can't Eat: %d Foods Checked | SnoutsWise" % n,
          "Look up %d foods: which are toxic to dogs (grapes, chocolate, xylitol, onions), which need caution and which are safe, with sources and what to do if eaten." % n,
          body, h1="Can my dog eat this? %d foods rated Safe, Caution or Toxic" % n,
-         lead="The foods most dangerous to dogs are chocolate and cocoa, grapes and raisins, onions, garlic and other Alliums, xylitol (in sugar free products), macadamia nuts, alcohol, raw yeast dough and caffeine. Many plain fruits and vegetables, such as apples, blueberries, carrots and green beans, are fine as occasional treats. Search the table below for a verdict and the veterinary or kennel club source behind it.",
+         lead="The foods most dangerous to dogs are chocolate and cocoa, grapes and raisins, onions, garlic and other Alliums, xylitol (in sugar free products), macadamia nuts, alcohol, raw yeast dough and caffeine. Many plain fruits and vegetables, such as apples, blueberries, carrots and green beans, are fine as occasional treats. Search the table below, or open each food's own lookup page. Verdicts cite the ASPCA, AKC, Merck or Cornell.",
          faq=faq, sources=src("aspca_foods", "akc_food", "akc_fruit", "merck_choc", "merck_xyl", "merck_foodpet", "cornell_xyl"),
          related=[("blog/dog-ate-chocolate.html", "Dog ate chocolate? Dose estimator"), ("health.html#poisoning", "Poisoning: first steps"), ("care.html#feeding", "Feeding your dog"), ("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("blog/is-my-dog-overweight.html", "Is my dog overweight?"), ("faq.html", "Dog FAQ")],
-         crumbs=[("index.html", "Home"), ("can-dogs-eat.html", "Can dogs eat this?")], script=script)
+         crumbs=[("index.html", "Home"), ("can-dogs-eat.html", "Can dogs eat this?")], script=script,
+         updated="2026-12-31")
 
 # ------------------------------------------------------------------ AGE CALCULATOR
 def human_age(d):
     return 16 * math.log(d) + 31
 
 def age_calc(page):
-    rows = "".join("<tr><td>%d</td><td>%d</td><td>%d</td></tr>" % (y, round(human_age(y)), 7 * y) for y in range(1, 17))
+    rows = "".join(
+        '<tr><td><a href="{R}dog-years/%d.html">%d</a></td><td>%d</td><td>%d</td></tr>'
+        % (y, y, round(human_age(y)), 7 * y) for y in range(1, 17)
+    )
     body = """
 <div class="tool"><h2 style="margin-top:0">Calculate your dog's age</h2>
 <div class="row"><div><label for="y">Years</label><input id="y" type="number" min="0" max="25" step="1" value="5" inputmode="numeric" style="width:6rem"></div>
@@ -594,6 +612,7 @@ def age_calc(page):
 <p class="result" id="out" aria-live="polite"></p>
 <p class="note">Formula: human age = 16 &times; ln(dog age in years) + 31 (Wang et al., 2020). Works for dogs aged 3 months and over.</p></div>
 <h2 id="table">Dog years to human years table</h2>
+<p>Prefer a single age? Open a dedicated page: <a href="{R}dog-years/">dog years by age (1 to 16)</a>.</p>
 <div class="tablewrap"><table><thead><tr><th>Dog age (years)</th><th>Epigenetic clock estimate (human years)</th><th>Old "times 7" rule</th></tr></thead><tbody>%s</tbody></table></div>
 <section id="method"><h2>Where the formula comes from</h2>
 <p>In 2020, a research team (Wang and colleagues) published a study in the journal <i>Cell Systems</i> comparing DNA methylation, chemical marks on DNA that change in a predictable way as mammals age, in 104 Labrador retrievers spanning a 16 year age range with methylation data from humans. Matching each dog to the humans with the most similar methylation patterns produced a curved, logarithmic relationship rather than a straight line. Combining two matching analyses gave a single function: <b>human age = 16 ln(dog age) + 31</b>.</p>
@@ -615,10 +634,11 @@ document.getElementById('go').addEventListener('click',calc);y.addEventListener(
     page("dog-age-calculator.html", "Dog Age Calculator: Dog Years to Human Years | SnoutsWise",
          "Convert dog years to human years with the epigenetic clock formula from a 2020 Cell Systems study (16 ln(age) + 31), plus a full table and its limits.",
          body, h1="Dog age calculator: dog years to human years",
-         lead="The best evidence based conversion comes from a 2020 study of DNA methylation in 104 Labrador retrievers, which found that human age is roughly 16 &times; ln(dog age) + 31. By that formula a 1 year old dog is about 31 in human years, a 4 year old about 53, a 10 year old about 68 and a 14 year old about 73. Dogs age very quickly early in life and more slowly later, so the old times 7 rule is wrong at both ends.",
+         lead="The best evidence based conversion comes from a 2020 study of DNA methylation in 104 Labrador retrievers, which found that human age is roughly 16 &times; ln(dog age) + 31. By that formula a 1 year old dog is about 31 in human years, a 4 year old about 53, a 10 year old about 68 and a 14 year old about 73. Dogs age very quickly early in life and more slowly later, so the old times 7 rule is wrong at both ends. Each whole year also has its own <a href=\"{R}dog-years/\">dog-years lookup page</a>.",
          faq=faq, sources=src("wang2020", "merck_vitals"),
-         related=[("health.html", "Dog health basics"), ("care.html", "Everyday care"), ("blog/is-my-dog-overweight.html", "Keeping your dog lean"), ("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("can-dogs-eat.html", "Can dogs eat this?"), ("faq.html", "Dog FAQ")],
-         crumbs=[("index.html", "Home"), ("dog-age-calculator.html", "Dog age calculator")], script=script)
+         related=[("dog-years/index.html", "Dog years by age"), ("health.html", "Dog health basics"), ("care.html", "Everyday care"), ("blog/is-my-dog-overweight.html", "Keeping your dog lean"), ("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("can-dogs-eat.html", "Can dogs eat this?"), ("faq.html", "Dog FAQ")],
+         crumbs=[("index.html", "Home"), ("dog-age-calculator.html", "Dog age calculator")], script=script,
+         updated="2026-12-31")
 
 # ------------------------------------------------------------------ FEEDING CALCULATOR (27 Oct 2026)
 # Formulas and factors read on 27 Oct 2026: Merck Veterinary Manual (RER, MER table, 30% variation),
@@ -1483,13 +1503,13 @@ def blog(page):
 <ul><li><b>Canine cognitive dysfunction is real.</b> UW Medicine notes it is typically seen in dogs over 8 years old, with signs such as disorientation, changes in social interaction and a decline in everyday function.</li>
 <li><b>Tell your vet about changes in an older dog.</b> Getting lost in familiar places, changed sleep, new house soiling or less interest in family can have many causes, including pain or other illness, so a check-up comes first (see <a href="{R}health.html">dog health basics</a>).</li>
 <li><b>This is not a test or a treatment yet.</b> The study was small and looked at brains after death. Blood markers such as GFAP need more research before they could help in the clinic.</li>
-<li><b>Big dogs age faster.</b> Use our <a href="{R}dog-age-calculator.html">dog age calculator</a> and read about <a href="{R}blog/big-dogs-age-faster-dna-study.html">size and DNA aging</a> to know when your dog counts as a senior.</li></ul>
+<li><b>Big dogs age faster.</b> Use our <a href="{R}dog-age-calculator.html">dog age calculator</a> and <a href="{R}dog-years/">dog years by age</a> lookups to know when your dog counts as a senior.</li></ul>
 """,
          faq=[("Can dogs get Alzheimer's disease?", "Dogs get canine cognitive dysfunction, a form of dementia. A 2026 npj Dementia study found senior dogs develop early Alzheimer's-like amyloid deposits, with more in cognitively impaired dogs."),
               ("What are signs of dementia in dogs?", "Signs include disorientation, changes in social interaction and a decline in everyday function, typically in dogs over about 8 years old. See your vet, because pain and other illnesses can cause similar changes."),
               ("Is there a blood test for dog dementia?", "Not yet in routine use. In the 2026 study, blood GFAP levels rose with amyloid plaque burden, but the other markers tested did not, and more research is needed.")],
          sources=src("alsulami2026", "uw2026ccd"),
-         related=[("health.html", "Dog health basics"), ("blog/big-dogs-age-faster-dna-study.html", "Big dogs age faster"), ("dog-age-calculator.html", "Dog age calculator"), ("blog/do-dogs-dream.html", "Do dogs dream?")],
+         related=[("health.html", "Dog health basics"), ("dog-age-calculator.html", "Dog age calculator"), ("dog-years/index.html", "Dog years by age"), ("blog/do-dogs-dream.html", "Do dogs dream?")],
          published="2026-10-18")
 
 
@@ -1623,7 +1643,7 @@ def blog(page):
               ("Why do people talk to dogs in a high voice?", "A 2017 study found people use dog-directed speech with dogs of all ages, with the highest pitch for puppies. The authors suggest it is a natural way of trying to connect with listeners who do not speak."),
               ("Do older dogs respond to dog-directed speech?", "In recorded playback tests, older dogs did not react differently, but in a 2018 study with real speakers, adult dogs preferred a person using dog-directed speech with dog words.")],
          sources=src("benaderet2017", "benjamin2018"),
-         related=[("behavior.html", "Dog behavior"), ("training.html", "Reward based training"), ("blog/why-do-dogs-make-puppy-dog-eyes.html", "Why do dogs make puppy dog eyes?"), ("blog/can-dogs-learn-toy-names.html", "Can dogs learn toy names?"), ("blog/why-do-dogs-tilt-their-heads.html", "Why do dogs tilt their heads?"), ("blog/dogs-bouba-kiki-effect-study.html", "Dogs and the bouba-kiki effect")],
+         related=[("behavior.html", "Dog behavior"), ("training.html", "Reward based training"), ("blog/why-do-dogs-make-puppy-dog-eyes.html", "Why do dogs make puppy dog eyes?"), ("blog/can-dogs-learn-toy-names.html", "Can dogs learn toy names?"), ("blog/why-do-dogs-tilt-their-heads.html", "Why do dogs tilt their heads?")],
          published="2026-10-27")
 
     # 18 daily fact: toy name learning (26 Oct 2026)
@@ -1649,7 +1669,7 @@ def blog(page):
               ("How do gifted dogs learn toy names best?", "In the study, the dogs learned new names when the owner named the toy while playing, not when they had to work it out by ruling out familiar toys."),
               ("Do dogs remember new toy names?", "The gifted dogs remembered them after two minutes, but memory tended to fade after 10 minutes and one hour, so more practice may be needed.")],
          sources=src("fugazza2021rapid"),
-         related=[("training.html", "Reward based training"), ("blog/do-dogs-like-baby-talk.html", "Do dogs like baby talk?"), ("blog/why-do-dogs-tilt-their-heads.html", "Why do dogs tilt their heads?"), ("blog/do-dogs-understand-pointing.html", "Do dogs understand pointing?"), ("blog/dogs-bouba-kiki-effect-study.html", "Dogs and the bouba-kiki effect")],
+         related=[("training.html", "Reward based training"), ("blog/do-dogs-like-baby-talk.html", "Do dogs like baby talk?"), ("blog/why-do-dogs-tilt-their-heads.html", "Why do dogs tilt their heads?"), ("blog/do-dogs-understand-pointing.html", "Do dogs understand pointing?")],
          published="2026-10-26")
 
     # 17 daily fact: heat sensing nose (25 Oct 2026)
@@ -1755,7 +1775,7 @@ def blog(page):
               ("Is following a point genetic in dogs?", "Partly. The same 2021 study found over 40% of the variation in puppies' point following and attention to human faces was attributable to genetic factors."),
               ("Can wolves follow human pointing?", "Not as well as dogs. In 2002 and 2021 studies, wolves raised by people did worse than dog puppies at reading human gestures, while doing about as well on non-social tasks.")],
          sources=src("hare2002", "bray2021", "salomons2021"),
-         related=[("training.html", "Reward based training"), ("behavior.html", "Dog behavior"), ("blog/why-do-dogs-tilt-their-heads.html", "Why do dogs tilt their heads?"), ("blog/dogs-bouba-kiki-effect-study.html", "Dogs match sounds to shapes"), ("blog/puppy-socialization-window.html", "Puppy socialization window")],
+         related=[("training.html", "Reward based training"), ("behavior.html", "Dog behavior"), ("blog/why-do-dogs-tilt-their-heads.html", "Why do dogs tilt their heads?"), ("blog/puppy-socialization-window.html", "Puppy socialization window")],
          published="2026-10-18")
 
 
@@ -2195,7 +2215,7 @@ def blog(page):
 
 <h2>When staring needs a veterinarian</h2>
 <p>Some staring is not aimed at you. <a href="https://vcahospitals.com/know-your-pet/seizures-general-for-dogs">VCA Animal Hospitals</a> says that during a seizure a dog may show only mild changes: a dazed look, mild shaking, staring aimlessly, and licking the lips. Other seizures affect the whole body and consciousness. A generalized seizure usually lasts one to two minutes, VCA says. If it does not stop within five minutes, VCA calls that status epilepticus and says the dog needs urgent veterinary treatment. Afterward a dog may seem confused, pace, drool, or seem briefly blind. A short video, taken from a safe distance, helps the vet. Do not put your hands in the dog's mouth.</p>
-<p>A blank stare at a wall is different from watching a person. <a href="https://vcahospitals.com/vca-voice/brain-awareness-month">VCA</a> describes cognitive dysfunction, an age-related brain disease, using the sign list DISHAAL. Disorientation on that list includes getting stuck in corners, trouble moving around familiar objects, and staring blankly at walls or into space, along with not recognizing people. Other signs include sleep changes, house soiling, activity changes, new anxiety, and trouble with known cues. An older dog that newly stares into space should see a vet, so pain, illness, and seizures can be told apart from cognitive change. See <a href="{R}health.html">health basics</a> and a <a href="{R}blog/dog-dementia-brain-study.html">2026 study of senior dog brains</a>.</p>
+<p>A blank stare at a wall is different from watching a person. <a href="https://vcahospitals.com/vca-voice/brain-awareness-month">VCA</a> describes cognitive dysfunction, an age-related brain disease, using the sign list DISHAAL. Disorientation on that list includes getting stuck in corners, trouble moving around familiar objects, and staring blankly at walls or into space, along with not recognizing people. Other signs include sleep changes, house soiling, activity changes, new anxiety, and trouble with known cues. An older dog that newly stares into space should see a vet, so pain, illness, and seizures can be told apart from cognitive change. See <a href="{R}health.html">health basics</a>.</p>
 
 <h2>What to do about everyday staring</h2>
 <p>You do not need to stop a relaxed dog from looking at you. The AKC notes that a dog who is watching you is easier to train, and it suggests teaching a cue such as "watch me" for moments when you want that focus. If the stare is a bid for food from your plate, do not pay it. Reward a calm alternative instead, using <a href="{R}training.html">reward based training</a>.</p>
@@ -2207,7 +2227,7 @@ def blog(page):
               ("Does a long stare mean my dog loves me?", "It can be affectionate. One study linked longer mutual gaze with oxytocin changes, but a stare can also be a request."),
               ("When should I call a vet about staring?", "Call if the stare is aimless, comes with shaking or lip licking, or an older dog newly stares at walls.")],
          sources=src("akc_stare", "natgeo_gaze", "aspca_guard", "vca_seizures", "vca_cds"),
-         related=[("behavior.html", "Dog behavior"), ("training.html", "Reward based training"), ("health.html", "Dog health basics"), ("blog/why-do-dogs-make-puppy-dog-eyes.html", "Why do dogs make puppy dog eyes?"), ("blog/do-dogs-know-when-you-are-sad.html", "Do dogs know when you are sad?"), ("blog/dog-dementia-brain-study.html", "Senior dogs and dementia-like brain changes")],
+         related=[("behavior.html", "Dog behavior"), ("training.html", "Reward based training"), ("health.html", "Dog health basics"), ("blog/why-do-dogs-make-puppy-dog-eyes.html", "Why do dogs make puppy dog eyes?"), ("blog/do-dogs-know-when-you-are-sad.html", "Do dogs know when you are sad?")],
          published="2026-11-18")
 
     # blog index
