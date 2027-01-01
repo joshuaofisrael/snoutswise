@@ -2,6 +2,7 @@
 (c) 2026 Joshua Israel Ventures LLC. No libraries, no outside assets.
 Facts come from sources opened on 9 Oct 2026 (RSPCA, ASPCApro, AKC) or the already sourced food table."""
 import json, re, html
+import _legal_holds
 
 COPY = '<p class="copyline">All games are original works made for SnoutsWise.</p>'
 SAFE = ('<p class="gnote">No sign up. The game itself sets no cookies. Your best score is saved only in this browser '
@@ -54,10 +55,10 @@ def register(page, org, site_url, foods, sources):
          """
 <div class="grid gamegrid">""" + tiles + """</div>
 <section class="card"><h2>What you learn</h2><ul>
-<li><b>Snack or Nope?</b> Which people foods are safe, risky or toxic for dogs, using the same verdicts and veterinary sources as our <a href="{R}can-dogs-eat.html">Can my dog eat this?</a> table.</li>
+<li><b>Snack or Nope?</b> """ + ("Toxic and Caution food risks only while Safe verdicts are legally held; not a clearance that any food is safe." if _legal_holds.LEGAL_HOLD_CAN_DOGS_EAT_SAFE else "Which people foods are safe, risky or toxic for dogs, using the same verdicts and veterinary sources as our food table.") + """ See <a href="{R}can-dogs-eat.html">Can my dog eat this?</a>.</li>
 <li><b>Wag Signals:</b> how ears, eyes, mouth, body and tail show whether a dog is relaxed, playful, worried or warning you, based on RSPCA and ASPCA guidance. More in <a href="{R}behavior.html">dog behavior</a>.</li>
 <li><b>Fetch Spotter:</b> why dogs find yellow and blue toys easier to see than red ones, from the American Kennel Club. More in <a href="{R}blog/can-dogs-see-color.html">Can dogs see color?</a></li></ul></section>
-<section class="card"><h2>Safe for kids and classrooms</h2>""" + SAFE + """<p>Every game works with a mouse, a touchscreen or a keyboard, scales to phones, and respects your device's reduced motion setting.</p></section>
+<section class="card"><h2>Kids, classrooms and privacy</h2>""" + SAFE + """<p>These games are among the child-directed / classroom-facing parts of the site. Nonessential tracking and personalized ads are disabled sitewide; see the <a href="{R}privacy.html#children">privacy policy</a>. Every game works with a mouse, a touchscreen or a keyboard, scales to phones, and respects your device's reduced motion setting.</p></section>
 """ + COPY,
          h1="Dog games", kind="webpage", nav="games/",
          lead="Play three quick, original games and pick up real dog facts along the way. Each round ends with a fact card and the source it comes from.",
@@ -66,10 +67,41 @@ def register(page, org, site_url, foods, sources):
          crumbs=[("index.html", "Home"), ("games/index.html", "Games")])
 
     # ---------------- SNACK OR NOPE
+    hold_safe = _legal_holds.LEGAL_HOLD_CAN_DOGS_EAT_SAFE
+    # While Safe verdicts are held, quiz only Toxic vs Caution (exclude former yes / "safe" foods).
+    snack_foods = [row for row in foods if (not hold_safe) or row[2] != "yes"]
     data = [{"f": f, "v": v, "w": _strip(why.replace("{R}", "")), "a": "{R}can-dogs-eat.html#" + re.sub(r"[^a-z0-9]+", "-", f.lower().split("(")[0]).strip("-"),
-             "s": [[sources[k][0], sources[k][1], sources[k][2]] for k in keys.split()]} for c, f, v, why, keys in foods]
+             "s": [[sources[k][0], sources[k][1], sources[k][2]] for k in keys.split()]} for c, f, v, why, keys in snack_foods]
     s1, n1, d1, g1, a1 = GAMES[0]
-    js1 = r"""(function(){var D=__DATA__,L={yes:'Safe',caution:'Caution',no:'Toxic'},K='sw-best-snack-or-nope';
+    if hold_safe:
+        choices = ('<div class="choices" id="sn-choices">'
+                   '<button class="btn" data-v="caution"><span class="caution">Caution</span> <span class="kbd">1</span></button>'
+                   '<button class="btn" data-v="no"><span class="no">Toxic</span> <span class="kbd">2</span></button></div>')
+        key_map = "{'1':'caution','2':'no'}"
+        labels = "{caution:'Caution',no:'Toxic'}"
+        how = ('<section class="card"><h2>How to play</h2><p>Each round shows up to 10 foods from the Toxic and Caution lists only. '
+               '<b>Safe answers are suspended</b> to match the food-table legal hold. Tap <b>Caution</b> or <b>Toxic</b>, or press 1 or 2. '
+               'This is a game, not veterinary advice. Any real ingestion: call your vet or a poison line.</p>' + SAFE + '</section>')
+        teach = ('<section class="card"><h2>What this game teaches</h2><ul>'
+                 '<li>Some everyday foods are toxic to dogs, including chocolate, grapes and raisins, onions and garlic, macadamia nuts and the sweetener xylitol.</li>'
+                 '<li>Caution foods still require a call to a veterinarian or poison line about the amount eaten; this game does not clear them as harmless.</li>'
+                 '<li>Former Safe foods are not quizzed while the hold is active; see the <a href="{R}can-dogs-eat.html">food table</a>.</li></ul></section>')
+        lead = "Sort Toxic and Caution foods only. Safe labels are suspended; this game does not reassure that any food is safe for a real dog."
+        desc = "Free original game (legal hold): sort Toxic vs Caution dog-food risks. Safe answers suspended; call a vet for real ingestions."
+    else:
+        choices = ('<div class="choices" id="sn-choices"><button class="btn" data-v="yes"><span class="yes">Safe</span> treat <span class="kbd">1</span></button>'
+                   '<button class="btn" data-v="caution"><span class="caution">Caution</span> <span class="kbd">2</span></button>'
+                   '<button class="btn" data-v="no"><span class="no">Toxic</span> <span class="kbd">3</span></button></div>')
+        key_map = "{'1':'yes','2':'caution','3':'no'}"
+        labels = "{yes:'Safe',caution:'Caution',no:'Toxic'}"
+        how = ('<section class="card"><h2>How to play</h2><p>Each round shows 10 foods picked at random from our ' + str(len(foods)) +
+               ' food list. Tap or click <b>Safe</b>, <b>Caution</b> or <b>Toxic</b>, or press 1, 2 or 3 on a keyboard. After every answer a fact card explains the verdict and links the source it comes from.</p>' + SAFE + '</section>')
+        teach = ('<section class="card"><h2>What this game teaches</h2><ul><li>Some everyday foods are toxic to dogs, including chocolate, grapes and raisins, onions and garlic, macadamia nuts and the sweetener xylitol.</li>'
+                 '<li>Many plain fruits and vegetables are fine as occasional treats.</li><li>"Caution" foods are not usually poisonous but can cause problems in larger amounts or when prepared the wrong way.</li></ul>'
+                 '<p>Every verdict and reason comes from our <a href="{R}can-dogs-eat.html">Can my dog eat this?</a> table, sourced to the ASPCA, the American Kennel Club, the Merck Veterinary Manual and Cornell University.</p></section>')
+        lead = "Can a dog eat it? Sort 10 people foods into Safe, Caution or Toxic, and learn why after every answer."
+        desc = "Free original game: decide whether people foods are Safe, Caution or Toxic for dogs, then see the reason and the ASPCA, AKC or Merck source."
+    js1 = (r"""(function(){var D=__DATA__,L=__LABELS__,K='sw-best-snack-or-nope';
 var st=document.getElementById('sn-stage'),ch=document.getElementById('sn-choices'),fc=document.getElementById('sn-fact'),sc=document.getElementById('sn-score'),rd=document.getElementById('sn-round'),be=document.getElementById('sn-best'),snd=document.getElementById('sn-sound');
 var round=0,score=0,cur=null,deck=[],locked=false,sound=false,ac=null,best=0;try{best=+localStorage.getItem(K)||0}catch(e){}be.textContent=best;
 function beep(f){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.15)}catch(e){}}
@@ -85,26 +117,30 @@ function pick(v){if(locked||!cur)return;locked=true;var ok=v==cur.v;if(ok){score
 fc.innerHTML='<h3 class="'+(ok?'ok':'bad')+'">'+(ok?'Yes! ':'Not quite. ')+'<span class="'+cur.v+'">'+L[cur.v]+'</span></h3><p>'+esc(cur.w)+'</p><p class="src">Source: '+cur.s.map(function(s){return '<a href="'+s[2]+'" rel="noopener">'+esc(s[1])+', '+esc(s[0])+'</a>'}).join('; ')+'. <a href="'+cur.a+'">See it in the full table</a>.</p><button class="btn" id="sn-next">'+(round>=deck.length?'See my score':'Next food')+'</button>';
 fc.hidden=false;document.getElementById('sn-next').onclick=next;document.getElementById('sn-next').focus()}
 function end(){cur=null;if(score>best){best=score;try{localStorage.setItem(K,best)}catch(e){}}be.textContent=best;
-st.innerHTML='<div class="foodcard"><p class="food">You scored '+score+' out of '+deck.length+'</p><p>'+(score>=8?'Top dog! You really know your snacks.':score>=5?'Good sniffing! Check the full table to learn the rest.':'Keep practising: the full food table explains every answer.')+'</p><button class="btn" id="sn-again">Play again</button></div>';
+st.innerHTML='<div class="foodcard"><p class="food">You scored '+score+' out of '+deck.length+'</p><p>'+(score>=8?'Nice work spotting risk categories.':score>=5?'Good sniffing! Check the full table for more.':'Keep practising with the food table, and call a vet for real ingestions.')+'</p><button class="btn" id="sn-again">Play again</button></div>';
 [].forEach.call(ch.querySelectorAll('button'),function(b){b.disabled=true});document.getElementById('sn-again').onclick=start;document.getElementById('sn-again').focus()}
 [].forEach.call(ch.querySelectorAll('button'),function(b){b.onclick=function(){pick(b.dataset.v)}});
-document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT')return;var m={'1':'yes','2':'caution','3':'no'}[e.key];if(m&&!locked){e.preventDefault();pick(m)}});
-start()})();""".replace("__DATA__", json.dumps(data, ensure_ascii=False))
+document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT')return;var m=__KEYS__[e.key];if(m&&!locked){e.preventDefault();pick(m)}});
+start()})();"""
+           .replace("__DATA__", json.dumps(data, ensure_ascii=False))
+           .replace("__LABELS__", labels)
+           .replace("__KEYS__", key_map))
+    hold_banner = ('<p class="call"><b>Legal hold:</b> Safe / yes food answers are suspended. This game is not veterinary advice. '
+                   'If a real dog ate something, call your vet or ASPCA APCC <a href="tel:+18884264435">(888) 426-4435</a> / '
+                   'Pet Poison Helpline <a href="tel:+18557647661">(855) 764-7661</a> (fees may apply).</p>' if hold_safe else
+                   '<p class="call"><b>Real emergency? This is a game, not advice.</b> If your dog ate something worrying, call your vet or the ASPCA Animal Poison Control Center: <a href="tel:+18884264435">(888) 426-4435</a>.</p>')
     page("games/snack-or-nope/index.html", "Snack or Nope? Free Dog Food Safety Game | SnoutsWise",
-         "Free original game: decide whether people foods are Safe, Caution or Toxic for dogs, then see the reason and the ASPCA, AKC or Merck source.",
+         desc,
          """
 <div class="game" aria-label="Snack or Nope game">
 <div class="gbar"><span>Food <span class="pill" id="sn-round">1 / 10</span></span><span>Score <span class="pill" id="sn-score" aria-live="polite">0</span></span><span>Best <span class="pill" id="sn-best">0</span></span><button class="btn ghost" id="sn-sound" aria-pressed="false">Sound: off</button></div>
 <div class="gstage" id="sn-stage" aria-live="polite"></div>
-<div class="choices" id="sn-choices"><button class="btn" data-v="yes"><span class="yes">Safe</span> treat <span class="kbd">1</span></button><button class="btn" data-v="caution"><span class="caution">Caution</span> <span class="kbd">2</span></button><button class="btn" data-v="no"><span class="no">Toxic</span> <span class="kbd">3</span></button></div>
+""" + choices + """
 <div class="factcard" id="sn-fact" hidden aria-live="polite"></div>
 </div>
-<p class="call"><b>Real emergency? This is a game, not advice.</b> If your dog ate something worrying, call your vet or the ASPCA Animal Poison Control Center: <a href="tel:+18884264435">(888) 426-4435</a>.</p>
-<section class="card"><h2>How to play</h2><p>Each round shows 10 foods picked at random from our """ + str(len(foods)) + """ food list. Tap or click <b>Safe</b>, <b>Caution</b> or <b>Toxic</b>, or press 1, 2 or 3 on a keyboard. After every answer a fact card explains the verdict and links the source it comes from.</p>""" + SAFE + """</section>
-<section class="card"><h2>What this game teaches</h2><ul><li>Some everyday foods are toxic to dogs, including chocolate, grapes and raisins, onions and garlic, macadamia nuts and the sweetener xylitol.</li><li>Many plain fruits and vegetables are fine as occasional treats.</li><li>"Caution" foods are not usually poisonous but can cause problems in larger amounts or when prepared the wrong way.</li></ul><p>Every verdict and reason comes from our <a href="{R}can-dogs-eat.html">Can my dog eat this?</a> table, sourced to the ASPCA, the American Kennel Club, the Merck Veterinary Manual and Cornell University.</p></section>
-""" + COPY,
+""" + hold_banner + how + teach + COPY,
          h1="Snack or Nope?", kind="webpage", nav="games/",
-         lead="Can a dog eat it? Sort 10 people foods into Safe, Caution or Toxic, and learn why after every answer.",
+         lead=lead,
          extra_head=css + ldjson(vg(s1, n1, d1, g1, a1)), script=js1,
          sources=[sources["aspca_foods"], sources["akc_food"], sources["akc_fruit"], sources["merck_choc"], sources["merck_xyl"]],
          related=[("can-dogs-eat.html", "Can my dog eat this? full table"), ("blog/dog-ate-chocolate.html", "My dog ate chocolate"), ("games/index.html", "More dog games"), ("health.html", "Health basics")],

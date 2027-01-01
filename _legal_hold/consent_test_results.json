@@ -1,0 +1,350 @@
+{
+  "generated": "2027-01-01T02:38:47.280Z",
+  "results": [
+    {
+      "label": "local_branch_US",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": false,
+      "note": "Real geo-IP cannot be simulated; locale/timezone only.",
+      "phases": [
+        {
+          "phase": "1_first_load_before_interaction",
+          "thirdPartyMatching": [],
+          "cookies": [],
+          "localStorage": {}
+        },
+        {
+          "phase": "2_after_reject_NO_BANNER",
+          "thirdPartyMatching": [],
+          "cookies": [],
+          "localStorage": {}
+        },
+        {
+          "phase": "3_after_withdraw_NO_CONTROL",
+          "thirdPartyMatching": [],
+          "cookies": [],
+          "localStorage": {}
+        },
+        {
+          "phase": "4_after_accept_NO_BANNER",
+          "thirdPartyMatching": [],
+          "cookies": [],
+          "localStorage": {}
+        }
+      ],
+      "nonessentialCounts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterWithdraw": 0,
+        "afterAccept": 0
+      }
+    },
+    {
+      "label": "local_branch_EEA_like",
+      "locale": "de-DE",
+      "timezoneId": "Europe/Berlin",
+      "gpc": false,
+      "note": "Real geo-IP cannot be simulated; locale/timezone only.",
+      "phases": [
+        {
+          "phase": "1_first_load_before_interaction",
+          "thirdPartyMatching": [],
+          "cookies": [],
+          "localStorage": {}
+        },
+        {
+          "phase": "2_after_reject_NO_BANNER",
+          "thirdPartyMatching": [],
+          "cookies": [],
+          "localStorage": {}
+        },
+        {
+          "phase": "3_after_withdraw_NO_CONTROL",
+          "thirdPartyMatching": [],
+          "cookies": [],
+          "localStorage": {}
+        },
+        {
+          "phase": "4_after_accept_NO_BANNER",
+          "thirdPartyMatching": [],
+          "cookies": [],
+          "localStorage": {}
+        }
+      ],
+      "nonessentialCounts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterWithdraw": 0,
+        "afterAccept": 0
+      }
+    },
+    {
+      "label": "local_branch_US_GPC",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": true,
+      "note": "Real geo-IP cannot be simulated; locale/timezone only.",
+      "phases": [
+        {
+          "phase": "1_first_load_before_interaction",
+          "thirdPartyMatching": [],
+          "cookies": [],
+          "localStorage": {}
+        },
+        {
+          "phase": "2_after_reject_NO_BANNER",
+          "thirdPartyMatching": [],
+          "cookies": [],
+          "localStorage": {}
+        },
+        {
+          "phase": "3_after_withdraw_NO_CONTROL",
+          "thirdPartyMatching": [],
+          "cookies": [],
+          "localStorage": {}
+        },
+        {
+          "phase": "4_after_accept_NO_BANNER",
+          "thirdPartyMatching": [],
+          "cookies": [],
+          "localStorage": {}
+        }
+      ],
+      "nonessentialCounts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterWithdraw": 0,
+        "afterAccept": 0
+      }
+    },
+    {
+      "label": "live_US",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": false,
+      "note": "Real geo-IP cannot be simulated; locale/timezone only.",
+      "phases": [
+        {
+          "phase": "1_first_load_before_interaction",
+          "thirdPartyMatching": [
+            "https://www.googletagmanager.com/gtag/js?id=G-GRC8LBNEX4",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za208zd9283854500xf1&_p=1798771113404&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=341708240.1798771114&frm=0&ngs=1&pscdl=denied&rcb=9&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~119404697~120213116~120385422~125040403~125040411&sid=1798771113&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=279",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            "_ga_GRC8LBNEX4=.snoutswise.com",
+            "_ga=.snoutswise.com"
+          ],
+          "localStorage": {}
+        },
+        {
+          "phase": "2_after_reject",
+          "thirdPartyMatching": [
+            "https://www.googletagmanager.com/gtag/js?id=G-GRC8LBNEX4",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za208zd9283854500xf1&_p=1798771113404&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=341708240.1798771114&frm=0&ngs=1&pscdl=denied&rcb=9&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~119404697~120213116~120385422~125040403~125040411&sid=1798771113&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=279",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        {
+          "phase": "3_after_withdraw_reject",
+          "thirdPartyMatching": [
+            "https://www.googletagmanager.com/gtag/js?id=G-GRC8LBNEX4",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za208zd9283854500xf1&_p=1798771113404&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=341708240.1798771114&frm=0&ngs=1&pscdl=denied&rcb=9&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~119404697~120213116~120385422~125040403~125040411&sid=1798771113&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=279",
+            "https://cloudflareinsights.com/cdn-cgi/rum",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za200zd9283854500xf1&_p=1798771113404&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEA&ae=a&cid=1078362064.1798771115&frm=0&ngs=1&pscdl=denied&rcb=9&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=2&tag_exp=115938466~115938469~119404697~120213116~120385422~125040403~125040411&sid=1798771114&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=scroll&_fv=1&_nsi=1&_ss=1&epn.percent_scrolled=90&tfd=1554"
+          ],
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        {
+          "phase": "4_after_accept",
+          "thirdPartyMatching": [
+            "https://www.googletagmanager.com/gtag/js?id=G-GRC8LBNEX4",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za208zd9283854500xf1&_p=1798771115613&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=856031137.1798771116&frm=0&ngs=1&pscdl=denied&rcb=19&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938469~120213116~120385423~124896446~125040403~125040411&sid=1798771115&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=330",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            "_ga_GRC8LBNEX4=.snoutswise.com",
+            "_ga=.snoutswise.com"
+          ],
+          "localStorage": {
+            "mtm-analytics-consent": "granted"
+          }
+        }
+      ],
+      "nonessentialCounts": {
+        "before": 5,
+        "afterReject": 5,
+        "afterWithdraw": 6,
+        "afterAccept": 5
+      }
+    },
+    {
+      "label": "live_EEA_like",
+      "locale": "de-DE",
+      "timezoneId": "Europe/Berlin",
+      "gpc": false,
+      "note": "Real geo-IP cannot be simulated; locale/timezone only.",
+      "phases": [
+        {
+          "phase": "1_first_load_before_interaction",
+          "thirdPartyMatching": [
+            "https://www.googletagmanager.com/gtag/js?id=G-GRC8LBNEX4",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za208zd9283854500xf1&_p=1798771118141&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1243209280.1798771118&frm=0&ngs=1&pscdl=denied&rcb=16&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115938466~115938468~120213116~120385423~124411063~125040403~125040411&sid=1798771118&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=305",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            "_ga_GRC8LBNEX4=.snoutswise.com",
+            "_ga=.snoutswise.com"
+          ],
+          "localStorage": {}
+        },
+        {
+          "phase": "2_after_reject",
+          "thirdPartyMatching": [
+            "https://www.googletagmanager.com/gtag/js?id=G-GRC8LBNEX4",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za208zd9283854500xf1&_p=1798771118141&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1243209280.1798771118&frm=0&ngs=1&pscdl=denied&rcb=16&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115938466~115938468~120213116~120385423~124411063~125040403~125040411&sid=1798771118&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=305",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        {
+          "phase": "3_after_withdraw_reject",
+          "thirdPartyMatching": [
+            "https://www.googletagmanager.com/gtag/js?id=G-GRC8LBNEX4",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za208zd9283854500xf1&_p=1798771118141&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1243209280.1798771118&frm=0&ngs=1&pscdl=denied&rcb=16&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115938466~115938468~120213116~120385423~124411063~125040403~125040411&sid=1798771118&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=305",
+            "https://cloudflareinsights.com/cdn-cgi/rum",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za200zd9283854500xf1&_p=1798771118141&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEA&ae=a&cid=451847698.1798771119&frm=0&ngs=1&pscdl=denied&rcb=16&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=2&tag_exp=115938466~115938468~120213116~120385423~124411063~125040403~125040411&sid=1798771119&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=scroll&_fv=1&_nsi=1&_ss=1&epn.percent_scrolled=90&tfd=1494"
+          ],
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        {
+          "phase": "4_after_accept",
+          "thirdPartyMatching": [
+            "https://www.googletagmanager.com/gtag/js?id=G-GRC8LBNEX4",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6ch0h2v9283854500za208zd9283854500xf1&_p=1798771120258&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1511211158.1798771120&frm=0&ngs=1&pscdl=denied&rcb=5&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=de-de&_s=1&tag_exp=115616985~115938466~115938469~120213116~120385422~124411064~125040403~125040411&sid=1798771120&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=295",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            "_ga_GRC8LBNEX4=.snoutswise.com",
+            "_ga=.snoutswise.com"
+          ],
+          "localStorage": {
+            "mtm-analytics-consent": "granted"
+          }
+        }
+      ],
+      "nonessentialCounts": {
+        "before": 5,
+        "afterReject": 5,
+        "afterWithdraw": 6,
+        "afterAccept": 5
+      }
+    },
+    {
+      "label": "live_US_GPC",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": true,
+      "note": "Real geo-IP cannot be simulated; locale/timezone only.",
+      "phases": [
+        {
+          "phase": "1_first_load_before_interaction",
+          "thirdPartyMatching": [
+            "https://www.googletagmanager.com/gtag/js?id=G-GRC8LBNEX4",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za208zd9283854500xf1&_p=1798771122762&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1693016170.1798771123&frm=0&ngs=1&pscdl=denied&rcb=12&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385423~125040403~125040411&sid=1798771122&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=324",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            "_ga_GRC8LBNEX4=.snoutswise.com",
+            "_ga=.snoutswise.com"
+          ],
+          "localStorage": {}
+        },
+        {
+          "phase": "2_after_reject",
+          "thirdPartyMatching": [
+            "https://www.googletagmanager.com/gtag/js?id=G-GRC8LBNEX4",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za208zd9283854500xf1&_p=1798771122762&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1693016170.1798771123&frm=0&ngs=1&pscdl=denied&rcb=12&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385423~125040403~125040411&sid=1798771122&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=324",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        {
+          "phase": "3_after_withdraw_reject",
+          "thirdPartyMatching": [
+            "https://www.googletagmanager.com/gtag/js?id=G-GRC8LBNEX4",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za208zd9283854500xf1&_p=1798771122762&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1693016170.1798771123&frm=0&ngs=1&pscdl=denied&rcb=12&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385423~125040403~125040411&sid=1798771122&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=324",
+            "https://cloudflareinsights.com/cdn-cgi/rum",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za200zd9283854500xf1&_p=1798771122762&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&_eu=AEA&ae=a&cid=956330517.1798771124&frm=0&ngs=1&pscdl=denied&rcb=12&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=2&tag_exp=115938465~115938468~120213116~120385423~125040403~125040411&sid=1798771124&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=scroll&_fv=1&_nsi=1&_ss=1&epn.percent_scrolled=90&tfd=1515"
+          ],
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        {
+          "phase": "4_after_accept",
+          "thirdPartyMatching": [
+            "https://www.googletagmanager.com/gtag/js?id=G-GRC8LBNEX4",
+            "https://static.cloudflareinsights.com/beacon.min.js",
+            "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "https://www.google-analytics.com/g/collect?v=2&tid=G-GRC8LBNEX4&gtm=45je6cg1v9283854500za208zd9283854500xf1&_p=1798771124954&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=383175735.1798771125&frm=0&ngs=1&pscdl=denied&rcb=6&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938468~120213116~120385423~124411063~124896445~125040403~125040411&sid=1798771125&sct=1&seg=0&dl=https%3A%2F%2Fsnoutswise.com%2F&dt=SnoutsWise%3A%20Sourced%20Dog%20Care%20Tips%20for%20New%20Owners&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=372",
+            "https://cloudflareinsights.com/cdn-cgi/rum"
+          ],
+          "cookies": [
+            "_ga_GRC8LBNEX4=.snoutswise.com",
+            "_ga=.snoutswise.com"
+          ],
+          "localStorage": {
+            "mtm-analytics-consent": "granted"
+          }
+        }
+      ],
+      "nonessentialCounts": {
+        "before": 5,
+        "afterReject": 5,
+        "afterWithdraw": 6,
+        "afterAccept": 5
+      }
+    }
+  ]
+}

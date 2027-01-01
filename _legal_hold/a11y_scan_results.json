@@ -1,0 +1,25 @@
+{
+  "generated": "2027-01-01T02:38:56.079Z",
+  "out": [
+    {
+      "page": "/",
+      "violations": [],
+      "seriousOrCritical": 0
+    },
+    {
+      "page": "/can-dogs-eat.html",
+      "violations": [],
+      "seriousOrCritical": 0
+    },
+    {
+      "page": "/blog/dog-ate-chocolate.html",
+      "violations": [],
+      "seriousOrCritical": 0
+    },
+    {
+      "page": "/privacy.html",
+      "violations": [],
+      "seriousOrCritical": 0
+    }
+  ]
+}
