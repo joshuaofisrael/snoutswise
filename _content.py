@@ -1,6 +1,6 @@
 """Page content for SnoutsWise. Original writing; every factual claim is tied to a listed source."""
 import math, re
-import _photos, _aiimg
+import _photos, _aiimg, _legal_holds
 
 def thumb(slug_, R, w=320, h=180):
     """Lazy-loaded hero-image thumbnail for a blog post card/list entry (owner rule: every post needs one)."""
@@ -149,7 +149,7 @@ def home(page):
 <a class="tile" href="{R}can-dogs-eat.html"><h3>Can my dog eat this?</h3><p>Our signature lookup: about 70 foods rated Safe, Caution or Toxic, with the reason, the source and what to do if eaten.</p></a>
 <a class="tile" href="{R}how-much-to-feed-a-dog.html"><h3>How much to feed a dog</h3><p>Daily calorie calculator and chart by weight, using the RER formula and AAHA life stage factors, with cups or grams from your food label.</p></a>
 <a class="tile" href="{R}dog-age-calculator.html"><h3>Dog age in human years</h3><p>Calculator based on the 2020 epigenetic clock study, not the old "times seven" rule.</p></a>
-<a class="tile" href="{R}blog/dog-ate-chocolate.html"><h3>Dog ate chocolate?</h3><p>Estimate the dose from the type and amount, then call your vet.</p></a>
+<a class="tile" href="{R}blog/dog-ate-chocolate.html"><h3>Dog ate chocolate?</h3><p>Call your vet or a poison line immediately; the dose estimator is suspended.</p></a>
 <a class="tile" href="{R}games/"><h3>Dog games</h3><p>Three free, original games: sort safe and toxic snacks, read dog body language and play fetch.</p></a>""" + ("" if __import__("os").environ.get("SW_NO_EDU") else "<a class=\"tile\" href=\"{R}teachers/\"><h3>For teachers</h3><p>Free printable dog worksheets and fact sheets with answer keys, lesson ideas and classroom games.</p></a>") + """
 </div>
 <h2>Guides</h2>
@@ -287,7 +287,7 @@ def care(page):
 <p><b>Cool first, transport second.</b> The RSPCA's advice is to stop exercise, get the dog into shade, pour water that is cooler than the dog over its neck, belly and thighs (not its head), fan it, and then take it to the nearest vet in a cool, ventilated car, calling ahead. Do not lay wet towels over a dog, as they can trap heat. Never leave a dog in a parked car on a warm day.</p></section>
 <section id="home"><h2>Common hazards at home</h2>
 <ul><li>Sugar free gum, sweets, some peanut butters and baked goods can contain xylitol, which can cause dangerously low blood sugar in dogs (<a href="{R}can-dogs-eat.html#xylitol">details</a>).</li>
-<li>Chocolate and cocoa products, especially baking chocolate and cocoa powder (<a href="{R}blog/dog-ate-chocolate.html">chocolate dose estimator</a>).</li>
+<li>Chocolate and cocoa products, especially baking chocolate and cocoa powder (<a href="{R}blog/dog-ate-chocolate.html">dog ate chocolate: call a vet</a>).</li>
 <li>Bins containing bones, corn cobs, fruit pits or grapes; the AKC warns that cobs, pits and cooked poultry bones can cause blockages or injuries.</li>
 <li>Raw bread dough, which can expand in the stomach and produce alcohol, according to the ASPCA.</li></ul></section>
 """
@@ -328,7 +328,7 @@ def health(page):
 </tbody></table></div>
 <p>These are US guidelines; schedules and legal rules differ by country, and your vet will tailor them to your dog. Read more in <a href="{R}blog/dog-vaccine-schedule.html">How often do dogs need vaccines?</a></p></section>
 <section id="poisoning"><h2>Poisoning</h2>
-<p>If you think your dog has eaten something toxic, note what it was and how much, then call your vet or a pet poison line straight away; do not wait for symptoms. In the US the ASPCA Animal Poison Control Center number is (888) 426-4435. The Merck Veterinary Manual advises against trying to make a dog vomit at home after xylitol, because blood sugar can fall fast. Check foods in our <a href="{R}can-dogs-eat.html">Can dogs eat this?</a> table, and use the <a href="{R}blog/dog-ate-chocolate.html">chocolate dose estimator</a> while you phone the vet.</p></section>
+<p>If you think your dog has eaten something toxic, note what it was and how much, then call your vet or a pet poison line straight away; do not wait for symptoms. In the US: ASPCA Animal Poison Control Center (888) 426-4435; Pet Poison Helpline (855) 764-7661 (fees may apply). The Merck Veterinary Manual advises against trying to make a dog vomit at home after xylitol, because blood sugar can fall fast. Check foods in our <a href="{R}can-dogs-eat.html">Can dogs eat this?</a> table. The chocolate dose estimator is suspended; for chocolate ingestion see <a href="{R}blog/dog-ate-chocolate.html">My dog ate chocolate</a> and call while you read.</p></section>
 <section id="heatstroke"><h2>Heatstroke</h2>
 <p>The RSPCA's rule is <b>cool first, transport second</b>: stop activity, move the dog into shade, pour water cooler than the dog over its body (avoiding the head), fan it, then drive to a vet in a cool, ventilated car. Do not cover the dog with wet towels. See <a href="{R}care.html#heat">hot weather care</a> for risk factors and warning signs.</p></section>
 <section id="teeth"><h2>Teeth</h2>
@@ -441,7 +441,7 @@ def behavior(page):
 # ------------------------------------------------------------------ CAN DOGS EAT
 FOODS = [
  # (category, food, verdict[no|caution|yes], why, sources)
- ("Sweets and snacks", "Chocolate (milk and dark)", "no", "Contains theobromine and caffeine (methylxanthines). Darker chocolate is more dangerous. Can cause vomiting, restlessness, a racing heart, tremors and seizures. Use our <a href=\"{R}blog/dog-ate-chocolate.html\">chocolate dose estimator</a> and call your vet.", "aspca_foods merck_choc"),
+ ("Sweets and snacks", "Chocolate (milk and dark)", "no", "Contains theobromine and caffeine (methylxanthines). Darker chocolate is more dangerous. Can cause vomiting, restlessness, a racing heart, tremors and seizures. Call your vet or a poison line immediately; see <a href=\"{R}blog/dog-ate-chocolate.html\">dog ate chocolate</a> (dose estimator suspended).", "aspca_foods merck_choc"),
  ("Sweets and snacks", "Cocoa powder and baking chocolate", "no", "The most concentrated sources: Merck lists about 28.5 mg of methylxanthines per gram in cocoa powder and 15.5 mg/g in unsweetened baking chocolate, versus about 2.3 mg/g in milk chocolate.", "merck_choc"),
  ("Sweets and snacks", "White chocolate", "caution", "Very little theobromine (Merck calls it a negligible source), but it is high in fat and sugar; Merck notes the fat in chocolate products may trigger pancreatitis in susceptible animals.", "merck_choc"),
  ("Sweets and snacks", "Xylitol (sugar free gum, sweets, some peanut butters, baked goods, toothpaste)", "no", "In dogs xylitol triggers a rapid insulin release. Merck links doses above about 100 mg/kg to dangerously low blood sugar and above about 500 mg/kg to possible liver failure. Signs can start within 30 to 60 minutes. Go to a vet immediately; do not make the dog vomit at home.", "aspca_foods merck_xyl merck_foodpet cornell_xyl"),
@@ -512,13 +512,18 @@ FOODS = [
  ("Grains and baking", "Quinoa", "yes", "Found in some dog foods and fine plain (AKC).", "akc_food"),
  ("Grains and baking", "Cinnamon", "caution", "Not toxic, but the AKC advises avoiding it: it can irritate the mouth and stomach, and inhaled powder can cause coughing.", "akc_food"),
 ]
-LABEL = {"no": "Toxic or dangerous", "caution": "Caution: small amounts or avoid", "yes": "Safe: plain, in moderation"}
-SHORT = {"no": "Toxic", "caution": "Caution", "yes": "Safe in moderation"}
+LABEL = {"no": "Toxic or dangerous", "caution": "Caution: small amounts or avoid", "yes": "Safe: plain, in moderation",
+         "unknown": "Unknown: contact a veterinarian or poison line"}
+SHORT = {"no": "Toxic", "caution": "Caution", "yes": "Safe in moderation", "unknown": "Unknown: call a vet"}
 IF_EATEN = {
  "no": "Call even if your dog seems fine; signs can be delayed. Have the amount, the time and your dog's weight ready. Do not make your dog vomit unless a vet tells you to.",
- "caution": "Many small amounts cause no problem or only mild stomach upset, but a vet or poison line can tell you whether your dog's amount needs treatment. Get help straight away for vomiting, diarrhea, weakness or pain.",
+ "caution": "Do not rely on this page to decide whether an amount is harmless. Contact your veterinarian or a pet poison control line immediately. Get help straight away for vomiting, diarrhea, weakness or pain.",
  "yes": "No action needed for a small, plain amount. Call your vet if it contained xylitol, onion, garlic or raisins, or your dog becomes unwell.",
+ "unknown": "Any ingestion of an unknown, unverified or previously labelled \"safe\" food on this page means contact your veterinarian or an animal poison control line immediately. Do not wait for symptoms. This site does not confirm that a food is safe for your dog.",
 }
+POISON_HOLD = ('<p class="call"><b>Call your veterinarian or an animal poison control line immediately</b> for any ingestion of concern, including foods previously labelled Safe on this page. '
+               'US 24-hour lines (consultation fees may apply): ASPCA Animal Poison Control Center <a href="tel:+18884264435">(888) 426-4435</a>; '
+               'Pet Poison Helpline <a href="tel:+18557647661">(855) 764-7661</a>. Outside the US, call your vet or emergency vet. Do not make your dog vomit unless a veterinarian tells you to.</p>')
 IF_EATEN_OVERRIDE = {
  "Bones (cooked poultry bones, raw bones)": "Do not try to make your dog vomit. Watch for vomiting, straining, a painful belly or not eating, which need urgent care.",
  "Corn on the cob": "A swallowed cob can cause a blockage. Vomiting, not eating or a painful belly need urgent care.",
@@ -531,6 +536,7 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower().split("(")[0]).strip("-")
 
 def can_dogs_eat(page):
+    hold_safe = _legal_holds.LEGAL_HOLD_CAN_DOGS_EAT_SAFE
     cats = []
     for c, *_ in FOODS:
         if c not in cats:
@@ -542,43 +548,90 @@ def can_dogs_eat(page):
         for cat, food, v, why, keys in FOODS:
             if cat != c:
                 continue
+            display_v = "unknown" if (hold_safe and v == "yes") else v
             refs = "; ".join('<a href="%s" rel="noopener">%s, %s</a>' % (S[k][2], S[k][1], S[k][0]) for k in keys.split())
-            call = '<p class="call"><b>Call your vet or ASPCA Animal Poison Control now: <a href="tel:+18884264435">(888) 426-4435</a></b>. Outside the US, call your vet or emergency vet.</p>' if v != "yes" else ""
-            rows.append('<tr id="%s" data-v="%s"><td><b>%s</b></td><td class="%s"><span class="%s">%s</span></td><td>%s<p>%s</p><p><b>If eaten:</b> %s</p><p class="note">Last reviewed 8 Oct 2026 &middot; Sources: %s</p></td></tr>' % (slug(food), v, food, v, v, SHORT[v], call, why, IF_EATEN_OVERRIDE.get(food, IF_EATEN[v]), refs))
-    counts = {k: sum(1 for f in FOODS if f[2] == k) for k in LABEL}
-    body = """
-<p class="note" style="font-style:normal"><b>Emergency?</b> If your dog has eaten something marked <span class="no">Toxic</span>, call your vet or emergency vet now, with the food, amount and your dog's weight to hand. In the US you can also call the ASPCA Animal Poison Control Center on (888) 426-4435.</p>
-<div class="tool"><label for="q">Search %d foods</label><input id="q" class="search" type="search" placeholder="Type a food, e.g. grapes, cheese, peanut butter" autocomplete="off">
-<div class="row" style="margin-top:.6rem" role="group" aria-label="Filter by verdict"><button class="btn" data-f="all">All</button> <button class="btn alt" data-f="no">Toxic (%d)</button> <button class="btn alt" data-f="caution">Caution (%d)</button> <button class="btn alt" data-f="yes">Safe (%d)</button></div><p id="count" class="note" aria-live="polite"></p></div>
-<nav class="jump" aria-label="Jump to category"><b>Jump to:</b> %s</nav>
-<div class="tablewrap"><table id="foods"><thead><tr><th>Food</th><th>Verdict</th><th>What to do, why, and sources</th></tr></thead><tbody>%s</tbody></table></div>
-<section class="card"><h2>How to read this table</h2><ul>
+            if hold_safe:
+                call = POISON_HOLD
+                why_txt = (("Prior \"safe\" label is suspended pending qualified veterinary review. "
+                            "This page does not confirm that %s is safe for your dog. Source notes retained for reference: " % food) + why) if v == "yes" else why
+                if_eaten = IF_EATEN["unknown"] if display_v == "unknown" else IF_EATEN_OVERRIDE.get(food, IF_EATEN[display_v if display_v != "caution" else "caution"])
+                if display_v == "caution":
+                    if_eaten = IF_EATEN["caution"] if food not in IF_EATEN_OVERRIDE else IF_EATEN_OVERRIDE[food]
+                elif display_v == "no":
+                    if_eaten = IF_EATEN_OVERRIDE.get(food, IF_EATEN["no"])
+            else:
+                call = '<p class="call"><b>Call your vet or ASPCA Animal Poison Control now: <a href="tel:+18884264435">(888) 426-4435</a></b>. Outside the US, call your vet or emergency vet.</p>' if v != "yes" else ""
+                why_txt = why
+                if_eaten = IF_EATEN_OVERRIDE.get(food, IF_EATEN[v])
+            rows.append('<tr id="%s" data-v="%s"><td><b>%s</b></td><td class="%s"><span class="%s">%s</span></td><td>%s<p>%s</p><p><b>If eaten:</b> %s</p><p class="note">Last reviewed 1 January 2027 &middot; Sources: %s</p></td></tr>' % (slug(food), display_v, food, display_v, display_v, SHORT[display_v], call, why_txt, if_eaten, refs))
+    display_foods = [("unknown" if (hold_safe and f[2] == "yes") else f[2]) for f in FOODS]
+    counts = {k: sum(1 for v in display_foods if v == k) for k in ("no", "caution", "yes", "unknown")}
+    if hold_safe:
+        filter_btns = ('<button class="btn" data-f="all">All</button> <button class="btn alt" data-f="no">Toxic (%d)</button> '
+                       '<button class="btn alt" data-f="caution">Caution (%d)</button> <button class="btn alt" data-f="unknown">Unknown (%d)</button>'
+                       % (counts["no"], counts["caution"], counts["unknown"]))
+        how = """<section class="card"><h2>How to read this table (legal hold)</h2><ul>
+<li><span class="no">Toxic</span>: poisonous or physically dangerous. Keep it out of reach; if eaten, call a vet or poison line.</li>
+<li><span class="caution">Caution</span>: do not treat this as clearance. Contact a veterinarian or poison line about the amount eaten.</li>
+<li><span class="unknown">Unknown: call a vet</span>: former \"Safe\" verdicts are suspended. This site does not reassure that a food is safe from unverified inputs. Any ingestion: contact your veterinarian or an animal poison control line immediately.</li></ul>
+<p>Fail-closed rule: if a food is not listed, the product differs from what is described, or you are unsure, treat it as unknown and call a veterinarian or poison line. US lines (fees may apply): ASPCA APCC (888) 426-4435; Pet Poison Helpline (855) 764-7661.</p></section>"""
+        intro = POISON_HOLD + '<p class="note" style="font-style:normal"><b>Legal hold:</b> \"Safe\" / yes verdicts on this page are suspended (flag <code>LEGAL_HOLD_CAN_DOGS_EAT_SAFE</code>). No food on this page is confirmed safe for your dog by SnoutsWise.</p>'
+        h1 = "Can my dog eat this? %d foods (Safe verdicts suspended)" % n
+        lead = ("Toxic and caution listings remain for education, but \"Safe\" labels are held. Unknown foods and any ingestion of concern mean contact your veterinarian or an animal poison control line immediately "
+                "(ASPCA APCC 888-426-4435; Pet Poison Helpline 855-764-7661; fees may apply). This tool fails closed: it does not reassure based on unverified inputs.")
+        desc = "Food lookup with Safe verdicts suspended: toxic and caution notes retained; unknown or any ingestion means call your veterinarian or a pet poison control line immediately."
+        related_choc = ("blog/dog-ate-chocolate.html", "Dog ate chocolate? Call a vet")
+        faq = [
+            ("Can dogs eat grapes or raisins?", "No. The ASPCA says grapes and raisins can cause kidney damage in dogs, and the AKC says no amount has been proven safe. Call your vet or a poison line if your dog eats any, even a few."),
+            ("Can dogs eat peanut butter?", "Do not rely on this page for a safe clearance. Check the label for xylitol and contact your veterinarian or a poison line about what was eaten."),
+            ("Can dogs eat cheese?", "Former Safe labels are suspended. Contact your veterinarian about dairy for your dog; some dogs do not digest it well."),
+            ("Can dogs eat avocado?", "The AKC advises against it: the pit, skin and leaves contain persin, which can cause vomiting and diarrhea, the flesh is high in fat, and the pit can cause a blockage. Call a vet or poison line if eaten."),
+            ("Can dogs eat bones?", "Bones are best avoided. The ASPCA warns that bones can injure or block the digestive tract, sometimes needing surgery, and the AKC notes cooked poultry bones splinter. Call a vet if bones were eaten."),
+            ("Can dogs eat bananas, apples and blueberries?", "Former Safe labels are suspended pending qualified review. Any ingestion of concern: contact your veterinarian or a poison control line. Do not treat this page as permission to feed."),
+            ("Is a little garlic or onion OK for dogs?", "No. Onions, garlic, chives and leeks belong to the Allium family, which can damage a dog's red blood cells. Call your vet or a poison line if any were eaten."),
+            ("What should I do if my dog ate something?", "Call your vet, an emergency vet or a pet poison line straight away, even if your dog seems well. Note what was eaten, how much and when, and your dog's weight. Do not try to make your dog vomit unless a vet tells you to. US: ASPCA APCC (888) 426-4435; Pet Poison Helpline (855) 764-7661 (fees may apply)."),
+        ]
+    else:
+        filter_btns = ('<button class="btn" data-f="all">All</button> <button class="btn alt" data-f="no">Toxic (%d)</button> '
+                       '<button class="btn alt" data-f="caution">Caution (%d)</button> <button class="btn alt" data-f="yes">Safe (%d)</button>'
+                       % (counts["no"], counts["caution"], counts["yes"]))
+        how = """<section class="card"><h2>How to read this table</h2><ul>
 <li><span class="no">Toxic</span>: poisonous or physically dangerous. Keep it out of reach; if eaten, call a vet.</li>
 <li><span class="caution">Caution</span>: not usually poisonous, but risky in larger amounts, for some dogs, or when prepared the wrong way. Our sources advise small amounts or avoiding it.</li>
 <li><span class="yes">Safe in moderation</span>: generally safe as an occasional treat when plain (no salt, sugar, butter, onion, garlic or seasoning) and cut into bite sized pieces.</li></ul>
-<p>Treats of any kind should be a small part of the diet, and new foods should be introduced one at a time. Dogs with health conditions, such as pancreatitis, diabetes, kidney disease or food allergies, may need stricter rules; ask your vet. Every verdict above comes from the ASPCA, the American Kennel Club, the Merck Veterinary Manual or Cornell University College of Veterinary Medicine, linked on each row.</p></section>
-""" % (n, counts["no"], counts["caution"], counts["yes"], " &middot; ".join('<a href="#%s">%s</a>' % (slug(c), c) for c in cats), "".join(rows))
+<p>Treats of any kind should be a small part of the diet, and new foods should be introduced one at a time. Dogs with health conditions, such as pancreatitis, diabetes, kidney disease or food allergies, may need stricter rules; ask your vet. Every verdict above comes from the ASPCA, the American Kennel Club, the Merck Veterinary Manual or Cornell University College of Veterinary Medicine, linked on each row.</p></section>"""
+        intro = '<p class="note" style="font-style:normal"><b>Emergency?</b> If your dog has eaten something marked <span class="no">Toxic</span>, call your vet or emergency vet now, with the food, amount and your dog\'s weight to hand. In the US you can also call the ASPCA Animal Poison Control Center on (888) 426-4435.</p>'
+        h1 = "Can my dog eat this? %d foods rated Safe, Caution or Toxic" % n
+        lead = "The foods most dangerous to dogs are chocolate and cocoa, grapes and raisins, onions, garlic and other Alliums, xylitol (in sugar free products), macadamia nuts, alcohol, raw yeast dough and caffeine. Many plain fruits and vegetables, such as apples, blueberries, carrots and green beans, are fine as occasional treats. Search the table below for a verdict and the veterinary or kennel club source behind it."
+        desc = "Look up %d foods: which are toxic to dogs (grapes, chocolate, xylitol, onions), which need caution and which are safe, with sources and what to do if eaten." % n
+        related_choc = ("blog/dog-ate-chocolate.html", "Dog ate chocolate? Dose estimator")
+        faq = [
+            ("Can dogs eat grapes or raisins?", "No. The ASPCA says grapes and raisins can cause kidney damage in dogs, and the AKC says no amount has been proven safe. Call your vet if your dog eats any, even a few."),
+            ("Can dogs eat peanut butter?", "Yes, in small amounts, as long as the label shows it does not contain xylitol. Xylitol can cause a dangerous drop in blood sugar in dogs."),
+            ("Can dogs eat cheese?", "Most dogs can have small amounts of cheese. The AKC suggests lower fat types such as mozzarella or cottage cheese, and some dogs do not digest dairy well."),
+            ("Can dogs eat avocado?", "The AKC advises against it: the pit, skin and leaves contain persin, which can cause vomiting and diarrhea, the flesh is high in fat, and the pit can cause a blockage. The ASPCA notes avocado is most dangerous to birds, rabbits, horses and ruminants."),
+            ("Can dogs eat bones?", "Bones are best avoided. The ASPCA warns that bones can injure or block the digestive tract, sometimes needing surgery, and the AKC notes cooked poultry bones splinter."),
+            ("Can dogs eat bananas, apples and blueberries?", "Yes. The AKC lists all three as safe treats in moderation. Remove apple cores and seeds, and remember bananas are high in sugar."),
+            ("Is a little garlic or onion OK for dogs?", "No. Onions, garlic, chives and leeks belong to the Allium family, which can damage a dog's red blood cells. The AKC says garlic is significantly more toxic to dogs than the other Alliums and that signs can be delayed for days."),
+            ("What should I do if my dog ate something toxic?", "Call your vet, an emergency vet or a pet poison line straight away, even if your dog seems well. Note what was eaten, how much and when, and your dog's weight. Do not try to make your dog vomit unless a vet tells you to."),
+        ]
+    body = """
+%s
+<div class="tool"><label for="q">Search %d foods</label><input id="q" class="search" type="search" placeholder="Type a food, e.g. grapes, cheese, peanut butter" autocomplete="off">
+<div class="row" style="margin-top:.6rem" role="group" aria-label="Filter by verdict">%s</div><p id="count" class="note" aria-live="polite"></p></div>
+<nav class="jump" aria-label="Jump to category"><b>Jump to:</b> %s</nav>
+<div class="tablewrap"><table id="foods"><thead><tr><th>Food</th><th>Verdict</th><th>What to do, why, and sources</th></tr></thead><tbody>%s</tbody></table></div>
+%s
+""" % (intro, n, filter_btns, " &middot; ".join('<a href="#%s">%s</a>' % (slug(c), c) for c in cats), "".join(rows), how)
     script = """(function(){var q=document.getElementById('q'),f='all',rows=[].slice.call(document.querySelectorAll('#foods tbody tr')),c=document.getElementById('count');
 function run(){var t=q.value.trim().toLowerCase(),shown=0;rows.forEach(function(r){if(r.classList.contains('cat')){r.hidden=!!t||f!='all';return}var ok=(!t||r.textContent.toLowerCase().indexOf(t)>-1)&&(f=='all'||r.dataset.v==f);r.hidden=!ok;if(ok)shown++});c.textContent=shown+' food'+(shown==1?'':'s')+' shown'}
 q.addEventListener('input',run);[].forEach.call(document.querySelectorAll('[data-f]'),function(b){b.addEventListener('click',function(){f=b.dataset.f;[].forEach.call(document.querySelectorAll('[data-f]'),function(x){x.className='btn'+(x==b?'':' alt')});run()})});
 var h=location.hash.slice(1);if(h){var e=document.getElementById(h);if(e&&!e.classList.contains('cat'))e.style.outline='3px solid #A13D14'}run()})();"""
-    faq = [
-        ("Can dogs eat grapes or raisins?", "No. The ASPCA says grapes and raisins can cause kidney damage in dogs, and the AKC says no amount has been proven safe. Call your vet if your dog eats any, even a few."),
-        ("Can dogs eat peanut butter?", "Yes, in small amounts, as long as the label shows it does not contain xylitol. Xylitol can cause a dangerous drop in blood sugar in dogs."),
-        ("Can dogs eat cheese?", "Most dogs can have small amounts of cheese. The AKC suggests lower fat types such as mozzarella or cottage cheese, and some dogs do not digest dairy well."),
-        ("Can dogs eat avocado?", "The AKC advises against it: the pit, skin and leaves contain persin, which can cause vomiting and diarrhea, the flesh is high in fat, and the pit can cause a blockage. The ASPCA notes avocado is most dangerous to birds, rabbits, horses and ruminants."),
-        ("Can dogs eat bones?", "Bones are best avoided. The ASPCA warns that bones can injure or block the digestive tract, sometimes needing surgery, and the AKC notes cooked poultry bones splinter."),
-        ("Can dogs eat bananas, apples and blueberries?", "Yes. The AKC lists all three as safe treats in moderation. Remove apple cores and seeds, and remember bananas are high in sugar."),
-        ("Is a little garlic or onion OK for dogs?", "No. Onions, garlic, chives and leeks belong to the Allium family, which can damage a dog's red blood cells. The AKC says garlic is significantly more toxic to dogs than the other Alliums and that signs can be delayed for days."),
-        ("What should I do if my dog ate something toxic?", "Call your vet, an emergency vet or a pet poison line straight away, even if your dog seems well. Note what was eaten, how much and when, and your dog's weight. Do not try to make your dog vomit unless a vet tells you to."),
-    ]
     page("can-dogs-eat.html", "Foods Dogs Can and Can't Eat: %d Foods Checked | SnoutsWise" % n,
-         "Look up %d foods: which are toxic to dogs (grapes, chocolate, xylitol, onions), which need caution and which are safe, with sources and what to do if eaten." % n,
-         body, h1="Can my dog eat this? %d foods rated Safe, Caution or Toxic" % n,
-         lead="The foods most dangerous to dogs are chocolate and cocoa, grapes and raisins, onions, garlic and other Alliums, xylitol (in sugar free products), macadamia nuts, alcohol, raw yeast dough and caffeine. Many plain fruits and vegetables, such as apples, blueberries, carrots and green beans, are fine as occasional treats. Search the table below for a verdict and the veterinary or kennel club source behind it.",
-         faq=faq, sources=src("aspca_foods", "akc_food", "akc_fruit", "merck_choc", "merck_xyl", "merck_foodpet", "cornell_xyl"),
-         related=[("blog/dog-ate-chocolate.html", "Dog ate chocolate? Dose estimator"), ("health.html#poisoning", "Poisoning: first steps"), ("care.html#feeding", "Feeding your dog"), ("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("blog/is-my-dog-overweight.html", "Is my dog overweight?"), ("faq.html", "Dog FAQ")],
-         crumbs=[("index.html", "Home"), ("can-dogs-eat.html", "Can dogs eat this?")], script=script)
+         desc, body, h1=h1, lead=lead, faq=faq, sources=src("aspca_foods", "akc_food", "akc_fruit", "merck_choc", "merck_xyl", "merck_foodpet", "cornell_xyl"),
+         related=[related_choc, ("health.html#poisoning", "Poisoning: first steps"), ("care.html#feeding", "Feeding your dog"), ("how-much-to-feed-a-dog.html", "How much to feed a dog"), ("blog/is-my-dog-overweight.html", "Is my dog overweight?"), ("faq.html", "Dog FAQ")],
+         crumbs=[("index.html", "Home"), ("can-dogs-eat.html", "Can dogs eat this?")], script=script,
+         updated="2027-01-01")
 
 # ------------------------------------------------------------------ AGE CALCULATOR
 def human_age(d):
@@ -827,7 +880,7 @@ def trust(page):
 <li>Each page shows when it was last updated. We review pages when guidelines change.</li></ul>
 <p>The rules for sources, corrections and images are written out on the <a href="{R}editorial/">editorial and sourcing policy</a>.</p>
 <h2>Money</h2>
-<p>The site is free to read. It may show advertising through Google AdSense. It carries no sponsored content or affiliate links, and ads never change what we write. Details are in our <a href="{R}disclaimer.html">disclaimer</a> and in our <a href="{R}privacy.html">privacy policy</a>. See also our <a href="{R}terms.html">terms of use</a>.</p>
+<p>The site is free to read. Google AdSense and nonessential tracking are disabled while child-directed games and classroom materials are offered (see our <a href="{R}privacy.html#children">privacy policy</a>). It carries no sponsored content or affiliate links. Details are in our <a href="{R}disclaimer.html">disclaimer</a> and <a href="{R}terms.html">terms of use</a>.</p>
 <h2>Corrections</h2>
 <p>Spotted an error or an outdated guideline? Please email <a href="mailto:joshuaofisrael@gmail.com">joshuaofisrael@gmail.com</a> or use the <a href="{R}contact.html">contact form</a> with the page and the source, and we will check and correct it.</p>
 """, h1="About SnoutsWise", kind="webpage",
@@ -862,32 +915,41 @@ def trust(page):
          h1="Thanks for your message", kind="webpage", index=False, nav="contact.html")
 
     page("privacy.html", "Privacy Policy | SnoutsWise",
-         "How Joshua Israel Ventures LLC handles data on SnoutsWise: hosting logs, Google Fonts, the contact form, cookieless Cloudflare Web Analytics, opt in Google Analytics 4, and Google AdSense advertising and cookies.",
+         "How Joshua Israel Ventures LLC handles data on SnoutsWise: child-directed games and classroom pages, hosting logs, Google Fonts, the contact form, and the current hold that disables GA4, AdSense and nonessential tracking.",
          """
-<p class="meta">Last updated 28 October 2026</p>
+<p class="meta">Last updated 1 January 2027</p>
 <p class="op">&copy; 2026 Joshua Israel Ventures LLC. All rights reserved. SnoutsWise is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company.</p>
 <h2>Who we are</h2><p>SnoutsWise is a brand of Joshua Israel Ventures LLC. Joshua Israel Ventures LLC owns and operates snoutswise.com and is the data controller for personal information collected through it ("we", "us"). Contact: <a href="mailto:joshuaofisrael@gmail.com">joshuaofisrael@gmail.com</a>.</p>
+<h2 id="children">Children, games and classroom materials</h2>
+<p>Parts of SnoutsWise are directed to children and classrooms, including the free <a href="{R}games/">games</a> (Snack or Nope?, Wag Signals, Fetch Spotter; age ranges described on those pages as starting from about 4 or 6) and the <a href="{R}teachers/">teachers</a> worksheets and fact sheets. Because those portions are child-directed / classroom-facing, and until a specialist COPPA classification and compliant implementation are established:</p>
+<ul>
+<li>Google Analytics 4, Google AdSense, Cloudflare Web Analytics, personalized advertising and other nonessential tracking are <b>disabled sitewide</b> (legal hold <code>LEGAL_HOLD_NONESSENTIAL_TRACKING</code>).</li>
+<li>We do not create child accounts, and we do not knowingly collect child identifiers (names, emails, photos, persistent device IDs for tracking, or similar) through games or classroom materials.</li>
+<li>Games may store a best score only in the browser's localStorage on the device; that value is not sent to us and is not a child identifier.</li>
+<li>The optional adult <a href="{R}contact.html">contact form</a> is not for children under 13. Do not submit a child's name, email or other personal information through it.</li>
+</ul>
+<p>This description documents the child-directed portions for operators and reviewers. It is not a claim of legal compliance.</p>
 <h2>What we collect today</h2>
 <ul><li><b>Hosting server logs.</b> The site is hosted on GitHub Pages, run by GitHub, Inc. When you visit, GitHub's servers may automatically log technical information such as your IP address, browser type, the page requested and the time, for security and to keep the service running. We do not receive these logs. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>.</li>
 <li><b>Fonts.</b> Pages load the Fredoka and Nunito fonts from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). To deliver them, your browser connects to Google's servers, which receive your IP address and browser information. See <a href="https://developers.google.com/fonts/faq/privacy" rel="noopener">Google Fonts privacy information</a> and <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</li>
-<li><b>Contact form.</b> If you use the <a href="{R}contact.html">contact form</a>, your name, email address, chosen topic and message are sent through FormSubmit (formsubmit.co) to our email inbox, which is a Gmail account provided by Google. We use them only to read and reply to your message.</li>
+<li><b>Contact form (adults).</b> If you use the <a href="{R}contact.html">contact form</a>, your name, email address, chosen topic and message are sent through FormSubmit (formsubmit.co) to our email inbox, which is a Gmail account provided by Google. We use them only to read and reply to your message. Do not include information about a child under 13.</li>
 <li><b>Email.</b> If you email us directly, we receive your email address and whatever you include in the message.</li></ul>
-<h2>Analytics</h2><p>We use Cloudflare Web Analytics to count visits and see which pages are popular. It is cookieless: it sets no cookies, does not use local storage, and does not fingerprint visitors or track them across sites. Cloudflare processes basic request data such as the page URL, referrer, browser type and approximate country to produce aggregate statistics. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p><h2 id="analytics">Google Analytics 4 (only if you accept)</h2><p>We also use Google Analytics 4, a service of Google LLC, to understand how visitors use SnoutsWise so we can improve it. Google Analytics does not load until you click <b>Accept</b> in our analytics banner. If you click <b>Decline</b>, or make no choice, it is not loaded and sets no cookies.</p><p><b>What it collects.</b> Usage data such as the pages you view, time on page, how you arrived (for example a search engine or a link) and clicks on the site, plus device data such as browser, operating system, screen size, language and approximate location (city or country) derived from your IP address. Google Analytics 4 does not log or store IP addresses. We see this only as aggregate reports, we do not use it to identify you, and we do not use it for advertising.</p><p><b>Cookies.</b> If you accept, Google Analytics sets first party cookies named <code>_ga</code> and <code>_ga_GRC8LBNEX4</code>, which last up to two years and let it tell repeat visits apart. Your choice itself is stored in your browser's local storage as <code>mtm-analytics-consent</code>.</p><p><b>Consent.</b> We use Google Consent Mode. For visitors in the European Economic Area, the UK and Switzerland, analytics and advertising storage start as denied by default, and Google's consent message described below controls advertising choices. For every visitor, analytics storage stays denied until you accept our banner. You can change your mind at any time with the <a href="{R}privacy.html#analytics" data-consent-open>Cookie settings</a> link at the bottom of every page, which shows the banner again; choosing Decline then removes the Google Analytics cookies.</p><p><b>Opt out.</b> You can also block Google Analytics on every website with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt out browser add on</a>. See <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a> and <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p><h2>Advertising</h2><p>Joshua Israel Ventures LLC may show ads on SnoutsWise through Google AdSense. Google and its partners use cookies and similar technologies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies lets it and its partners show ads to you based on your visit to this site and other sites on the internet. To learn how Google uses data when you use our site, and how to opt out of personalized advertising, see <a href="https://policies.google.com/technologies/ads" rel="noopener">How Google uses information from sites or apps that use our services</a>. You can also opt out of many third party advertising cookies at <a href="https://www.aboutads.info/choices" rel="noopener">aboutads.info/choices</a>.</p>
-<h2>Google advertising cookies and your choices</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="nofollow noopener">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor’s use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how Google uses information from sites or apps that use its services</a>.</p>
-<p><b>California residents (CCPA).</b> You can opt out of the sale or sharing of your personal information for advertising through the Google and aboutads.info links above, and by emailing us. We do not otherwise sell personal information.</p>
-<p><b>Visitors in the EU, UK and Switzerland.</b> Google shows you a consent choice about cookies and personalized ads. You can accept, decline or change your choice there, and ads will respect it. Our own analytics banner covers Google Analytics only.</p>
-<h2>What we do not use</h2><p>The site has no user accounts and sets no cookies of its own, apart from the Google Analytics cookies described above if you accept them. Apart from Google AdSense, described above, it uses no advertising networks, and it has no affiliate links or affiliate cookies. If we add any, we will update this policy before they go live.</p>
-<h2>How we use and share information</h2><p>We use contact form messages and emails only to respond to you and to improve or correct the site. We do not sell personal information. Advertising through Google AdSense is described in the Advertising section above. The service providers named above (GitHub, Cloudflare, Google and FormSubmit) process data on our behalf or as part of delivering their services, under their own privacy terms.</p>
+<h2 id="analytics">Analytics and advertising (currently disabled)</h2>
+<p>Measurement IDs for Google Analytics 4 (<code>G-GRC8LBNEX4</code>) and Cloudflare Web Analytics remain in site configuration for a possible future re-enable after review, but <b>the gtag.js script, AdSense / adsbygoogle scripts, Cloudflare insights beacon and consent banner that would load GA4 are not served</b> while the nonessential-tracking hold is active. The site does not show personalized ads. There is no analytics Accept path that loads tracking in this build.</p>
+<p>If tracking or advertising is ever re-enabled, this policy will be updated first, Consent Mode defaults will remain denied until a valid choice, page_location will be stripped of query strings and personal fields, and a Google-certified CMP will be required before personalized AdSense in the EEA/UK/CH.</p>
+<p><b>California residents (CCPA).</b> We do not sell personal information. Because advertising and analytics tags are disabled, there is no ad-tech sale or sharing through this site in the current build. Email us with privacy requests.</p>
+<h2>What we do not use (current build)</h2><p>The site has no user accounts and sets no first-party analytics or advertising cookies. It does not load Google Analytics 4, Google AdSense or the Cloudflare Web Analytics beacon. It has no affiliate links or affiliate cookies. If we add any, we will update this policy before they go live.</p>
+<h2>How we use and share information</h2><p>We use contact form messages and emails only to respond to you and to improve or correct the site. We do not sell personal information. The service providers named above (GitHub, Google Fonts/FormSubmit/Gmail as used for fonts or mail delivery) process data as part of delivering their services, under their own privacy terms.</p>
 <h2>How long we keep it</h2><p>We keep messages only as long as needed to deal with them and then delete them. Email us at any time to ask us to delete your message.</p>
 <h2>Third party links</h2><p>Pages link to outside sources such as veterinary manuals and kennel clubs. Their own privacy policies apply when you visit them.</p>
-<h2>Children</h2><p>The site is general information for a general audience and does not knowingly collect personal information from children under 13.</p>
 <h2>Your rights</h2><p>Depending on where you live, you may have rights to access, correct or delete personal data we hold about you, or to object to how we use it. Email <a href="mailto:joshuaofisrael@gmail.com">joshuaofisrael@gmail.com</a> and we will respond.</p>
 <h2>Games</h2><p>Our <a href="{R}games/">games</a> save your best score in your own browser (localStorage) so you can try to beat it. It stays on your device, is never sent to us, and contains no personal information. Clear your browser's site data to remove it.</p>
-<h2>Photos</h2><p>Photos on the site are stored on our own pages (self hosted), so viewing them does not contact any other service. See <a href="{R}credits/">photo credits</a>.</p>
+<h2>Photos</h2><p>Photos on the site are stored on our own pages (self hosted), so viewing them does not contact any other service. See <a href="{R}credits/">photo credits</a> and the image licence manifest in the repository.</p>
 <h2>Changes and governing law</h2><p>We will post any changes on this page with a new date. This policy forms part of our <a href="{R}terms.html">terms of use</a>, which are governed by the laws of the State of Florida.</p>
 """, h1="Privacy policy", kind="webpage",
-         related=[("terms.html", "Terms of use"), ("disclaimer.html", "Disclaimer"), ("contact.html", "Contact us")],
-         crumbs=[("index.html", "Home"), ("privacy.html", "Privacy")])
+         related=[("terms.html", "Terms of use"), ("disclaimer.html", "Disclaimer"), ("contact.html", "Contact us"), ("games/", "Games"), ("teachers/", "Teachers")],
+         crumbs=[("index.html", "Home"), ("privacy.html", "Privacy")],
+         updated="2027-01-01")
 
     page("terms.html", "Terms of Use | SnoutsWise",
          "Terms of use for SnoutsWise, owned and operated by Joshua Israel Ventures LLC: general information only, no warranties, limitation of liability, Florida law.",
@@ -895,7 +957,7 @@ def trust(page):
 <p class="meta">Last updated 27 October 2026</p>
 <p class="op">&copy; 2026 Joshua Israel Ventures LLC. All rights reserved. SnoutsWise is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company.</p>
 <h2>Who you are dealing with</h2><p>These terms of use govern your use of snoutswise.com (the "site"). The site is owned and operated by Joshua Israel Ventures LLC ("we", "us", "our"), which is the contracting party for everything on the site. SnoutsWise is a brand owned by Joshua Israel Ventures LLC; it is not a separate company. By using the site you agree to these terms. If you do not agree, please do not use the site.</p>
-<h2>General information only, not professional advice</h2><p>Everything on the site, including articles, the food table, the dog age calculator, the feeding calculator and the chocolate dose estimator, is general educational information about dogs. It is not veterinary, medical or other professional advice, and it is not a substitute for an examination by a vet who knows your dog. Using the site does not create a veterinarian, client and patient relationship or any other professional relationship. If your dog may be ill, injured or poisoned, contact your vet or an emergency vet straight away. See our <a href="{R}disclaimer.html">disclaimer</a>.</p>
+<h2>General information only, not professional advice</h2><p>Everything on the site, including articles, the food table, the dog age calculator and the feeding calculator, is general educational information about dogs. The chocolate toxicity estimator and food-table \"Safe\" verdicts are under a reversible legal hold and must not be used as clearance that an exposure is harmless. The site is not veterinary, medical or other professional advice, and it is not a substitute for an examination by a vet who knows your dog. Using the site does not create a veterinarian, client and patient relationship or any other professional relationship. If your dog may be ill, injured or poisoned, contact your vet or an emergency vet straight away. See our <a href="{R}disclaimer.html">disclaimer</a>.</p>
 <h2>Our content</h2><p>The text, illustrations, design, and the SnoutsWise name and logo are owned by Joshua Israel Ventures LLC unless stated otherwise. You are welcome to link to any page and to quote short passages with a credit and a link back. Please do not republish substantial parts of the site without our written permission.</p>
 <h2>Using the site</h2><p>Do not use the site for any unlawful purpose or try to disrupt it or the services that host it.</p>
 <h2>Links to other sites</h2><p>We link to outside sources so you can check our facts. We do not control those sites and are not responsible for their content, availability or privacy practices.</p>
@@ -911,12 +973,12 @@ def trust(page):
     page("disclaimer.html", "Disclaimer | SnoutsWise",
          "SnoutsWise disclaimer: general information only, no vet relationship, what to do in an emergency, and our advertising and affiliate disclosure.",
          """
-<p class="meta">Last updated 27 October 2026</p>
-<p class="call"><b>Emergency? Call your vet, an emergency vet, or the ASPCA Animal Poison Control Center: <a href="tel:+18884264435">(888) 426-4435</a></b>. Outside the US, call your vet or local emergency vet.</p>
+<p class="meta">Last updated 1 January 2027</p>
+<p class="call"><b>Emergency? Call your vet, an emergency vet, or a US poison line: ASPCA Animal Poison Control Center <a href="tel:+18884264435">(888) 426-4435</a>; Pet Poison Helpline <a href="tel:+18557647661">(855) 764-7661</a></b> (fees may apply). Outside the US, call your vet or local emergency vet.</p>
 <h2>Accuracy</h2><p>We research every page and link the veterinary, welfare and kennel club sources it relies on, and we review pages when guidance changes. Even so, information can be incomplete, out of date or wrong, guidelines differ between organizations and countries, and every dog is different. Joshua Israel Ventures LLC makes no guarantee that the content is accurate, complete or suitable for your dog. Please check the linked sources and ask your vet before acting on anything you read here. If you spot an error, <a href="{R}contact.html">tell us</a>.</p>
 <h2>No vet or professional relationship</h2><p>We are not veterinarians. Reading the site, using its tools or contacting us does not create a veterinarian, client and patient relationship or any other professional relationship. Do not delay getting veterinary care, or ignore advice from your vet, because of something you read on SnoutsWise. For behavior problems such as aggression, ask your vet or a qualified veterinary behaviorist.</p>
-<h2>Tools and calculators</h2><p>The food table, dog age calculator, feeding calculator and chocolate dose estimator give general estimates for information only. They cannot account for your dog's health, the exact product eaten or other factors a vet would consider.</p>
-<h2>Affiliate and advertising disclosure</h2><p>SnoutsWise may show advertising served by Google AdSense, which is labelled as advertising and is separate from our content. We have no affiliate links or sponsored content, and we are not paid to mention any product, organization or website. If that changes, we will add a clear disclosure, as required by the US Federal Trade Commission, on the affected pages and update this page and our <a href="{R}privacy.html">privacy policy</a>.</p>
+<h2>Tools and calculators</h2><p>The food table, dog age calculator and feeding calculator give general educational information only. \"Safe\" food verdicts and the chocolate dose estimator are under a reversible legal hold and do not reassure that an exposure is harmless. They cannot account for your dog's health, the exact product eaten or other factors a vet would consider. Unknown or any ingestion of concern: contact your veterinarian or a poison line immediately.</p>
+<h2>Affiliate and advertising disclosure</h2><p>Google AdSense and personalized advertising are disabled sitewide while the COPPA / child-directed privacy hold is active. We have no affiliate links or sponsored content, and we are not paid to mention any product, organization or website. If advertising returns, we will add a clear disclosure, as required by the US Federal Trade Commission, on the affected pages and update this page and our <a href="{R}privacy.html">privacy policy</a> first.</p>
 <p class="op">&copy; 2026 Joshua Israel Ventures LLC. All rights reserved. SnoutsWise is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company.</p>
 <h2>Who is responsible</h2><p>SnoutsWise is a brand of Joshua Israel Ventures LLC, which owns and operates the site. Use of the site is also governed by our <a href="{R}terms.html">terms of use</a>, under the laws of the State of Florida. Contact: <a href="mailto:joshuaofisrael@gmail.com">joshuaofisrael@gmail.com</a>.</p>
 """, h1="Disclaimer", kind="webpage",
@@ -964,8 +1026,8 @@ def trust(page):
 <h2>Images</h2>
 <p>A picture is either an AI generated illustration, labelled as such and linked to the <a href="{R}image-policy/">image policy</a>, or a licensed photograph credited on <a href="{R}credits/">photo credits</a>. We do not present a picture of a real person as a news photo of an event.</p>
 <h2>Corrections and ads</h2>
-<p>If a source has moved or a sentence is wrong, use the <a href="{R}contact.html">contact form</a> and name the page and the source. We check it and correct the page. The site may show Google AdSense advertising. The ads are separate from the article and do not change the words. There are no affiliate links. See the <a href="{R}disclaimer.html">disclaimer</a> and the <a href="{R}privacy.html">privacy policy</a>.</p>
-<p class="meta">Last updated 20 November 2026.</p>
+<p>If a source has moved or a sentence is wrong, use the <a href="{R}contact.html">contact form</a> and name the page and the source. We check it and correct the page. Google AdSense is disabled while games and classroom materials are treated as child-directed. There are no affiliate links. See the <a href="{R}disclaimer.html">disclaimer</a> and the <a href="{R}privacy.html">privacy policy</a>.</p>
+<p class="meta">Last updated 1 January 2027.</p>
 """, h1="Editorial and sourcing policy", kind="webpage",
          lead="How SnoutsWise decides what to publish, which documents count as a source, and how to ask for a correction.",
          related=[("about.html", "About SnoutsWise"), ("contact.html", "Contact us"), ("image-policy/", "Image policy"), ("research/", "Research behind the site")],
@@ -996,13 +1058,15 @@ else msg='<b>Seizure range</b>: Merck says seizures can occur at 60 mg/kg or mor
 o.innerHTML='Estimated dose: <b>'+Math.round(d)+' mg of methylxanthines per kg</b> of body weight. '+msg}
 [w,wu,t,pc,a,au].forEach(function(e){e.addEventListener('input',run);e.addEventListener('change',run)});run()})();"""
 
-def blog(page):
-    # 1 chocolate
-    post(page, "dog-ate-chocolate", "My Dog Ate Chocolate: How Much Is Dangerous? | SnoutsWise",
-         "Dog ate chocolate? Estimate the theobromine dose from chocolate type and your dog's weight with Merck Veterinary Manual figures, plus warning signs.",
-         "My dog ate chocolate: how much is dangerous?",
-         "Chocolate is dangerous because it contains theobromine and caffeine, and the risk depends on the type of chocolate and your dog's weight. The Merck Veterinary Manual says mild signs can appear at about 20 mg of these compounds per kg of body weight, heart problems at 40 to 50 mg/kg and seizures at 60 mg/kg or more; cocoa powder and baking chocolate are by far the most concentrated. If your dog has eaten chocolate, call your vet now and use the estimator below to give them the numbers.",
-         """
+CHOC_HOLD_TOOL = """
+<div class="tool" id="chocolate-estimator-hold"><h2 style="margin-top:0">Chocolate toxicity estimator: suspended</h2>
+<p class="call"><b>Any chocolate or cocoa ingestion:</b> contact your veterinarian or an animal poison control line <b>immediately</b>. Do not use this page to estimate whether an amount is safe. Unverified product labels and home measurements are not enough for reassurance.</p>
+<p><b>US 24-hour poison help (consultation fees may apply):</b> ASPCA Animal Poison Control Center <a href="tel:+18884264435">(888) 426-4435</a>; Pet Poison Helpline <a href="tel:+18557647661">(855) 764-7661</a>.</p>
+<p><b>Outside the US:</b> call your nearest vet or emergency vet now.</p>
+<p class="note">Legal hold flag <code>LEGAL_HOLD_CHOCOLATE_ESTIMATOR</code>. Prior interactive estimator preserved under <code>_legal_hold/chocolate_estimator.js</code> and is not served while this hold is active.</p></div>
+"""
+
+CHOC_ACTIVE_TOOL = """
 <div class="tool"><h2 style="margin-top:0">Chocolate dose estimator</h2>
 <div class="row"><div><label for="cw">Dog's weight</label><input id="cw" type="number" min="0" step="0.1" value="10" style="width:7rem"> <select id="cwu" aria-label="Weight unit"><option value="kg">kg</option><option value="lb">lb</option></select></div>
 <div><label for="ct">Type of chocolate</label><select id="ct"><option value="milk">Milk chocolate</option><option value="dark">Dark or semisweet chocolate</option><option value="baking">Unsweetened baking chocolate</option><option value="cocoa">Cocoa powder</option><option value="pct">Bar with cocoa % on label</option><option value="white">White chocolate</option></select></div>
@@ -1010,6 +1074,37 @@ def blog(page):
 <div><label for="ca">Amount eaten</label><input id="ca" type="number" min="0" step="1" value="50" style="width:7rem"> <select id="cau" aria-label="Amount unit"><option value="g">grams</option><option value="oz">ounces</option></select></div></div>
 <p class="result" id="cout" aria-live="polite"></p>
 <p class="note">An estimate only, using average methylxanthine levels from the Merck Veterinary Manual. Real products vary, and some dogs react at lower doses. It does not replace a vet. In the US, the ASPCA Animal Poison Control Center is on (888) 426-4435.</p></div>
+"""
+
+def blog(page):
+    # 1 chocolate
+    choc_hold = _legal_holds.LEGAL_HOLD_CHOCOLATE_ESTIMATOR
+    choc_tool = CHOC_HOLD_TOOL if choc_hold else CHOC_ACTIVE_TOOL
+    choc_lead = ("Chocolate contains theobromine and caffeine and can poison dogs. "
+                 "The interactive dose estimator on this page is suspended. "
+                 "Any chocolate or cocoa ingestion means contact your veterinarian or an animal poison control line immediately "
+                 "(ASPCA APCC 888-426-4435; Pet Poison Helpline 855-764-7661; fees may apply). "
+                 "This page does not estimate whether an amount is safe.") if choc_hold else (
+                 "Chocolate is dangerous because it contains theobromine and caffeine, and the risk depends on the type of chocolate and your dog's weight. "
+                 "The Merck Veterinary Manual says mild signs can appear at about 20 mg of these compounds per kg of body weight, heart problems at 40 to 50 mg/kg and seizures at 60 mg/kg or more; "
+                 "cocoa powder and baking chocolate are by far the most concentrated. If your dog has eaten chocolate, call your vet now and use the estimator below to give them the numbers.")
+    choc_desc = ("Dog ate chocolate? The dose estimator is suspended: call your veterinarian or ASPCA APCC / Pet Poison Helpline immediately. Educational notes on chocolate toxicosis remain."
+                 if choc_hold else
+                 "Dog ate chocolate? Estimate the theobromine dose from chocolate type and your dog's weight with Merck Veterinary Manual figures, plus warning signs.")
+    choc_faq = ([
+        ("Can a small piece of chocolate kill a dog?", "Do not use this page to decide. Any chocolate ingestion: contact your veterinarian or a poison control line immediately. Product type, amount and your dog's size must be assessed by a professional."),
+        ("How long after eating chocolate will a dog get sick?", "The Merck Veterinary Manual says signs usually appear 6 to 12 hours after ingestion, and in severe cases can last up to 72 hours. Call for help now rather than waiting for signs."),
+        ("Is white chocolate safe for dogs?", "This site does not label white chocolate as safe. Fat and sugar can still cause problems. Contact your veterinarian or a poison line about what was eaten."),
+    ] if choc_hold else [
+        ("Can a small piece of chocolate kill a dog?", "A small piece of milk chocolate is unlikely to be fatal for a medium or large dog, but the risk rises sharply with darker chocolate, cocoa powder and smaller dogs. Merck says mild signs can start at about 20 mg/kg, so always calculate the dose and call your vet."),
+        ("How long after eating chocolate will a dog get sick?", "The Merck Veterinary Manual says signs usually appear 6 to 12 hours after ingestion, and in severe cases can last up to 72 hours."),
+        ("Is white chocolate safe for dogs?", "White chocolate contains only negligible amounts of theobromine, so it is very unlikely to cause stimulant poisoning, but its fat and sugar can still upset the stomach and may trigger pancreatitis in susceptible dogs."),
+    ])
+    post(page, "dog-ate-chocolate", "My Dog Ate Chocolate: How Much Is Dangerous? | SnoutsWise",
+         choc_desc,
+         "My dog ate chocolate: how much is dangerous?",
+         choc_lead,
+         choc_tool + """
 <h2>What to do right now</h2>
 <ol><li><b>Work out what and how much.</b> Find the wrapper. Note the type of chocolate (or the cocoa percentage), roughly how much is missing, and when it was eaten.</li>
 <li><b>Weigh your dog</b> or use its last weight from the vet.</li>
@@ -1026,9 +1121,9 @@ def blog(page):
 <tr><td>Milk chocolate</td><td>2.3 mg/g (64 mg/oz)</td><td class="caution">Moderate</td></tr>
 <tr><td>White chocolate</td><td>0.04 mg/g (1.1 mg/oz)</td><td class="caution">Negligible stimulant, but fatty</td></tr>
 </tbody></table></div>
-<p>For bars labeled with a cocoa percentage, Merck's method is to multiply the percentage by the figure for unsweetened chocolate: a 70 percent bar has about 0.70 &times; 15.5 = roughly 10.9 mg per gram. The estimator above does the same.</p>
+<p>For bars labeled with a cocoa percentage, Merck's method is to multiply the percentage by the figure for unsweetened chocolate: a 70 percent bar has about 0.70 &times; 15.5 = roughly 10.9 mg per gram. """ + ("A home calculator based on these averages is suspended; give product details to your veterinarian or a poison line." if choc_hold else "The estimator above does the same.") + """</p>
 <h2>A worked example</h2>
-<p>A 10 kg (22 lb) dog eats 50 g (about 1.8 oz) of milk chocolate. That is 50 &times; 2.3 = 115 mg of methylxanthines, or 11.5 mg per kg: below the level at which Merck says mild signs typically start, but still worth a call to the vet. If the same dog ate 50 g of 70 percent dark chocolate, the dose would be about 50 &times; 10.9 &divide; 10 = roughly 54 mg/kg, in the range where Merck says heart effects occur. That is an emergency. Merck also gives a rule of thumb that about 1 oz of milk chocolate per pound of body weight (62 g/kg) is potentially lethal.</p>
+<p>""" + ("These Merck averages illustrate why darker chocolate and smaller dogs raise concern. They are not a clearance tool. Call a veterinarian or poison line with the product and amount rather than calculating at home whether an exposure is safe." if choc_hold else "A 10 kg (22 lb) dog eats 50 g (about 1.8 oz) of milk chocolate. That is 50 &times; 2.3 = 115 mg of methylxanthines, or 11.5 mg per kg: below the level at which Merck says mild signs typically start, but still worth a call to the vet. If the same dog ate 50 g of 70 percent dark chocolate, the dose would be about 50 &times; 10.9 &divide; 10 = roughly 54 mg/kg, in the range where Merck says heart effects occur. That is an emergency. Merck also gives a rule of thumb that about 1 oz of milk chocolate per pound of body weight (62 g/kg) is potentially lethal.") + """</p>
 <h2>Signs of chocolate poisoning</h2>
 <p>According to Merck, early signs include increased thirst, vomiting, diarrhea, a swollen belly and restlessness. These can progress to hyperactivity, increased urination, wobbliness, rigid muscles, tremors and seizures, along with a fast heart rate, abnormal heart rhythms, rapid breathing, high body temperature and, in severe cases, collapse or coma. In severe cases signs can last up to 72 hours. The high fat content of chocolate can also trigger pancreatitis in susceptible dogs.</p>
 <h2>How vets treat it</h2>
@@ -1039,12 +1134,11 @@ def blog(page):
 <li>Avoid cocoa bean hull mulch in gardens your dog uses.</li>
 <li>Check other foods for chocolate, coffee and xylitol in our <a href="{R}can-dogs-eat.html">Can dogs eat this?</a> table.</li></ul>
 """,
-         faq=[("Can a small piece of chocolate kill a dog?", "A small piece of milk chocolate is unlikely to be fatal for a medium or large dog, but the risk rises sharply with darker chocolate, cocoa powder and smaller dogs. Merck says mild signs can start at about 20 mg/kg, so always calculate the dose and call your vet."),
-              ("How long after eating chocolate will a dog get sick?", "The Merck Veterinary Manual says signs usually appear 6 to 12 hours after ingestion, and in severe cases can last up to 72 hours."),
-              ("Is white chocolate safe for dogs?", "White chocolate contains only negligible amounts of theobromine, so it is very unlikely to cause stimulant poisoning, but its fat and sugar can still upset the stomach and may trigger pancreatitis in susceptible dogs.")],
+         faq=choc_faq,
          sources=src("merck_choc", "aspca_foods"),
          related=[("can-dogs-eat.html", "Can dogs eat this? food table"), ("health.html#poisoning", "Poisoning: first steps"), ("health.html#emergency", "When to call a vet now"), ("care.html#home", "Household hazards")],
-         script=CHOC_JS)
+         script=("" if choc_hold else CHOC_JS),
+         updated="2027-01-01")
 
     # 2 socialization
     post(page, "puppy-socialization-window", "Puppy Socialization Window: When It Closes | SnoutsWise",

@@ -47,12 +47,13 @@ figure.photo figcaption{font-size:.82rem;color:var(--muted);padding:.4rem .5rem 
 table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;padding:.55rem .65rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--head);background:#EEF2FF}
 thead th{background:#E3E9FF}tr.cat th{background:#FFF7B8;color:var(--ink)}
 /* verdict badges: shape + icon + word + colour, AA */
-.no,.caution,.yes{font-weight:700}td.no{color:#B3001E}td.caution{color:#6B4A00}td.yes{color:#0A7A3A}
-span.no,span.caution,span.yes{display:inline-block;padding:.08rem .65rem;border-radius:999px;line-height:1.5;white-space:nowrap;font-style:normal}
+.no,.caution,.yes,.unknown{font-weight:700}td.no{color:#B3001E}td.caution{color:#6B4A00}td.yes{color:#0A7A3A}td.unknown{color:#1A1633}
+span.no,span.caution,span.yes,span.unknown{display:inline-block;padding:.08rem .65rem;border-radius:999px;line-height:1.5;white-space:nowrap;font-style:normal}
 span.no{background:#B3001E;color:#fff;box-shadow:0 0 12px rgba(255,40,70,.55)}
 span.caution{background:#FFE600;color:var(--ink);box-shadow:0 0 12px rgba(255,214,0,.8);border-radius:6px}
 span.yes{background:#0A7A3A;color:#fff;box-shadow:0 0 12px rgba(20,200,90,.45)}
-span.no::before{content:"\2716\FE0E  "}span.caution::before{content:"\26A0\FE0E  "}span.yes::before{content:"\2714\FE0E  "}
+span.unknown{background:#1A1633;color:#FFE600;border-radius:6px}
+span.no::before{content:"\2716\FE0E  "}span.caution::before{content:"\26A0\FE0E  "}span.yes::before{content:"\2714\FE0E  "}span.unknown::before{content:"?\00a0"}
 .jump{font-size:.92rem;line-height:2}.jump a{white-space:nowrap}
 dt{font-weight:700;color:var(--head);margin-top:.7rem}dd{margin-left:1rem}
 .related ul{columns:2;padding-left:1.1rem}@media(max-width:600px){.related ul{columns:1}}

@@ -8,16 +8,19 @@ SWITCHING TO A CUSTOM DOMAIN: change SITE_URL below (one line), add a CNAME file
 containing the bare domain, rebuild, commit, push. All internal links are relative.
 """
 import json, math, os, re, html, datetime
-import _photos, _aiimg, _hold_check
+import _photos, _aiimg, _hold_check, _legal_holds
 
 SITE_URL = "https://snoutswise.com/"   # <- the ONE line that sets the base URL (was https://joshuaofisrael.github.io/snoutswise/ before the domain)
 SITE_NAME = "SnoutsWise"
 LEGAL_NAME = "Joshua Israel Ventures LLC"
 CONTACT_EMAIL = "joshuaofisrael@gmail.com"
 GSC_TOKEN = "gtxJlcQd6hl6x20ZXICq7jrsH6cutKkniTG-J_7hrZM"          # Google Search Console HTML tag token (content="..."); empty = no tag
-CF_BEACON_TOKEN = "08276d2c8a2b42c9a5a0c936cc20ca7b"    # Cloudflare Web Analytics beacon token; empty = no beacon. NOTE: update privacy.html before enabling.
+# IDs kept intact while LEGAL_HOLD_NONESSENTIAL_TRACKING gates them off (animal-site COPPA hold).
+CF_BEACON_TOKEN_ID = "08276d2c8a2b42c9a5a0c936cc20ca7b"    # Cloudflare Web Analytics beacon token; empty = no beacon. NOTE: update privacy.html before enabling.
 INDEXNOW_KEY = "f82447b1414b64e38975376b34f684d7"
-GA4_ID = "G-GRC8LBNEX4"   # GA4 measurement ID; gtag.js loads only after the visitor accepts the analytics banner (consent.js)
+GA4_ID_STORED = "G-GRC8LBNEX4"   # GA4 measurement ID; gtag.js loads only after Accept when tracking is enabled
+CF_BEACON_TOKEN = "" if _legal_holds.LEGAL_HOLD_NONESSENTIAL_TRACKING else CF_BEACON_TOKEN_ID
+GA4_ID = "" if _legal_holds.LEGAL_HOLD_NONESSENTIAL_TRACKING else GA4_ID_STORED
 TODAY = "2026-10-08"
 OG_IMAGE = "og-image.png"
 
@@ -68,13 +71,18 @@ VET_BLOCK = ('<aside class="card vetcall" id="vet-help"><h2>When to get veterina
 # or our analytics banner updates them. Everyone: analytics_storage denied until the banner is accepted.
 EEA_UK_CH = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL",
              "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]
-CONSENT_HEAD = ('<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
-                'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:%s,wait_for_update:500});'
-                'gtag("consent","default",{analytics_storage:"denied"});window.swGA="%s";</script>' % (json.dumps(EEA_UK_CH, separators=(",", ":")), GA4_ID))
+# When tracking is held off (animal site), omit gtag/Consent Mode head and do not fetch gtag.js / ads / beacon.
+if GA4_ID:
+    CONSENT_HEAD = ('<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
+                    'gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:%s,wait_for_update:500});'
+                    'gtag("consent","default",{analytics_storage:"denied"});window.swGA="%s";</script>' % (json.dumps(EEA_UK_CH, separators=(",", ":")), GA4_ID))
+else:
+    CONSENT_HEAD = ('<!-- LEGAL_HOLD_NONESSENTIAL_TRACKING: GA4 id %s and CF beacon id retained in _build.py; '
+                    'no gtag/ads/beacon scripts are loaded sitewide. -->' % GA4_ID_STORED)
 
 # Analytics banner (same behaviour as the SnakeWise banner; /workspace/ga-test.py checks it). gtag.js loads only after Accept.
 CONSENT_JS = """(function(){var K='mtm-analytics-consent',G='GA4_ID',d=document,L=false;
-function load(){if(L)return;L=true;gtag('consent','update',{analytics_storage:'granted'});var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+G;d.head.appendChild(s);gtag('js',new Date());gtag('config',G);}
+function load(){if(L)return;L=true;gtag('consent','update',{analytics_storage:'granted'});var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+G;d.head.appendChild(s);gtag('js',new Date());gtag('config',G,{send_page_view:true,page_location:location.origin+location.pathname});}
 function get(){try{return localStorage.getItem(K)}catch(e){return null}}
 function set(v){try{localStorage.setItem(K,v)}catch(e){}}
 function close(){var b=d.getElementById('mtm-consent');if(b)b.remove();}
@@ -85,6 +93,7 @@ b.querySelector('.acc').onclick=function(){set('granted');close();load();};
 b.querySelector('.rej').onclick=function(){set('denied');close();gtag('consent','update',{analytics_storage:'denied'});var x=d.cookie.split(';');for(var i=0;i<x.length;i++){var n=x[i].split('=')[0].trim();if(n.indexOf('_ga')===0){d.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.'+location.hostname.replace(/^www\\./,'');d.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';}}};
 d.body.appendChild(b);}
 d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-consent-open]');if(t){e.preventDefault();try{localStorage.removeItem(K)}catch(x){}show();}});
+if(navigator.globalPrivacyControl){set('denied');return;}
 var c=get();if(c==='granted')load();else if(c!=='denied')show();})();
 """
 
@@ -223,7 +232,7 @@ def render(p):
         json.loads(json.dumps(g))
 
     nav = "".join('<a href="%s%s"%s>%s</a>' % (R, u, ' aria-current="page"' if (p["nav"] == u or (u.endswith("/") and p["nav"].startswith(u))) else "", esc(n)) for u, n in NAV)
-    head = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + (CONSENT_HEAD if GA4_ID else "")]
+    head = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + CONSENT_HEAD]
     if GSC_TOKEN and p["path"] == "index.html":
         head.append('<meta name="google-site-verification" content="%s">' % GSC_TOKEN)
     head.append('')
@@ -298,9 +307,11 @@ def render(p):
         out.append('<p class="note">General education only, not veterinary advice. If you are worried about your dog, contact your vet; in an emergency, contact an emergency vet straight away.</p>')
     out.append("</main>")
     out.append('<footer>' + DOODLE_BONE + '<section class="contact-us" aria-labelledby="cu"><h2 id="cu">Contact us</h2><p>Email <a href="mailto:%s">%s</a> or use our <a href="%scontact.html">contact form</a>.</p></section>'
-               '<p class="flinks"><a href="%sterms.html">Terms</a> &middot; <a href="%sprivacy.html">Privacy</a> &middot; <a href="%sdisclaimer.html">Disclaimer</a> &middot; <a href="%scontact.html">Contact</a> &middot; <a href="%scredits/">Photo credits</a> &middot; <a href="%simage-policy/">Image policy</a> &middot; %s<a href="%seditorial/">Editorial policy</a> &middot; <a href="%sabout.html">About</a> &middot; <a href="%sblog/">Blog</a> &middot; <a href="%ssitemap.xml">Sitemap</a> &middot; <a href="%sprivacy.html#analytics" data-consent-open>Cookie settings</a></p>'
+               '<p class="flinks"><a href="%sterms.html">Terms</a> &middot; <a href="%sprivacy.html">Privacy</a> &middot; <a href="%sdisclaimer.html">Disclaimer</a> &middot; <a href="%scontact.html">Contact</a> &middot; <a href="%scredits/">Photo credits</a> &middot; <a href="%simage-policy/">Image policy</a> &middot; %s<a href="%seditorial/">Editorial policy</a> &middot; <a href="%sabout.html">About</a> &middot; <a href="%sblog/">Blog</a> &middot; <a href="%ssitemap.xml">Sitemap</a> &middot; %s</p>'
                '<p>%s: original educational content about dogs. All text and illustrations are original. Not a substitute for advice from your vet.</p>'
-               '</footer>' % (CONTACT_EMAIL, CONTACT_EMAIL, R, R, R, R, R, R, R, ("" if os.environ.get("SW_NO_EDU") else '<a href="%steachers/">Teachers</a> &middot; <a href="%sresearch/">Research</a> &middot; ' % (R, R)), R, R, R, R, R, SITE_NAME))
+               '</footer>' % (CONTACT_EMAIL, CONTACT_EMAIL, R, R, R, R, R, R, R, ("" if os.environ.get("SW_NO_EDU") else '<a href="%steachers/">Teachers</a> &middot; <a href="%sresearch/">Research</a> &middot; ' % (R, R)), R, R, R, R,
+                              ('<a href="%sprivacy.html#analytics">Cookie settings</a>' % R) if not GA4_ID else ('<a href="%sprivacy.html#analytics" data-consent-open>Cookie settings</a>' % R),
+                              SITE_NAME))
     if p["script"]:
         out.append("<script>%s</script>" % p["script"])
     if CF_BEACON_TOKEN:
@@ -355,6 +366,11 @@ cat /tmp/indexnow.out; echo
     os.chmod(os.path.join(ROOT, "indexnow.sh"), 0o755)
     if GA4_ID:
         write("consent.js", CONSENT_JS.replace("GA4_ID", GA4_ID))
+    else:
+        # Keep URL alive but inert while LEGAL_HOLD_NONESSENTIAL_TRACKING is on (do not 404; do not load gtag).
+        write("consent.js",
+              "/* LEGAL_HOLD_NONESSENTIAL_TRACKING: GA4 id %s retained in _build.py; "
+              "this stub loads no analytics, ads, or third-party trackers. */\n" % GA4_ID_STORED)
 
 
 if __name__ == "__main__":
